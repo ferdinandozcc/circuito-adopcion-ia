@@ -5,7 +5,7 @@
 import json
 from pathlib import Path
 
-from circuito import calculo, comite, descubrir, medicion, panel
+from circuito import arranque, calculo, comite, descubrir, medicion, panel
 
 RAIZ = Path(__file__).resolve().parent
 
@@ -17,7 +17,8 @@ def main() -> None:
               "demanda": descubrir.demanda(g), "biblioteca": descubrir.leer_recetas(),
               "recetas": calculo.recetas(g), "donde": calculo.donde(g), "propuestas": calculo.propuestas(g),
               "medicion": medicion.comparar(), "comite": comite.hechos(g)}
-    fallos = comite.comprobar(" ".join(t for _, t in comite.redactar(hechos["comite"])), hechos["comite"])
+    hechos["arranque"] = arranque.todo(g)
+    fallos = comite.comprobar(comite.texto_completo(hechos["comite"]), hechos["comite"])
     if fallos:
         raise SystemExit(f"La página del comité cita cifras que no están en los hechos: {', '.join(fallos)}")
     docs = RAIZ / "docs"

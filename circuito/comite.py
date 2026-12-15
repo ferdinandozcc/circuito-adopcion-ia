@@ -35,6 +35,11 @@ def hechos(g: dict) -> dict:
         "busquedas": dm["sesiones"], "semanas": dm["semanas"], "pct_busquedas_aumenta": dm["pct_aumenta"],
         "pct_busquedas_sin_salida": dm["pct_sin_salida"], "mas_buscado_sin_salida": dm["huecos"][0]["trabajo"],
         "permeabilidad_pct": r["permeabilidad_pct"], "pct_usos_aumenta": r["pct_usos_aumenta"],
+        "aumento_cambio_pct": a["cambio_escalar_pct"], "aumento_arreglar": [f["tarea"] for f in a["pilotos"] if f["decision"] == "Arreglar"],
+        "aumento_en_espera": [f["tarea"] for f in a["pilotos"] if f["decision"] == "En espera"],
+        "avisos_criterio": a["avisos_criterio"], "valor_bruto_mes_escalar_eur": p["valor_bruto_mes_escalar_eur"],
+        "realizacion_pct": p["realizacion_pct"], "equipos_sin_dato": [e for e, _ in d["por_equipo"]],
+        "global": g["global"],
         "turnos_una_a_una": c["una_a_una"]["turnos"], "turnos_un_programa": c["un_programa"]["turnos"],
         "coste_una_a_una_eur": c["una_a_una"]["coste_eur"], "coste_un_programa_eur": c["un_programa"]["coste_eur"],
     }
@@ -54,9 +59,9 @@ def redactar(h: dict) -> list[tuple[str, str]]:
         ("Lo que piden los equipos", f"En {es(h['semanas'])} semanas hubo {es(h['busquedas'])} búsquedas de caso. El {es(h['pct_busquedas_aumenta'])}% buscaba hacer mejor un trabajo "
                                      f"y el {es(h['pct_busquedas_sin_salida'])}% no encontró algo que usar. Lo más buscado sin salida es «{h['mas_buscado_sin_salida']}»."),
         ("Escalar, porque el trabajo sale mejor", f"{_lista(h['aumento_escalar'])}. En {es(h['aumento_preferidas'])} de {es(h['aumento_pares'])} comparaciones a ciegas "
-                                                  f"se prefirió el trabajo hecho con la receta, y hay {es(h['aumento_vueltas_mes'])} vueltas de revisión menos al mes."),
+                                                  f"se prefirió el trabajo hecho con la receta, hay {es(h['aumento_vueltas_mes'])} vueltas de revisión menos al mes y la persona cambió su trabajo el {es(h['aumento_cambio_pct'])}% de las veces."),
         ("Escalar, porque ahorra tiempo", f"{_lista(h['escalar'])}. Entre los {es(h['n_escalar'])} ahorran {es(h['horas_mes_escalar'])} horas al mes, "
-                                f"unos {es(h['valor_mes_escalar_eur'])} euros netos al mes con el coste hora supuesto."),
+                                f"unos {es(h['valor_mes_escalar_eur'])} euros netos al mes contando solo el {es(h['realizacion_pct'])}% de esas horas y restando el mantenimiento."),
         ("Arreglar antes de escalar", f"{_lista(h['arreglar'])}. Ahorran tiempo, pero se corrigen más de lo acordado."),
         ("Parar", f"{_lista(h['parar'])}. No llegó al listón fijado antes de empezar."),
         ("Asignar un revisor", f"{_lista(h['en_espera'])}. No se decide hasta que tenga quien lo revise."),
@@ -85,3 +90,32 @@ def comprobar(texto: str, h: dict) -> list[str]:
     """Las cifras del texto que no están en los hechos. Lista vacía si todo cuadra."""
     permitidas = _numeros(h)
     return sorted({n for n in NUMERO.findall(texto) if n not in permitidas})
+
+
+def bloques(h: dict) -> dict:
+    """Lo que el comité necesita además del resumen. El puente con el programa global, los riesgos y lo que queda por decidir.
+    Todo sale de los mismos hechos y pasa la misma comprobación de cifras."""
+    devuelve = [
+        f"{es(h['casos_bloqueados'])} casos y {es(h['horas_bloqueadas_mes'])} horas al mes esperan a que un agente pueda correr junto al dato del cliente. "
+        f"Los equipos afectados son {_lista(h['equipos_sin_dato']).replace('; ', ', ')}.",
+        f"El {es(h['pct_busquedas_aumenta'])}% de lo que buscan los equipos es hacer mejor un trabajo. La oferta global está pensada sobre todo para automatizar.",
+        "Un listón para medir lo que aumenta, con comparación a ciegas, que otros mercados pueden copiar tal cual.",
+    ]
+    riesgos = [
+        f"{h['equipo_menor_uso']} usa la IA cada semana en un {es(h['pct_menor_uso'])}% y trabaja con el dato más delicado.",
+        f"El {es(h['pct_busquedas_sin_salida'])}% de las búsquedas termina sin nada que usar. Si no baja, los equipos dejan de buscar.",
+    ]
+    if h["avisos_criterio"]:
+        riesgos.append(f"En {es(h['avisos_criterio'])} pilotos de aumento la persona casi nunca cambia nada o lo cambia casi todo. Hay que mirar si la receta ayuda al criterio o lo sustituye.")
+    if h["aumento_arreglar"]:
+        riesgos.append(f"Pilotos que gustan y todavía no se pueden escalar: {_lista(h['aumento_arreglar'])}.")
+    pendientes = [f"Asignar quien revise «{t}»." for t in h["en_espera"]]
+    pendientes += [f"Repetir «{t}» con entregas seguidas en vez de elegidas." for t in h["aumento_en_espera"]]
+    pendientes += [f"Decidir quién arregla «{t}» y para cuándo." for t in h["arreglar"]]
+    pendientes.append("Pedir al programa global un entorno donde un agente corra junto al dato del cliente.")
+    return {"devuelve": devuelve, "riesgos": riesgos, "pendientes": pendientes}
+
+
+def texto_completo(h: dict) -> str:
+    b = bloques(h)
+    return " ".join([t for _, t in redactar(h)] + b["devuelve"] + b["riesgos"] + b["pendientes"])

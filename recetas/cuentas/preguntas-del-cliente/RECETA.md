@@ -8,6 +8,8 @@ verbos: anticipa
 palabras: reunión, cliente, preguntas, resultados, idea, defender, difícil, preparar
 recibe: resultado | propuesta | material_de_la_reunion
 entrega: preguntas
+toca: interno
+firma: Quien lleva la reunión
 paso: anticipa las preguntas difíciles que hará el cliente
 ---
 # Preguntas del cliente

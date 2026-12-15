@@ -14,6 +14,13 @@ def test_la_pagina_del_comite_solo_cita_cifras_calculadas():
     assert comite.comprobar(TEXTO, H) == []
 
 
+def test_los_bloques_del_comite_pasan_la_misma_comprobacion():
+    assert comite.comprobar(comite.texto_completo(H), H) == []
+    b = comite.bloques(H)
+    assert b["devuelve"] and b["riesgos"] and b["pendientes"]
+    assert comite.comprobar(b["riesgos"][0].replace("22,7%", "27,2%"), H) == ["27,2"]
+
+
 def test_una_cifra_inventada_se_detecta():
     assert comite.comprobar(TEXTO + " Además se ahorran 9.999 euros.", H) == ["9.999"]
     assert comite.comprobar(TEXTO.replace("45,5%", "54,5%"), H) == ["54,5"]
@@ -36,10 +43,10 @@ def test_el_panel_avisa_de_que_todo_es_ficticio_y_no_carga_nada_de_fuera():
 def test_la_guia_apunta_a_elementos_que_existen():
     from circuito import panel
     html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
-    for tab, _, _, res in panel.PASOS:
+    for tab, _, _, res, _ in panel.PASOS:
         assert f'<section id="{tab}" class="tab" data-modo=' in html
         assert res is None or f'id="res-{res}"' in html
-    assert len(panel.PASOS) == 10
+    assert len(panel.PASOS) == 11 and sum(1 for p in panel.PASOS if p[4]) == 5
 
 
 def test_cada_pestana_pertenece_a_una_de_las_dos_entradas():

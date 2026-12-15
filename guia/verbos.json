@@ -6,5 +6,6 @@
  {"verbo": "explora", "quiero": "Abrir caminos que no se me habían ocurrido", "palabras": ["explora", "ideas", "caminos", "territorios", "inspiración"]},
  {"verbo": "anticipa", "quiero": "Llegar preparado a la reunión", "palabras": ["anticipa", "preguntas", "preguntará", "prepárame", "difícil"]},
  {"verbo": "interpreta", "quiero": "Saber qué decisión cambia con esto", "palabras": ["interpreta", "significa", "decisión", "decidir", "conclusión"]},
+ {"verbo": "traduce", "quiero": "Convertirlo en algo que otro equipo pueda ejecutar", "palabras": ["traduce", "convertir", "aterriza", "pasar", "ajustes"]},
  {"verbo": "explica", "quiero": "Explicárselo a quien no es técnico", "palabras": ["explica", "explicar", "entienda", "sencillo", "jerga"]}
 ]

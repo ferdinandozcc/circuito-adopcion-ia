@@ -822,14 +822,20 @@
    "receta": "R7",
    "pares": 14,
    "preferidas": 11,
-   "vueltas_de": "con el cliente",
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 5,
+   "vueltas_de": "del cliente",
    "vueltas_antes": 2.4,
    "vueltas_despues": 1.6,
+   "internas_antes": 1.2,
+   "internas_despues": 1.5,
    "min_antes": 150,
    "min_despues": 165,
    "cambio": 5,
    "usos_mes": 14,
-   "revisor": true
+   "revisor": true,
+   "coste_eur": 0.6
   },
   {
    "id": "A2",
@@ -838,14 +844,20 @@
    "receta": "R8",
    "pares": 12,
    "preferidas": 10,
-   "vueltas_de": "con el cliente",
+   "seguidas": true,
+   "dobles": 5,
+   "acuerdos": 4,
+   "vueltas_de": "del cliente",
    "vueltas_antes": 1.9,
    "vueltas_despues": 1.3,
+   "internas_antes": 1.0,
+   "internas_despues": 1.0,
    "min_antes": 90,
    "min_despues": 95,
    "cambio": 4,
    "usos_mes": 10,
-   "revisor": true
+   "revisor": true,
+   "coste_eur": 0.35
   },
   {
    "id": "A3",
@@ -854,14 +866,20 @@
    "receta": "R9",
    "pares": 15,
    "preferidas": 13,
-   "vueltas_de": "con el cliente",
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 5,
+   "vueltas_de": "del cliente",
    "vueltas_antes": 2.8,
    "vueltas_despues": 2.0,
+   "internas_antes": 1.5,
+   "internas_despues": 1.3,
    "min_antes": 180,
    "min_despues": 170,
    "cambio": 9,
    "usos_mes": 14,
-   "revisor": true
+   "revisor": true,
+   "coste_eur": 0.5
   },
   {
    "id": "A4",
@@ -870,14 +888,20 @@
    "receta": "R10",
    "pares": 16,
    "preferidas": 13,
-   "vueltas_de": "con el cliente",
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 5,
+   "vueltas_de": "del cliente",
    "vueltas_antes": 2.1,
    "vueltas_despues": 1.5,
+   "internas_antes": 0.6,
+   "internas_despues": 0.7,
    "min_antes": 40,
    "min_despues": 70,
    "cambio": 7,
    "usos_mes": 12,
-   "revisor": true
+   "revisor": true,
+   "coste_eur": 0.3
   },
   {
    "id": "A5",
@@ -886,14 +910,20 @@
    "receta": "R11",
    "pares": 8,
    "preferidas": 6,
-   "vueltas_de": "con el cliente",
+   "seguidas": true,
+   "dobles": 3,
+   "acuerdos": 3,
+   "vueltas_de": "del cliente",
    "vueltas_antes": 2.2,
    "vueltas_despues": 1.7,
+   "internas_antes": 1.1,
+   "internas_despues": 1.2,
    "min_antes": 240,
    "min_despues": 260,
    "cambio": 3,
    "usos_mes": 6,
-   "revisor": true
+   "revisor": true,
+   "coste_eur": 0.8
   },
   {
    "id": "A6",
@@ -902,14 +932,20 @@
    "receta": "R12",
    "pares": 15,
    "preferidas": 13,
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 6,
    "vueltas_de": "de la revisión médico-legal",
    "vueltas_antes": 3.1,
    "vueltas_despues": 1.2,
+   "internas_antes": 1.0,
+   "internas_despues": 0.8,
    "min_antes": 60,
    "min_despues": 50,
    "cambio": 11,
    "usos_mes": 20,
-   "revisor": true
+   "revisor": true,
+   "coste_eur": 0.45
   },
   {
    "id": "A7",
@@ -918,14 +954,136 @@
    "receta": null,
    "pares": 21,
    "preferidas": 11,
-   "vueltas_de": "con el cliente",
+   "seguidas": true,
+   "dobles": 8,
+   "acuerdos": 6,
+   "vueltas_de": "del cliente",
    "vueltas_antes": 1.4,
    "vueltas_despues": 1.4,
+   "internas_antes": 0.9,
+   "internas_despues": 0.9,
    "min_antes": 180,
    "min_despues": 200,
    "cambio": 2,
    "usos_mes": 4,
-   "revisor": true
+   "revisor": true,
+   "coste_eur": 0.4
+  },
+  {
+   "id": "A8",
+   "equipo": "Creatividad",
+   "tarea": "Elegir entre dos conceptos con criterios de marca",
+   "receta": null,
+   "pares": 14,
+   "preferidas": 11,
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 3,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 2.0,
+   "vueltas_despues": 1.6,
+   "internas_antes": 1.4,
+   "internas_despues": 1.4,
+   "min_antes": 90,
+   "min_despues": 95,
+   "cambio": 6,
+   "usos_mes": 8,
+   "revisor": true,
+   "coste_eur": 0.35
+  },
+  {
+   "id": "A9",
+   "equipo": "Cuentas",
+   "tarea": "Preparar el argumentario de una renovación",
+   "receta": null,
+   "pares": 12,
+   "preferidas": 12,
+   "seguidas": false,
+   "dobles": 5,
+   "acuerdos": 5,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 1.8,
+   "vueltas_despues": 1.0,
+   "internas_antes": 0.8,
+   "internas_despues": 0.8,
+   "min_antes": 120,
+   "min_despues": 110,
+   "cambio": 0,
+   "usos_mes": 5,
+   "revisor": true,
+   "coste_eur": 0.4
+  }
+ ],
+ "ventanas": {
+  "Medios": [
+   0,
+   2,
+   5,
+   9,
+   8,
+   10
+  ],
+  "Datos y medición": [
+   4,
+   9,
+   12,
+   15,
+   14,
+   16
+  ],
+  "Creatividad": [
+   0,
+   1,
+   3,
+   2,
+   1,
+   4
+  ],
+  "Estrategia": [
+   1,
+   3,
+   6,
+   7,
+   5,
+   8
+  ],
+  "Cuentas": [
+   2,
+   6,
+   9,
+   11,
+   12,
+   10
+  ],
+  "Salud": [
+   0,
+   0,
+   1,
+   3,
+   2,
+   4
+  ]
+ },
+ "global": [
+  {
+   "capacidad": "Portal del grupo con varios modelos",
+   "estado": "Adoptada",
+   "nota": "Todos los equipos tienen acceso."
+  },
+  {
+   "capacidad": "Formación común en IA",
+   "estado": "Adoptada",
+   "nota": "Hecha casi por completo. No se ha convertido en uso semanal."
+  },
+  {
+   "capacidad": "Biblioteca de recetas",
+   "estado": "Adaptada aquí",
+   "nota": "Con dueño por equipo, dos tipos de receta y registro de correcciones."
+  },
+  {
+   "capacidad": "Agentes dentro del portal",
+   "estado": "Pendiente",
+   "nota": "Este mercado los probará con los casos que hoy esperan al dato."
   }
  ],
  "personas": {
@@ -1440,6 +1598,64 @@
    "sirve_para": "entender qué dicen los pacientes"
   },
   {
+   "id": "T27",
+   "equipo": "Datos y medición",
+   "trabajo": "Decidir si los datos de un cliente sirven para medir",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 5,
+   "minutos": 120,
+   "tiene": [
+    "datos_de_campaña"
+   ],
+   "verbos": [
+    "comprueba"
+   ],
+   "palabras": "datos sirven medir cliente fundamento modelo",
+   "piloto": null,
+   "sirve_para": "no prometer una medición que los datos no aguantan"
+  },
+  {
+   "id": "T28",
+   "equipo": "Medios",
+   "trabajo": "Convertir un resultado de medición en cambios del plan",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 6,
+   "minutos": 120,
+   "tiene": [
+    "datos_de_campaña"
+   ],
+   "verbos": [
+    "traduce"
+   ],
+   "palabras": "convertir resultado medición cambios plan ajustes",
+   "piloto": null,
+   "sirve_para": "cambiar el plan con lo que dice la medición"
+  },
+  {
+   "id": "T29",
+   "equipo": "Cuentas",
+   "trabajo": "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 4,
+   "minutos": 180,
+   "tiene": [
+    "briefing_del_concurso"
+   ],
+   "verbos": [
+    "compara",
+    "cuestiona"
+   ],
+   "palabras": "capacidades propuesta nuevo negocio concurso alcance",
+   "piloto": null,
+   "sirve_para": "proponer al cliente solo lo que se puede cumplir"
+  },
+  {
    "id": "T26",
    "equipo": "Salud",
    "trabajo": "Explicar un estudio a un equipo no médico",
@@ -1606,9 +1822,29 @@
    "sesiones": 5
   },
   {
+   "tarea": "T27",
+   "verbo": "comprueba",
+   "sesiones": 9
+  },
+  {
+   "tarea": "T28",
+   "verbo": "traduce",
+   "sesiones": 12
+  },
+  {
+   "tarea": "T29",
+   "verbo": "compara",
+   "sesiones": 7
+  },
+  {
+   "tarea": "T29",
+   "verbo": "cuestiona",
+   "sesiones": 11
+  },
+  {
    "tarea": "T26",
    "verbo": "explica",
-   "sesiones": 9
+   "sesiones": 6
   }
  ],
  "propuestas": [
@@ -1668,8 +1904,22 @@
   "minimo_mediciones": 10,
   "entorno_cliente_disponible": false,
   "aumento_minimo_pares": 10,
-  "aumento_azar_maximo": 0.1,
+  "aumento_azar_maximo": 0.05,
   "aumento_tope_pares": 20,
-  "aumento_tiempo_maximo": 0.25
+  "aumento_tiempo_maximo": 0.25,
+  "aumento_minimo_dobles": 5,
+  "aumento_acuerdo_minimo": 0.7,
+  "criterio_bajo": 0.1,
+  "criterio_alto": 0.8,
+  "realizacion": 0.5,
+  "mantenimiento_horas_mes": 2.0,
+  "activacion_entregas": 3,
+  "arbol": {
+   "busquedas_por_persona": 0.8,
+   "pct_listo": 45.0,
+   "pct_semanal": 40.0,
+   "repite_de_semanal": 60.0,
+   "pct_aportan": 10.0
+  }
  }
 }

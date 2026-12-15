@@ -8,6 +8,8 @@ verbos: prepara
 palabras: investigación, briefing, estudios
 recibe: estudios
 entrega: resumen_de_investigacion
+toca: interno
+firma: Quien escribe el briefing
 paso: prepara el resumen de la investigación para el briefing
 ---
 # Resumen de investigación

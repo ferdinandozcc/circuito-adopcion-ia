@@ -15,6 +15,7 @@ ACCIONES = {
     "Mi responsable no lo pide": "El responsable elige una tarea del equipo y presenta el resultado en el comité.",
     "Ya tengo mi forma de hacerlo": "Comparar su forma con la receta en la misma tarea, con la medida delante.",
 }
+ORDEN_DATO = ["publico", "interno", "cliente", "cliente_personal"]
 DATOS = {"publico": "Público", "interno": "Interno", "cliente": "De cliente", "cliente_personal": "De cliente, con datos personales"}
 
 
@@ -109,7 +110,8 @@ def pilotos(g: dict) -> dict:
                       "correcciones_pct": round(100 * correcciones, 1), "corregidas": p["corregidas"],
                       "decision": decision, "motivo": motivo, "usos_mes": p["usos_mes"],
                       "horas_mes": round(horas, 1), "coste_mes_eur": round(coste, 2),
-                      "valor_mes_eur": round(horas * s["coste_hora_eur"] - coste),
+                      "valor_bruto_mes_eur": round(horas * s["coste_hora_eur"]),
+                      "valor_mes_eur": round(horas * s["coste_hora_eur"] * s["realizacion"] - coste),
                       "coste_por_hora_ahorrada_eur": round(coste / horas, 2) if horas > 0 else None,
                       "revisor": p["revisor"], "dato_permitido": p["dato_permitido"]})
     cuenta: dict[str, int] = {}
@@ -119,7 +121,11 @@ def pilotos(g: dict) -> dict:
     return {"pilotos": filas, "cuenta": cuenta, "liston_reduccion_pct": round(100 * s["liston_reduccion"]),
             "liston_correcciones_pct": round(100 * s["liston_correcciones"]), "minimo": s["minimo_mediciones"],
             "coste_hora_eur": s["coste_hora_eur"], "horas_mes_escalar": round(sum(f["horas_mes"] for f in escalar), 1),
-            "valor_mes_escalar_eur": sum(f["valor_mes_eur"] for f in escalar)}
+            "realizacion_pct": round(100 * s["realizacion"]), "mantenimiento_horas_mes": s["mantenimiento_horas_mes"],
+            "valor_bruto_mes_escalar_eur": sum(f["valor_bruto_mes_eur"] for f in escalar),
+            "mantenimiento_mes_eur": round(len(escalar) * s["mantenimiento_horas_mes"] * s["coste_hora_eur"]),
+            "valor_mes_escalar_eur": sum(f["valor_mes_eur"] for f in escalar)
+            - round(len(escalar) * s["mantenimiento_horas_mes"] * s["coste_hora_eur"])}
 
 
 def azar(pares: int, preferidas: int) -> float:
@@ -127,43 +133,63 @@ def azar(pares: int, preferidas: int) -> float:
     return sum(comb(pares, k) for k in range(preferidas, pares + 1)) / 2 ** pares
 
 
-def decidir_aumento(pares: int, preferidas: int, vueltas_antes: float, vueltas_despues: float, min_antes: float, min_despues: float,
-                    revisor: bool, s: dict) -> tuple[str, str]:
-    """La decisión de un piloto de aumento. No mira horas ahorradas. Mira si el trabajo sale mejor."""
-    if not revisor:
+def decidir_aumento(p: dict, s: dict) -> tuple[str, str]:
+    """La decisión de un piloto de aumento. No mira horas ahorradas. Mira si el trabajo sale mejor, y antes de eso
+    mira si la comparación es de fiar."""
+    if not p["revisor"]:
         return "En espera", "Falta quien compare a ciegas. No se decide hasta que esté."
-    if pares < s["aumento_minimo_pares"]:
-        return "Seguir midiendo", f"Hay {pares} comparaciones y hacen falta {s['aumento_minimo_pares']}."
-    if azar(pares, preferidas) > s["aumento_azar_maximo"]:
-        if pares < s["aumento_tope_pares"]:
+    if not p["seguidas"]:
+        return "En espera", "Los trabajos comparados se eligieron a mano. Hay que comparar entregas seguidas."
+    if p["pares"] < s["aumento_minimo_pares"]:
+        return "Seguir midiendo", f"Hay {p['pares']} comparaciones y hacen falta {s['aumento_minimo_pares']}."
+    if p["dobles"] < s["aumento_minimo_dobles"]:
+        return "Seguir midiendo", f"Una segunda persona tiene que repetir al menos {s['aumento_minimo_dobles']} comparaciones."
+    if p["acuerdos"] / p["dobles"] < s["aumento_acuerdo_minimo"]:
+        return "Arreglar", "Quienes comparan no coinciden entre sí. Hay que arreglar los criterios antes que la receta."
+    if azar(p["pares"], p["preferidas"]) > s["aumento_azar_maximo"]:
+        if p["pares"] < s["aumento_tope_pares"]:
             return "Seguir midiendo", "La preferencia todavía puede ser azar."
-        return "Parar", f"Tras {pares} comparaciones no se distingue del trabajo hecho sin ella."
-    if vueltas_despues > vueltas_antes:
-        return "Arreglar", "Se prefiere a ciegas, pero vuelve más veces de revisión."
-    if min_despues > min_antes * (1 + s["aumento_tiempo_maximo"]):
+        return "Parar", f"Tras {p['pares']} comparaciones no se distingue del trabajo hecho sin ella."
+    if p["vueltas_despues"] > p["vueltas_antes"]:
+        return "Arreglar", "Se prefiere a ciegas, pero vuelve más veces de fuera."
+    if p["min_despues"] > p["min_antes"] * (1 + s["aumento_tiempo_maximo"]):
         return "Arreglar", "El trabajo sale mejor, pero cuesta demasiado tiempo más."
     return "Escalar", "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+
+
+def criterio(cambio: int, pares: int, s: dict) -> tuple[str, str]:
+    """Cuántas veces la persona cambió su trabajo después de usar la receta. No es un listón, es un aviso."""
+    parte = cambio / pares
+    if parte < s["criterio_bajo"]:
+        return "Aviso", "Casi nunca cambia nada. O no aporta, o se acepta sin mirar."
+    if parte > s["criterio_alto"]:
+        return "Aviso", "Casi siempre se cambia todo. Puede estar sustituyendo el criterio en vez de ayudarlo."
+    return "Normal", "La persona cambia su trabajo unas veces y otras no."
 
 
 def pilotos_aumento(g: dict) -> dict:
     s = g["supuestos"]
     filas = []
     for p in g["pilotos_aumento"]:
-        decision, motivo = decidir_aumento(p["pares"], p["preferidas"], p["vueltas_antes"], p["vueltas_despues"],
-                                           p["min_antes"], p["min_despues"], p["revisor"], s)
+        decision, motivo = decidir_aumento(p, s)
+        aviso, lectura = criterio(p["cambio"], p["pares"], s)
+        extra = max(0, p["min_despues"] - p["min_antes"]) / 60 * s["coste_hora_eur"]
         filas.append({**p, "preferida_pct": pct(p["preferidas"], p["pares"]), "azar_pct": round(100 * azar(p["pares"], p["preferidas"]), 1),
-                      "tiempo_pct": round(100 * (p["min_despues"] / p["min_antes"] - 1), 1),
+                      "acuerdo_pct": pct(p["acuerdos"], p["dobles"]), "tiempo_pct": round(100 * (p["min_despues"] / p["min_antes"] - 1), 1),
                       "vueltas_evitadas_mes": round(p["usos_mes"] * (p["vueltas_antes"] - p["vueltas_despues"]), 1),
-                      "cambio_pct": pct(p["cambio"], p["pares"]), "decision": decision, "motivo": motivo})
+                      "cambio_pct": pct(p["cambio"], p["pares"]), "criterio": aviso, "criterio_txt": lectura,
+                      "coste_por_entrega_eur": round(p["coste_eur"] + extra, 2), "decision": decision, "motivo": motivo})
     cuenta: dict[str, int] = {}
     for f in filas:
         cuenta[f["decision"]] = cuenta.get(f["decision"], 0) + 1
     escalar = [f for f in filas if f["decision"] == "Escalar"]
     return {"pilotos": filas, "cuenta": cuenta, "minimo_pares": s["aumento_minimo_pares"], "azar_maximo_pct": round(100 * s["aumento_azar_maximo"]),
             "tiempo_maximo_pct": round(100 * s["aumento_tiempo_maximo"]), "tope_pares": s["aumento_tope_pares"],
+            "minimo_dobles": s["aumento_minimo_dobles"], "acuerdo_minimo_pct": round(100 * s["aumento_acuerdo_minimo"]),
             "pares_escalar": sum(f["pares"] for f in escalar), "preferidas_escalar": sum(f["preferidas"] for f in escalar),
             "vueltas_evitadas_mes": round(sum(f["vueltas_evitadas_mes"] for f in escalar), 1),
-            "cambio_escalar": sum(f["cambio"] for f in escalar)}
+            "cambio_escalar": sum(f["cambio"] for f in escalar), "cambio_escalar_pct": pct(sum(f["cambio"] for f in escalar), sum(f["pares"] for f in escalar)),
+            "avisos_criterio": sum(1 for f in filas if f["criterio"] == "Aviso")}
 
 
 def entorno(dato: str, contrato_permite_portal: bool, disponible: bool) -> tuple[str, bool]:

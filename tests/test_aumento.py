@@ -4,31 +4,56 @@ from circuito import calculo
 
 G = calculo.cargar()
 S = G["supuestos"]
+BUENO = {"revisor": True, "seguidas": True, "pares": 14, "preferidas": 11, "dobles": 6, "acuerdos": 5, "vueltas_antes": 2.4,
+         "vueltas_despues": 1.6, "min_antes": 150, "min_despues": 165}
 
 
 @pytest.mark.parametrize(("pares", "preferidas", "esperado"),
-                         [(12, 10, 0.0193), (14, 11, 0.0287), (8, 6, 0.1445), (21, 11, 0.5), (10, 10, 0.001)])
+                         [(12, 10, 0.0193), (14, 11, 0.0287), (8, 6, 0.1445), (21, 11, 0.5), (10, 10, 0.001), (10, 8, 0.0547)])
 def test_la_probabilidad_de_azar_es_la_cola_de_una_moneda(pares, preferidas, esperado):
     assert calculo.azar(pares, preferidas) == pytest.approx(esperado, abs=0.0005)
 
 
-@pytest.mark.parametrize(("pares", "preferidas", "v_antes", "v_despues", "m_antes", "m_despues", "revisor", "esperado"), [
-    (14, 11, 2.4, 1.6, 150, 165, True, "Escalar"),
-    (14, 11, 2.4, 1.6, 150, 60, True, "Escalar"),          # ahorrar tiempo no hace falta, pero tampoco estorba
-    (9, 9, 2.4, 1.0, 150, 150, True, "Seguir midiendo"),   # nueve de nueve no decide nada con pocas comparaciones
-    (12, 8, 2.4, 1.6, 150, 150, True, "Seguir midiendo"),  # ocho de doce todavía puede ser azar
-    (21, 11, 1.4, 1.4, 180, 200, True, "Parar"),
-    (16, 13, 2.1, 1.5, 40, 70, True, "Arreglar"),          # sale mejor y cuesta demasiado tiempo
-    (16, 13, 2.1, 2.6, 40, 40, True, "Arreglar"),          # gusta a ciegas y vuelve más veces
-    (16, 16, 2.1, 0.5, 40, 20, False, "En espera"),
+@pytest.mark.parametrize(("cambios", "esperado"), [
+    ({}, "Escalar"),
+    ({"min_despues": 60}, "Escalar"),                                # ahorrar tiempo no hace falta, pero tampoco estorba
+    ({"seguidas": False, "preferidas": 14}, "En espera"),            # catorce de catorce elegidas a mano no deciden nada
+    ({"revisor": False}, "En espera"),
+    ({"pares": 9, "preferidas": 9}, "Seguir midiendo"),
+    ({"pares": 10, "preferidas": 8}, "Seguir midiendo"),             # ocho de diez todavía puede ser azar con el umbral del 5%
+    ({"dobles": 3, "acuerdos": 3}, "Seguir midiendo"),               # falta que una segunda persona repita comparaciones
+    ({"dobles": 6, "acuerdos": 3}, "Arreglar"),                      # quienes comparan no coinciden. Fallan los criterios
+    ({"pares": 21, "preferidas": 11}, "Parar"),
+    ({"min_despues": 260}, "Arreglar"),                              # sale mejor y cuesta demasiado tiempo
+    ({"vueltas_despues": 2.9}, "Arreglar"),                          # gusta a ciegas y vuelve más veces
 ])
-def test_la_decision_de_un_piloto_de_aumento(pares, preferidas, v_antes, v_despues, m_antes, m_despues, revisor, esperado):
-    assert calculo.decidir_aumento(pares, preferidas, v_antes, v_despues, m_antes, m_despues, revisor, S)[0] == esperado
+def test_la_decision_de_un_piloto_de_aumento(cambios, esperado):
+    assert calculo.decidir_aumento({**BUENO, **cambios}, S)[0] == esperado
+
+
+def test_no_coincidir_se_mira_antes_que_la_preferencia():
+    decision, motivo = calculo.decidir_aumento({**BUENO, "preferidas": 14, "acuerdos": 2}, S)
+    assert decision == "Arreglar" and "criterios" in motivo
 
 
 def test_un_piloto_de_aumento_puede_escalarse_aunque_tarde_mas():
     a1 = next(f for f in calculo.pilotos_aumento(G)["pilotos"] if f["id"] == "A1")
     assert a1["tiempo_pct"] > 0 and a1["decision"] == "Escalar"
+
+
+def test_las_vueltas_internas_no_entran_en_el_liston():
+    a1 = next(f for f in calculo.pilotos_aumento(G)["pilotos"] if f["id"] == "A1")
+    assert a1["internas_despues"] > a1["internas_antes"] and a1["decision"] == "Escalar"
+
+
+@pytest.mark.parametrize(("cambio", "pares", "esperado"), [(0, 12, "Aviso"), (2, 21, "Aviso"), (5, 14, "Normal"), (13, 14, "Aviso")])
+def test_el_criterio_avisa_si_nunca_se_cambia_nada_o_si_se_cambia_todo(cambio, pares, esperado):
+    assert calculo.criterio(cambio, pares, S)[0] == esperado
+
+
+def test_el_criterio_es_un_aviso_y_no_cambia_la_decision():
+    assert calculo.decidir_aumento({**BUENO}, S)[0] == "Escalar"
+    assert "cambio" not in BUENO
 
 
 def test_las_vueltas_evitadas_solo_cuentan_los_pilotos_que_se_escalan():
@@ -38,6 +63,12 @@ def test_las_vueltas_evitadas_solo_cuentan_los_pilotos_que_se_escalan():
     assert a["preferidas_escalar"] <= a["pares_escalar"]
 
 
+def test_lo_que_aumenta_no_lleva_precio_en_euros():
+    for f in calculo.pilotos_aumento(G)["pilotos"]:
+        assert not any("valor" in k for k in f)
+        assert f["coste_por_entrega_eur"] >= f["coste_eur"]
+
+
 def test_una_receta_que_aumenta_no_suma_horas():
     r = calculo.recetas(G)
     for f in r["recetas"]:
@@ -45,3 +76,11 @@ def test_una_receta_que_aumenta_no_suma_horas():
             assert f["horas_mes"] == 0 and f["usos_mes"] > 0
     assert 0 < r["permeabilidad_pct"] < 100
     assert r["usos_fuera_mes"] == sum(a["usos_recibidos"] for a in r["aportacion"])
+
+
+def test_el_valor_neto_descuenta_las_horas_que_no_se_convierten_y_el_mantenimiento():
+    p = calculo.pilotos(G)
+    assert p["valor_mes_escalar_eur"] < p["valor_bruto_mes_escalar_eur"] * S["realizacion"]
+    escalar = [f for f in p["pilotos"] if f["decision"] == "Escalar"]
+    esperado = sum(f["valor_mes_eur"] for f in escalar) - p["mantenimiento_mes_eur"]
+    assert p["valor_mes_escalar_eur"] == esperado

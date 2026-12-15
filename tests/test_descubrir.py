@@ -82,6 +82,29 @@ def test_un_dato_que_no_puede_salir_del_cliente_para_el_caso_aunque_haya_receta(
             assert x["parado"]
 
 
+def test_una_cadena_corre_con_el_dato_mas_delicado_que_toca():
+    carpeta = {r["id"]: r for r in RECETAS}
+    tareas = {t["id"]: t for t in G["tareas"]}
+    orden = calculo.ORDEN_DATO.index
+    for r in RES.values():
+        tocados = [tareas[r["tarea"]]["dato"]] + [carpeta[p["id"]]["toca"] for p in r["cadena"]]
+        assert orden(r["dato"]) == max(orden(d) for d in tocados), r["id"]
+    assert RES["T28-traduce"]["dato"] == "cliente"
+
+
+def test_cada_respuesta_dice_quien_responde_del_resultado():
+    for r in RES.values():
+        nombres = [t for t, _, _ in r["antes"]]
+        assert nombres == ["El dato puede correr donde toca", "El contrato con el cliente lo permite", "Una persona responde del resultado"]
+        assert r["antes"][0][1] == (not r["parado"]) and r["antes"][2][1] == bool(r["cadena"])
+
+
+def test_las_recetas_nuevas_encadenan_con_las_que_ya_habia():
+    assert [p["id"] for p in RES["T29-cuestiona"]["cadena"]] == ["R15", "R7"]
+    assert [p["id"] for p in RES["T28-traduce"]["cadena"]] == ["R1", "R14"]
+    assert [p["id"] for p in RES["T27-comprueba"]["cadena"]] == ["R13"]
+
+
 def test_sin_receta_lo_que_termina_en_documento_se_automatiza_y_lo_que_termina_en_juicio_se_aumenta():
     assert RES["T10-prepara"]["sin_receta"] and RES["T10-prepara"]["tipo"] == "automatiza"
     assert RES["T08-compara"]["sin_receta"] and RES["T08-compara"]["tipo"] == "aumenta"

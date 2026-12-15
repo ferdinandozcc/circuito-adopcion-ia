@@ -52,8 +52,21 @@ def _casos(filas: list[dict], tipo: str) -> str:
     return "".join(items)
 
 
+def _guion(e: dict, por_id: dict) -> str:
+    """Quince minutos en la reunión del equipo. Lo lleva alguien del propio equipo que hace de embajador, no el programa."""
+    if not e["primero"]:
+        return ""
+    r = por_id[e["primero"]]
+    return f"""<div class="guion"><b>Guion de quince minutos para quien hace de embajador en el equipo</b>
+<ol><li><b>Un trabajo de esta semana.</b> {h(r['trabajo'])}.</li>
+<li><b>Una receta que ya se puede usar.</b> {h(r['cadena'][-1]['nombre'])}, que mantiene {h(r['cadena'][-1]['mantiene'])}. Se hace en directo, con el trabajo de verdad.</li>
+<li><b>Una pregunta al equipo.</b> «{h(e['barrera'])}» es lo que más os frena. ¿Sigue siendo verdad después de verlo?</li>
+<li><b>Una cosa que se apunta.</b> Dónde se atascó, para que quien mantiene la receta la corrija.</li></ol></div>"""
+
+
 def tu_equipo(g: dict) -> str:
     eqs = descubrir.equipos(g)
+    por_id = {r["id"]: r for r in descubrir.resultados(g)}
     botones = "".join(f'<button type="button" class="eqb" data-eq="{_slug(e["equipo"])}">{h(e["equipo"])}</button>' for e in eqs)
     fichas = []
     for e in eqs:
@@ -62,6 +75,7 @@ def tu_equipo(g: dict) -> str:
 <h3>Su recorrido</h3>
 {_viaje(e)}
 <div class="regla"><b>Lo que más frena a este equipo.</b> «{h(e['barrera'])}». {h(e['accion'])} <b>Lo que le haría avanzar.</b> {h(EMPUJA[e['se_cae_en']])}</div>
+{_guion(e, por_id)}
 <h3>Los casos que más valor le dan</h3>
 <p class="nota">Salen del trabajo real del equipo. {e['listos']} de {e['casos']} se pueden usar hoy. Pulsa uno para ver cómo se haría.</p>
 <div class="dos"><div class="carril auto"><div class="carril-t">{etq('automatiza')}<span>Trabajo que se repite. Se ordena por las horas que ocupa.</span></div>{_casos(e['por_ti'], 'automatiza')}</div>
@@ -106,9 +120,10 @@ def _resultado(r: dict) -> str:
     return f"""<div class="res {'auto' if r['tipo'] == 'automatiza' else 'aum'}" id="res-{r['id']}" hidden>
 <div class="res-cab">{etq(r['tipo'])}<b>{h(r['trabajo'])}</b><span>{h(r['equipo'])}. Sirve para {h(r['sirve_para'])}.</span></div>
 {cuerpo}
+<div class="antes"><span>Antes de usarla</span>{"".join(f'<div class="{"ok" if ok else "ko"}"><i aria-hidden="true">{"✓" if ok else "✕"}</i><b>{h(t)}</b><small>{h(x)}</small></div>' for t, ok, x in r["antes"])}</div>
 <div class="cuatro"><div><span>Lo que sigue siendo tuyo</span><p>{h(r['tuyo'] or 'Todo, hasta que haya receta.')}</p></div>
 <div><span>Cómo sabremos si funciona</span><p>{h(r['medida'])}</p>{piloto}</div>
-<div><span>Dónde puede correr</span><p>{h(r['entorno'])}. Dato {h(r['dato_txt'].lower())}.</p></div>
+<div><span>Dónde puede correr</span><p>{h(r['entorno'])}.</p></div>
 <div><span>Siguiente paso</span><p>{chip_paso(r['paso'])}</p><small>{h(r['motivo'])}</small></div></div>
 </div>"""
 

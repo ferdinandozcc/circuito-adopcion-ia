@@ -8,6 +8,8 @@ verbos: explora
 palabras: briefing, ideas, caminos, idea, territorios, abrir
 recibe: briefing
 entrega: territorios
+toca: interno
+firma: La dirección creativa
 paso: explora cinco territorios distintos a partir del briefing
 ---
 # Territorios

@@ -18,7 +18,8 @@ COSAS = {
     "material_de_la_reunion": "el material de la reunión", "preguntas": "las preguntas del cliente", "objeciones": "las objeciones",
     "lectura": "la lectura del resultado", "documentos_del_cliente": "los documentos del cliente", "glosario": "el glosario",
     "datos_del_crm": "los datos del CRM", "respuestas_de_encuesta": "las respuestas de la encuesta", "pieza": "la pieza",
-    "menciones": "las menciones",
+    "menciones": "las menciones", "lectura_de_datos": "lo que los datos pueden contestar", "ajustes_para_medios": "los cambios para el plan",
+    "briefing_del_concurso": "el briefing del concurso",
 }
 TIPOS = {"automatiza": "Lo hace por ti", "aumenta": "Lo haces mejor"}
 MEDIDA = {"automatiza": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
@@ -45,7 +46,7 @@ def leer_recetas(carpeta: Path | None = None) -> list[dict]:
         salida.append({"id": c["id"], "nombre": c["nombre"], "tipo": c["tipo"], "estado": c["estado"], "mantiene": c["mantiene"],
                        "verbos": _lista(c["verbos"]), "palabras": _lista(c["palabras"]),
                        "recibe": [[a.strip() for a in grupo.split("|")] for grupo in _lista(c["recibe"])],
-                       "entrega": c["entrega"], "paso": c["paso"], "ruta": str(ruta.parent.relative_to(RAIZ)),
+                       "entrega": c["entrega"], "paso": c["paso"], "toca": c["toca"], "firma": c["firma"], "ruta": str(ruta.parent.relative_to(RAIZ)),
                        "llamada": "/" + ruta.parent.name, "cuando": secciones["Cuándo usarla"], "hace": secciones["Qué hace"],
                        "tuyo": secciones["Lo que sigue siendo tuyo"]})
     return sorted(salida, key=lambda r: int(r["id"][1:]))
@@ -94,7 +95,7 @@ def frase(tarea: dict, cadena: list[dict]) -> str:
         marcas = [orden[0]] + [orden[1]] * (len(cadena) - 2) + [orden[2]]
         pasos = " ".join(f"{m}, con {r['llamada']}, {r['paso']}." for m, r in zip(marcas, cadena, strict=True))
     return (f"Trabajo: {tarea['trabajo'].lower()}. {pasos} Es para {tarea['sirve_para']}. "
-            f"Dato: {calculo.DATOS[tarea['dato']].lower()}. Lo que decido yo: {cadena[-1]['tuyo'][0].lower()}{cadena[-1]['tuyo'][1:]}")
+            f"Lo que decido yo: {cadena[-1]['tuyo'][0].lower()}{cadena[-1]['tuyo'][1:]}")
 
 
 def _piloto(g: dict, ident: str | None) -> dict | None:
@@ -107,7 +108,9 @@ def _piloto(g: dict, ident: str | None) -> dict | None:
 def resultado(g: dict, tarea: dict, verbo: str, recetas: list[dict]) -> dict:
     """Todo lo que la persona ve al terminar. Qué recetas, en qué orden, con qué frase, dónde corre y qué paso sigue."""
     c = componer(tarea, verbo, recetas)
-    donde, parado = calculo.entorno(tarea["dato"], tarea["contrato_permite_portal"], g["supuestos"]["entorno_cliente_disponible"])
+    # Una cadena corre con el dato más delicado que toque, sea el del trabajo o el de cualquiera de sus recetas.
+    dato = max([tarea["dato"]] + [r["toca"] for r in c["cadena"]], key=calculo.ORDEN_DATO.index)
+    donde, parado = calculo.entorno(dato, tarea["contrato_permite_portal"], g["supuestos"]["entorno_cliente_disponible"])
     piloto = _piloto(g, tarea["piloto"])
     horas = round(tarea["veces_mes"] * tarea["minutos"] / 60, 1)
     # Sin receta, lo que termina en un documento que se repite se automatiza y lo que termina en un juicio se aumenta.
@@ -131,13 +134,18 @@ def resultado(g: dict, tarea: dict, verbo: str, recetas: list[dict]) -> dict:
         paso, motivo = "Súmate al piloto", "Alguna receta de la cadena está todavía en piloto."
     return {"id": f"{tarea['id']}-{verbo}", "tarea": tarea["id"], "equipo": tarea["equipo"], "trabajo": tarea["trabajo"], "verbo": verbo,
             "tipo": tipo, "tipo_txt": TIPOS[tipo], "termina": tarea["termina"], "sirve_para": tarea["sirve_para"],
-            "cadena": [{k: r[k] for k in ("id", "nombre", "tipo", "estado", "mantiene", "llamada", "paso", "hace", "entrega", "ruta")}
+            "cadena": [{k: r[k] for k in ("id", "nombre", "tipo", "estado", "mantiene", "llamada", "paso", "hace", "entrega", "ruta", "toca", "firma")}
                        for r in c["cadena"]],
             "mezcla": len({r["tipo"] for r in c["cadena"]}) > 1, "otros_equipos": sorted({r["mantiene"] for r in c["cadena"]} - {tarea["equipo"]}),
             "falta": [COSAS[x] for x in c["falta"]], "frase": frase(tarea, c["cadena"]) if c["meta"] else None,
             "tuyo": c["meta"]["tuyo"] if c["meta"] else None, "medida": MEDIDA[tipo],
             "piloto": {k: piloto[k] for k in ("id", "decision", "motivo")} if piloto else None,
-            "dato_txt": calculo.DATOS[tarea["dato"]], "entorno": donde, "parado": parado, "paso": paso, "motivo": motivo,
+            "dato": dato, "dato_txt": calculo.DATOS[dato], "entorno": donde,
+            "antes": [("El dato puede correr donde toca", not parado, f"{calculo.DATOS[dato]}. {donde}."),
+                      ("El contrato con el cliente lo permite", dato in ("publico", "interno") or tarea["contrato_permite_portal"],
+                       "No usa datos del cliente." if dato in ("publico", "interno") else
+                       ("El contrato permite el portal del grupo." if tarea["contrato_permite_portal"] else "El contrato no permite sacar el dato.")),
+                      ("Una persona responde del resultado", bool(c["meta"]), c["meta"]["firma"] + "." if c["meta"] else "Sin receta no hay quien firme.")], "parado": parado, "paso": paso, "motivo": motivo,
             "sin_receta": c["meta"] is None, "veces_mes": tarea["veces_mes"], "horas_mes": horas}
 
 

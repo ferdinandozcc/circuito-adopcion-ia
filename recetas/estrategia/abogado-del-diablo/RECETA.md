@@ -8,6 +8,8 @@ verbos: cuestiona
 palabras: recomendación, plan, idea, propuesta, presupuesto, método, estratégica, defender, reparto
 recibe: propuesta
 entrega: objeciones
+toca: interno
+firma: Quien presenta la recomendación
 paso: cuestiona la propuesta y dime qué objetará el cliente
 ---
 # Abogado del diablo

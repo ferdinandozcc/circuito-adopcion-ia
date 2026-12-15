@@ -63,7 +63,7 @@ abrir(location.hash.slice(1)||tabs[0].dataset.t,false);
 var G=window.GUIA;if(!G)return;
 var caja=document.createElement('div');caja.className='guia';caja.setAttribute('role','navigation');caja.setAttribute('aria-label',G.titulo);
 caja.innerHTML='<span class="t">'+G.titulo+'</span>';
-G.pasos.forEach(function(p,i){var b=document.createElement('button');b.type='button';
+var n=0;G.pasos.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className=p.pral?'pral':'resto';if(!p.pral)b.hidden=true;
 b.innerHTML='<span class="n">'+(i+1)+'</span><span>'+p.t+'</span>';
 b.addEventListener('click',function(){abrir(p.tab);if(p.res)caso(p.res);setTimeout(function(){var el=document.querySelector(p.el);if(!el)return;
 $('.mira').forEach(function(x){x.classList.remove('mira');});
@@ -71,5 +71,8 @@ el.setAttribute('data-mira',G.mira);void el.offsetWidth;el.classList.add('mira')
 el.scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'});clearTimeout(el._t);
 el._t=setTimeout(function(){el.classList.remove('mira');},5000);b.classList.add('visto');},140);});
 caja.appendChild(b);});
+var mas=document.createElement('button');mas.type='button';mas.className='mas';mas.textContent=G.mas;
+mas.addEventListener('click',function(){var abierto=mas.dataset.a==='1';$('.guia .resto').forEach(function(b){b.hidden=abierto;});mas.dataset.a=abierto?'0':'1';mas.textContent=abierto?G.mas:G.menos;});
+caja.appendChild(mas);
 var ancla=document.querySelector('.tipos');ancla.parentNode.insertBefore(caja,ancla);
 })();

@@ -25,8 +25,9 @@ async def capturar() -> list[Path]:
         navegador = await p.chromium.launch(executable_path=os.getenv("CHROME") or None)
         pagina = await navegador.new_page(viewport={"width": 1280, "height": 800})
         await pagina.goto((RAIZ / "docs" / "index.html").as_uri())
-        for i in range(len(PASOS)):
-            await pagina.click(f".guia button:nth-of-type({i + 1})")
+        cortos = [p for p in PASOS if p[4]]
+        for i in range(len(cortos)):
+            await pagina.click(f".guia button.pral >> nth={i}")
             await pagina.wait_for_timeout(1100)
             ruta = Path(f"/tmp/circuito-cabecera-{i}.png")
             await pagina.screenshot(path=str(ruta))
@@ -38,7 +39,7 @@ async def capturar() -> list[Path]:
 def main() -> None:
     fuente = ImageFont.truetype(FUENTE, 24)
     cuadros = []
-    for i, (ruta, (_, titulo, _, _)) in enumerate(zip(asyncio.run(capturar()), PASOS, strict=True)):
+    for i, (ruta, (_, titulo, _, _, _)) in enumerate(zip(asyncio.run(capturar()), [p for p in PASOS if p[4]], strict=True)):
         imagen = Image.open(ruta).convert("RGB")
         ancho, alto = imagen.size
         lienzo = Image.new("RGB", (ancho, alto + 60), TINTA)

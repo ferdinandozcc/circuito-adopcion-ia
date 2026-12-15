@@ -8,6 +8,8 @@ verbos: compara
 palabras: presupuesto, reparto, escenarios, trimestre, opciones
 recibe: resultado
 entrega: propuesta
+toca: cliente
+firma: Quien recomienda el reparto
 paso: compara tres repartos del presupuesto y lo que supone cada uno
 ---
 # Escenarios de presupuesto

@@ -1,4 +1,4 @@
-![Recorrido por el panel en diez pasos](docs/cabecera.gif)
+![Recorrido corto por el panel](docs/cabecera.gif)
 
 # Circuito de adopción de IA
 
@@ -26,41 +26,72 @@ Casi todo lo que se publica sobre adopción de IA cuenta horas ahorradas. Eso mi
 | Para qué trabajo | El que se repite y termina en un documento | El que termina en una recomendación, una decisión o una idea |
 | Ejemplo | El informe semanal de retorno por canal | Cuestionar una recomendación antes de presentarla |
 | Cómo se mide | Tiempo ahorrado y veces que se corrige | Comparación a ciegas y vueltas de revisión. Nunca horas |
-| Qué pide el listón | Un 30% menos de tiempo, como mucho un 15% corregido, diez mediciones | Diez comparaciones, que la preferencia no sea azar, que no vuelva más veces y que no cueste más de un 25% de tiempo añadido |
+| Qué pide el listón | Un 30% menos de tiempo, como mucho un 15% corregido, diez mediciones | Diez comparaciones de entregas seguidas, que dos personas coincidan, que la preferencia no sea azar, que no vuelva más veces del cliente y que no cueste más de un 25% de tiempo añadido |
 
 ### Cómo se mide que un trabajo sale mejor
 
-Una valoración a ojo no sirve, porque quien valora sabe qué versión usó la receta. Aquí se hace de otra manera.
+Una valoración a ojo no sirve, porque quien valora sabe qué versión usó la receta y porque el equipo enseña sus mejores trabajos. Aquí se hace de otra manera.
 
 1. Los criterios se escriben antes de empezar.
-2. Una persona de otro equipo recibe dos versiones del mismo trabajo, una hecha con la receta y otra sin ella. No sabe cuál es cuál.
-3. Elige la mejor según los criterios. Se cuentan las veces que elige la versión con receta.
-4. El código calcula la probabilidad de ver ese resultado si eligiera a cara o cruz. Si pasa del 10%, la preferencia todavía puede ser azar.
-5. Aparte se cuentan las vueltas de revisión con el cliente, que no dependen de la opinión de nadie, y las veces que el trabajo cambió después de usar la receta.
+2. Se comparan entregas seguidas de una ventana fija. Un piloto con trabajos elegidos a mano no se decide.
+3. Una persona de otro equipo recibe dos versiones del mismo trabajo, una hecha con la receta y otra sin ella. No sabe cuál es cuál y elige la mejor.
+4. Una segunda persona repite al menos cinco comparaciones. Si coinciden menos del 70% de las veces, el problema son los criterios y no la receta.
+5. El código calcula la probabilidad de ver ese resultado si se eligiera a cara o cruz. Si pasa del 5%, la preferencia todavía puede ser azar.
+6. Las vueltas de revisión se cuentan aparte. Las del cliente entran en el listón. Las internas se enseñan y no deciden, porque un texto pulido puede hacer que se revise menos por dentro.
+7. Se apunta cuántas veces la persona cambió su trabajo después de usar la receta. Es su criterio a la vista. No es un listón, es un aviso. Si no lo cambia nunca o lo cambia siempre, la receta no está ayudando.
 
-En los datos de la demo hay siete pilotos de este tipo. Cuatro se escalan, uno se arregla porque mejora el trabajo y cuesta demasiado tiempo, uno sigue midiendo y uno se para tras 21 comparaciones sin distinguirse. En los que se escalan se prefirió la versión con receta en 47 de 56 comparaciones.
+En los datos de la demo hay nueve pilotos de este tipo. Cuatro se escalan. Uno se arregla porque mejora el trabajo y cuesta demasiado tiempo, y otro porque quienes comparan no coinciden. Uno sigue midiendo, uno se para tras 21 comparaciones sin distinguirse y uno espera porque sus trabajos se eligieron a mano. En los que se escalan se prefirió la versión con receta en 47 de 56 comparaciones y la persona cambió su trabajo el 51,8% de las veces.
 
-**Lo que esta medida no resuelve.** Quien compara sigue siendo una persona con su criterio. La comparación a ciegas quita el sesgo de saber cuál es cuál, no el de sus gustos. Las vueltas de revisión dependen también del cliente. Y diez comparaciones son pocas. La medida sirve para decidir si se escala una receta, no para ponerle precio.
+**Lo que esta medida no resuelve.** Quien compara sigue siendo una persona con su criterio. La comparación a ciegas quita el sesgo de saber cuál es cuál, no el de sus gustos. Las vueltas del cliente dependen también del cliente. Catorce comparaciones son pocas y no son del todo independientes si las hace el mismo equipo. La medida sirve para decidir si se escala una receta, no para ponerle precio. Por eso lo que aumenta no lleva euros en ninguna pantalla.
+
+### Las dos cuentas
+
+| | ↻ Lo hace por ti | ↗ Lo haces mejor |
+|---|---|---|
+| Qué se cuenta | Horas ahorradas, a la mitad, menos el coste de cada uso y el mantenimiento | Preferencia a ciegas, veces que la persona cambió su trabajo, vueltas del cliente y coste por entrega |
+| En la demo | 125,1 horas al mes son 4.752 € brutos y 2.108 € netos | 47 de 56, el 51,8%, 66,4 vueltas menos al mes |
+| Por qué | Una hora ahorrada no es una hora facturada | Un trabajo mejor no se multiplica por un precio hora |
 
 ## Si tienes cinco minutos
 
-Abre la demo y pulsa los diez pasos de **Empieza aquí**, en orden.
+Abre la demo y pulsa los cinco pasos de **Empieza aquí**, en orden. El botón de recorrido completo enseña seis más.
 
 | Paso | Qué vas a ver | Qué demuestra |
 |---|---|---|
-| 1. Un equipo como cliente | Qué hace, qué le importa, qué le frena y dónde se cae su recorrido | Cada equipo es un cliente distinto del programa |
-| 2. Descubre un caso | Tres preguntas, o una frase con tus palabras | El equipo encuentra su caso sin que nadie se lo asigne |
-| 3. Tres recetas combinadas | Una receta que automatiza prepara el material para dos que aumentan | Las recetas se encadenan por lo que reciben y entregan |
-| 4. La guía y la carpeta | Ocho verbos y doce recetas, cada una en su carpeta | Pedir bien es elegir un verbo, no escribir un texto largo |
-| 5. Dónde se cae la adopción | El 91% está formado y el 45,5% la usa cada semana | El problema ya no es el acceso ni la formación |
-| 6. Los dos listones | Siete pilotos que aumentan y ocho que automatizan | Un piloto puede escalarse aunque tarde más, si el trabajo sale mejor |
-| 7. Lo que piden los equipos | 230 búsquedas, el 63% para hacer mejor un trabajo | La demanda sale del uso, sin encuestas |
-| 8. Una a una frente a un programa | El mismo análisis en 24 turnos o en 3 | Cómo se usa el agente cambia el coste más que el modelo |
-| 9. Lo que cruza de un equipo a otro | El 49,1% de los usos ocurre fuera del equipo que mantiene la receta | El valor crece cuando un equipo usa lo que hizo otro |
-| 10. La página para el comité | Once puntos con las decisiones de hoy | Cada cifra está calculada y una comprobación lo verifica |
+| 1. Un equipo como cliente | Qué hace, qué le importa, qué le frena, dónde se cae su recorrido y un guion de quince minutos para su reunión | Cada equipo es un cliente distinto del programa |
+| 2. Tres recetas combinadas | Una receta que automatiza prepara el material para dos que aumentan, y tres comprobaciones antes de usarla | Las recetas se encadenan por lo que reciben y entregan |
+| 3. Los dos listones | Nueve pilotos que aumentan y ocho que automatizan | Un piloto puede escalarse aunque tarde más, si el trabajo sale mejor |
+| 4. Los primeros 90 días | Cinco hipótesis, un árbol de decisión por equipo y lo que se espera en cada tramo | Cómo se arranca sin autoridad sobre los equipos |
+| 5. La página para el comité | Once puntos, el puente con el programa global, los riesgos y lo que queda por decidir | Cada cifra está calculada y una comprobación lo verifica |
+
+El recorrido completo añade la búsqueda con tus palabras, la guía de verbos y la carpeta, dónde se cae la adopción, lo que piden los equipos, la comparación de una a una frente a un programa y lo que cruza de un equipo a otro.
+
+## Los primeros 90 días
+
+Esta parte es cómo arrancaría yo un trabajo así. No es un plan cerrado, es una estructura para decidir cada semana con datos.
+
+**Cinco hipótesis, cada una con lo que la desmentiría.** Con los datos de la demo cuatro se sostienen y una queda en duda. La que queda en duda es que la formación ya no sea el freno, porque solo dos de los seis equipos están casi del todo formados y usan poco la herramienta.
+
+**Un árbol de cinco preguntas, equipo por equipo.** La primera pregunta que un equipo no pasa dice dónde está y qué hacer.
+
+| Lo que se ve en el equipo | Dónde está | Qué haría |
+|---|---|---|
+| Usa poco y tampoco busca | No sabe por dónde empezar | Quince minutos en su reunión con un trabajo suyo |
+| Usa poco, busca y no encuentra | Faltan recetas para su trabajo | Pilotar lo más buscado sin salida |
+| Usa poco aunque encuentra | No entra en su semana | Una tarea fija de cada semana, hecha con la receta |
+| La usa y no repite | Prueba y lo deja | Sentarse con quien la dejó y arreglar el atasco |
+| Repite y le falta oferta | Usa lo que hay y pide más | Darle la cola y que pilote lo primero |
+| Repite, encuentra y no aporta | Usa y no devuelve | Pedirle una corrección concreta |
+
+Cada rama dice también qué medida se mira cada semana y cuándo se cambia de plan. Los umbrales están en `datos/grupo.json` y son supuestos.
+
+**Activación y retención sin contar la formación.** Un equipo está activado cuando en 30 días entrega al menos tres trabajos reales hechos con una receta. Está retenido cuando sigue activo en dos de las tres ventanas siguientes. En la demo un equipo se activó y no duró, que es lo que pasa tras una sesión que gusta y no entra en la semana.
+
+**Lo que no haría el primer día.** Un portal nuevo, una cifra por persona, un precio en euros para lo que aumenta, seis equipos a la vez y una receta sin dueño.
 
 ## El circuito
 
+0. **Antes de usar nada, tres comprobaciones.** Que el dato pueda correr donde toca, que el contrato con el cliente lo permita y que una persona responda del resultado. Una cadena corre siempre con el dato más delicado que toque.
 1. **Un equipo descubre su caso.** Elige un trabajo suyo y dice qué le ayudaría. Si hay recetas, las usa hoy. Si no, la búsqueda llega al programa.
 2. **Lo que se busca mucho y no existe entra como piloto.** La regla es que se haga más de tres veces al mes y que no haya una receta parecida.
 3. **Se mide con el listón puesto antes.** Un listón para lo que automatiza y otro para lo que aumenta.
@@ -81,7 +112,7 @@ recetas/
   estrategia/abogado-del-diablo/RECETA.md    recibe una propuesta, entrega las objeciones
 ```
 
-La guía de `guia/verbos.json` tiene ocho verbos. Prepara, comprueba, cuestiona, compara, explora, anticipa, interpreta y explica. El verbo elige la receta. Si a esa receta le falta algo que la persona no tiene, otra receta lo prepara antes. Así, quien quiere que le cuestionen el reparto de presupuesto y solo tiene los datos de la campaña recibe una cadena de tres recetas, mantenidas por tres equipos.
+La guía de `guia/verbos.json` tiene nueve verbos. Prepara, comprueba, cuestiona, compara, explora, anticipa, interpreta, traduce y explica. El verbo elige la receta. Si a esa receta le falta algo que la persona no tiene, otra receta lo prepara antes. Así, quien quiere que le cuestionen el reparto de presupuesto y solo tiene los datos de la campaña recibe una cadena de tres recetas, mantenidas por tres equipos.
 
 La respuesta trae la frase para pegar en el portal, lo que sigue en manos de la persona, cómo se medirá, dónde puede correr según el dato y el siguiente paso.
 
@@ -142,7 +173,7 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta docs/index.html y docs/hechos.json
-python -m pytest -q            # 76 pruebas
+python -m pytest -q            # 110 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```
@@ -155,13 +186,14 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 |---|---|
 | `circuito/demo.py` | Genera `datos/grupo.json` con una semilla fija |
 | `circuito/calculo.py` | Embudo, barreras, los dos listones, recetas compartidas, dónde corre cada caso y la regla de las tres veces |
+| `circuito/arranque.py` | Las hipótesis, el árbol de decisión por equipo y la activación y retención |
 | `circuito/descubrir.py` | Lee la carpeta de recetas y la guía, encadena recetas, arma la frase y suma lo que piden los equipos |
 | `circuito/medicion.py` | Las fuentes ficticias, la ejecución aislada del programa y la comparación de los dos modos |
 | `circuito/comite.py` | La página del comité y la comprobación de que cada cifra está en los hechos |
 | `circuito/equipo.py` | La parte de la página que mira cada equipo |
 | `circuito/panel.py` | La parte de quien dirige el programa y el montaje de la página |
-| `recetas/` | Doce recetas, una carpeta cada una |
-| `guia/verbos.json` | Los ocho verbos y las palabras que los activan |
+| `recetas/` | Quince recetas, una carpeta cada una |
+| `guia/verbos.json` | Los nueve verbos y las palabras que los activan |
 | `tests/` | Las pruebas, con nombres que dicen lo que protegen |
 
 ## Reglas que el código hace cumplir
@@ -169,10 +201,16 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 - **Los números los calcula el código.** La página del comité falla si cita una cifra que no está en los hechos.
 - **Ninguna cifra por persona.** Todo se mide por equipo, las búsquedas no guardan quién buscó y dos pruebas lo vigilan.
 - **El listón no se toca después.** La decisión de cada piloto sale de una función con sus casos de prueba, una por tipo.
-- **Una receta que aumenta no suma horas.** Otra prueba.
+- **Una receta que aumenta no suma horas ni lleva euros.** Dos pruebas.
+- **Unos trabajos elegidos a mano no deciden un piloto,** por buenos que salgan.
+- **Una cadena corre con el dato más delicado que toca.** Otra prueba.
 - **En una cadena, cada receta tiene lo que necesita antes de empezar.** Otra prueba.
 - **Un dato personal de cliente no corre en el portal del grupo,** aunque haya receta.
 - **El programa solo ve las fuentes.** No puede importar módulos ni abrir ficheros.
+
+## Summary in English
+
+A static, model-free demo of how I would run AI adoption across the teams of an agency group. Company and data are fictional. Teams discover their own use cases from their real work and get a chain of recipes (skills) to combine. The programme lead sees adoption by team, pilots judged against a bar fixed beforehand, what teams ask for and what moves between teams. Automation is measured in discounted hours. Augmentation is measured with a blind paired comparison, a second-rater agreement check and how often the person changed their own work, and it is never priced in euros. A 90-day view turns this into hypotheses, a per-team decision tree and team-level activation and retention. Code computes every number and the build fails if the committee page cites one that was not computed.
 
 ## Supuestos
 
@@ -180,9 +218,21 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 - Los precios por token y los tiempos por turno están en `circuito/medicion.py`.
 - Uso repetido significa haber usado la herramienta al menos tres de las últimas cuatro semanas.
 - En el grupo ficticio todavía no existe un entorno donde un agente corra junto al dato del cliente.
-- Los umbrales del listón de aumento están en `datos/grupo.json`. Diez comparaciones, un 10% de probabilidad de azar como mucho, veinte comparaciones como tope y un 25% de tiempo añadido.
+- Los umbrales del listón de aumento están en `datos/grupo.json`. Diez comparaciones, cinco repetidas por una segunda persona con un 70% de acuerdo, un 5% de probabilidad de azar como mucho, veinte comparaciones como tope y un 25% de tiempo añadido.
+- De las horas ahorradas solo se cuenta la mitad, y cada receta cuesta dos horas al mes de mantener. Los dos números son supuestos.
+- Los umbrales del árbol de los 90 días también son supuestos.
+
+## Lo que vendría después
+
+Ideas que encajan y no están hechas.
+
+- Un botón de «aquí me atasqué» en cada receta, con cuatro motivos y sin nombre, para que las barreras salgan del uso y no solo de la encuesta.
+- Emparejar a un equipo que usa mucho una receta con otro que la busca y no la usa.
+- Una ficha de caso documentado por cada piloto que se escala, lista para una propuesta a cliente.
+- Una revisión periódica de la carpeta que marque recetas sin corregir en mucho tiempo o que se pisan entre sí.
 
 ## Límites
+
 
 - Los datos son inventados. En una empresa real el embudo saldría de los registros de uso de su portal y la encuesta de sus equipos.
 - No se conecta a ninguna plataforma publicitaria ni a ningún portal de IA.

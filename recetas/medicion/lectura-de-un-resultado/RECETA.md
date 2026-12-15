@@ -8,6 +8,8 @@ verbos: interpreta, explica
 palabras: resultado, medición, decisión, estudio, panel, informe, explicar, marca
 recibe: resultado
 entrega: lectura
+toca: interno
+firma: Quien toma la decisión
 paso: interpreta el resultado y dime qué decisión cambia y cuál no
 ---
 # Lectura de un resultado

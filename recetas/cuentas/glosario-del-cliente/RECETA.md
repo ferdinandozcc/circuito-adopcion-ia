@@ -8,6 +8,8 @@ verbos: prepara
 palabras: glosario, términos, siglas, vocabulario
 recibe: documentos_del_cliente
 entrega: glosario
+toca: cliente
+firma: Quien lleva la cuenta
 paso: prepara el glosario de términos del cliente
 ---
 # Glosario del cliente

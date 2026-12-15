@@ -51,18 +51,34 @@ RECETAS = [  # id, nombre, tipo, equipo dueño, piloto de origen, minutos ahorra
     ("R12", "Comprobación de afirmaciones", "aumenta", "Salud", "A6", None, {"Salud": 20, "Creatividad": 5}, 25, 2),
 ]
 
-# Pilotos de aumento. No se miden en horas. Una persona de otro equipo compara a ciegas el trabajo hecho con y sin la receta,
-# con criterios escritos antes, y se cuentan las vueltas de revisión.
-# id, equipo, tarea, receta, pares comparados, pares en que se prefirió la versión con receta, qué vueltas se cuentan, vueltas antes,
-# vueltas después, minutos antes, minutos después, veces que el trabajo cambió tras usarla, usos al mes, hay revisor a ciegas
+# Pilotos de aumento. No se miden en horas. Se comparan entregas seguidas de una ventana fija, no las mejores. Una persona de
+# otro equipo elige a ciegas entre el trabajo hecho con y sin la receta, con criterios escritos antes. Una segunda persona repite
+# parte de las comparaciones para ver si coinciden. Las vueltas de revisión se cuentan aparte, las internas y las del cliente.
+# id, equipo, tarea, receta, pares, pares en que se prefirió la versión con receta, entregas seguidas, pares vistos por dos personas,
+# pares en que coincidieron, quién devuelve, vueltas fuera antes y después, vueltas internas antes y después, minutos antes y después,
+# veces que la persona cambió su trabajo tras usarla, usos al mes, hay quien compare a ciegas, coste por uso en euros
 PILOTOS_AUMENTO = [
-    ("A1", "Estrategia", "Cuestionar una recomendación antes de presentarla", "R7", 14, 11, "con el cliente", 2.4, 1.6, 150, 165, 5, 14, True),
-    ("A2", "Datos y medición", "Leer un resultado de medición con quien decide", "R8", 12, 10, "con el cliente", 1.9, 1.3, 90, 95, 4, 10, True),
-    ("A3", "Creatividad", "Abrir territorios antes de elegir una idea", "R9", 15, 13, "con el cliente", 2.8, 2.0, 180, 170, 9, 14, True),
-    ("A4", "Cuentas", "Anticipar las preguntas del cliente antes de la reunión", "R10", 16, 13, "con el cliente", 2.1, 1.5, 40, 70, 7, 12, True),
-    ("A5", "Medios", "Comparar tres repartos de presupuesto", "R11", 8, 6, "con el cliente", 2.2, 1.7, 240, 260, 3, 6, True),
-    ("A6", "Salud", "Comprobar afirmaciones antes de la revisión médico-legal", "R12", 15, 13, "de la revisión médico-legal", 3.1, 1.2, 60, 50, 11, 20, True),
-    ("A7", "Datos y medición", "Elegir el método para medir una campaña", None, 21, 11, "con el cliente", 1.4, 1.4, 180, 200, 2, 4, True),
+    ("A1", "Estrategia", "Cuestionar una recomendación antes de presentarla", "R7", 14, 11, True, 6, 5, "del cliente", 2.4, 1.6, 1.2, 1.5, 150, 165, 5, 14, True, 0.60),
+    ("A2", "Datos y medición", "Leer un resultado de medición con quien decide", "R8", 12, 10, True, 5, 4, "del cliente", 1.9, 1.3, 1.0, 1.0, 90, 95, 4, 10, True, 0.35),
+    ("A3", "Creatividad", "Abrir territorios antes de elegir una idea", "R9", 15, 13, True, 6, 5, "del cliente", 2.8, 2.0, 1.5, 1.3, 180, 170, 9, 14, True, 0.50),
+    ("A4", "Cuentas", "Anticipar las preguntas del cliente antes de la reunión", "R10", 16, 13, True, 6, 5, "del cliente", 2.1, 1.5, 0.6, 0.7, 40, 70, 7, 12, True, 0.30),
+    ("A5", "Medios", "Comparar tres repartos de presupuesto", "R11", 8, 6, True, 3, 3, "del cliente", 2.2, 1.7, 1.1, 1.2, 240, 260, 3, 6, True, 0.80),
+    ("A6", "Salud", "Comprobar afirmaciones antes de la revisión médico-legal", "R12", 15, 13, True, 6, 6, "de la revisión médico-legal", 3.1, 1.2, 1.0, 0.8, 60, 50, 11, 20, True, 0.45),
+    ("A7", "Datos y medición", "Elegir el método para medir una campaña", None, 21, 11, True, 8, 6, "del cliente", 1.4, 1.4, 0.9, 0.9, 180, 200, 2, 4, True, 0.40),
+    ("A8", "Creatividad", "Elegir entre dos conceptos con criterios de marca", None, 14, 11, True, 6, 3, "del cliente", 2.0, 1.6, 1.4, 1.4, 90, 95, 6, 8, True, 0.35),
+    ("A9", "Cuentas", "Preparar el argumentario de una renovación", None, 12, 12, False, 5, 5, "del cliente", 1.8, 1.0, 0.8, 0.8, 120, 110, 0, 5, True, 0.40),
+]
+
+# Entregas hechas con una receta en cada ventana de 30 días, de la más antigua a la más reciente. Por equipo, nunca por persona.
+VENTANAS = {"Medios": [0, 2, 5, 9, 8, 10], "Datos y medición": [4, 9, 12, 15, 14, 16], "Creatividad": [0, 1, 3, 2, 1, 4],
+            "Estrategia": [1, 3, 6, 7, 5, 8], "Cuentas": [2, 6, 9, 11, 12, 10], "Salud": [0, 0, 1, 3, 2, 4]}
+
+# Lo que llega del programa global y cómo está en España. Capacidad, estado y nota.
+GLOBAL = [
+    ("Portal del grupo con varios modelos", "Adoptada", "Todos los equipos tienen acceso."),
+    ("Formación común en IA", "Adoptada", "Hecha casi por completo. No se ha convertido en uso semanal."),
+    ("Biblioteca de recetas", "Adaptada aquí", "Con dueño por equipo, dos tipos de receta y registro de correcciones."),
+    ("Agentes dentro del portal", "Pendiente", "Este mercado los probará con los casos que hoy esperan al dato."),
 ]
 
 # A quién sirve el circuito en cada equipo. Es un papel, nunca una persona.
@@ -135,6 +151,13 @@ TAREAS = [
      ["prepara"], "borrador material profesional sanitario", "P6", "tener un primer borrador"),
     ("T25", "Salud", "Respuesta a encuestas de pacientes", "documento", "cliente_personal", False, 10, 180, ["respuestas_de_encuesta"],
      ["prepara"], "respuesta encuestas pacientes", None, "entender qué dicen los pacientes"),
+    ("T27", "Datos y medición", "Decidir si los datos de un cliente sirven para medir", "decisión", "cliente", True, 5, 120, ["datos_de_campaña"],
+     ["comprueba"], "datos sirven medir cliente fundamento modelo", None, "no prometer una medición que los datos no aguantan"),
+    ("T28", "Medios", "Convertir un resultado de medición en cambios del plan", "decisión", "cliente", True, 6, 120, ["datos_de_campaña"],
+     ["traduce"], "convertir resultado medición cambios plan ajustes", None, "cambiar el plan con lo que dice la medición"),
+    ("T29", "Cuentas", "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio", "decisión", "cliente", True, 4, 180,
+     ["briefing_del_concurso"], ["compara", "cuestiona"], "capacidades propuesta nuevo negocio concurso alcance", None,
+     "proponer al cliente solo lo que se puede cumplir"),
     ("T26", "Salud", "Explicar un estudio a un equipo no médico", "decisión", "publico", True, 6, 90, ["resultado"],
      ["explica"], "explicar estudio equipo médico resultado", "A2", "que el equipo entienda el estudio"),
 ]
@@ -207,9 +230,13 @@ def generar() -> dict:
         "barreras": BARRERAS, "encuesta": ENCUESTA, "pilotos": pilotos, "recetas": recetas,
         "casos": [{"caso": c, "equipo": e, "dato": d, "contrato_permite_portal": p, "horas_mes": h}
                   for c, e, d, p, h in CASOS],
-        "pilotos_aumento": [{"id": i, "equipo": e, "tarea": t, "receta": r, "pares": n, "preferidas": k, "vueltas_de": vd, "vueltas_antes": va,
-                             "vueltas_despues": vp, "min_antes": ma, "min_despues": md, "cambio": c, "usos_mes": u, "revisor": rv}
-                            for i, e, t, r, n, k, vd, va, vp, ma, md, c, u, rv in PILOTOS_AUMENTO],
+        "pilotos_aumento": [{"id": i, "equipo": e, "tarea": t, "receta": r, "pares": n, "preferidas": k, "seguidas": sg, "dobles": db,
+                             "acuerdos": ac, "vueltas_de": vd, "vueltas_antes": va, "vueltas_despues": vp, "internas_antes": ia,
+                             "internas_despues": ip, "min_antes": ma, "min_despues": md, "cambio": c, "usos_mes": u, "revisor": rv,
+                             "coste_eur": k2}
+                            for i, e, t, r, n, k, sg, db, ac, vd, va, vp, ia, ip, ma, md, c, u, rv, k2 in PILOTOS_AUMENTO],
+        "ventanas": VENTANAS,
+        "global": [{"capacidad": c, "estado": e, "nota": n} for c, e, n in GLOBAL],
         "personas": {e: {"hace": a, "le_importa": b, "le_frena": c} for e, (a, b, c) in PERSONAS.items()},
         "tareas": [{"id": i, "equipo": e, "trabajo": t, "termina": f, "dato": d, "contrato_permite_portal": p, "veces_mes": v,
                     "minutos": m, "tiene": ti, "verbos": vb, "palabras": pa, "piloto": pi, "sirve_para": sp}
@@ -219,7 +246,11 @@ def generar() -> dict:
                        for t, e, v, m, d, r in PROPUESTAS],
         "supuestos": {"coste_hora_eur": 38.0, "liston_reduccion": 0.30, "liston_correcciones": 0.15,
                       "minimo_mediciones": 10, "entorno_cliente_disponible": False,
-                      "aumento_minimo_pares": 10, "aumento_azar_maximo": 0.10, "aumento_tope_pares": 20, "aumento_tiempo_maximo": 0.25},
+                      "aumento_minimo_pares": 10, "aumento_azar_maximo": 0.05, "aumento_tope_pares": 20, "aumento_tiempo_maximo": 0.25,
+                      "aumento_minimo_dobles": 5, "aumento_acuerdo_minimo": 0.70, "criterio_bajo": 0.10, "criterio_alto": 0.80,
+                      "realizacion": 0.5, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
+                      "arbol": {"busquedas_por_persona": 0.8, "pct_listo": 45.0, "pct_semanal": 40.0, "repite_de_semanal": 60.0,
+                                "pct_aportan": 10.0}},
     }
 
 
