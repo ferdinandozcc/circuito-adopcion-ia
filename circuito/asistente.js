@@ -120,7 +120,7 @@ var conocida=A.tarea(s.tarea||o.tarea,D),dol=o.dolores[0];
 if(conocida)dol=o.dolores.filter(function(x){return conocida.verbos.indexOf(x.verbo)>=0;})[0]||dol;
 if(dol&&(!s.dolor||e.pregunta==='dolor'))pon('dolor',dol.id);
 if(!s.tarea&&!s.nombre){
-if(e.literal){if(texto.split(/\s+/).filter(function(w){return w.length>=3;}).length>=2||o.dolores.length||o.dato||o.termina){pon('nombre',texto.slice(0,90));e.literal=false;if(!e.entrada)e.entrada='libre';}}
+if(e.literal){if(texto.split(/\s+/).filter(function(w){return w.length>=3;}).length>=2||o.dolores.length||o.dato||o.termina){pon('nombre',texto.slice(0,90));e.literal=false;e.entrada='libre';}}
 else if(o.tarea){pon('tarea',o.tarea);if(!e.entrada)e.entrada='trabajo';}
 else if(o.candidatas.length){if(!e.entrada)e.entrada=o.dolores.length?'queja':'trabajo';e.pregunta='trabajo';e.fallos=0;
 di('pregunta','He reconocido «'+o.reconocidas.join(', ')+'». ¿Cuál de estos trabajos se parece más?',{slot:'trabajo',
@@ -137,7 +137,7 @@ if(!lleno&&e.fallos>=2){e.pregunta='trabajo';di('no_entiendo','No conozco ningú
 opciones:[A.op('Apúntalo con mis palabras y sigue','nombre',e.texto),A.op('Prefiero hablar con una persona','humano',1)]});return {estado:e,respuestas:out};}
 /* Escribió algo y no se parece a ningún trabajo apuntado. Se le pide un nombre corto y se conserva lo que sí se reconoció */
 if(e.texto&&!mensaje.slot&&e.pregunta!=='equipo'){e.literal=true;e.pregunta='nombre';
-di(lleno?'pregunta':'no_entiendo',(lleno?'No tengo apuntado ningún trabajo parecido':'No he reconocido ningún trabajo en lo que has escrito')+(s.equipo?' en '+s.equipo:'')+'. ¿Cómo lo llamarías, en pocas palabras? También puedes elegir uno de los habituales.',
+di(lleno?'pregunta':'no_entiendo',(lleno?'No tengo apuntado ningún trabajo parecido':'No he reconocido ningún trabajo en lo que has escrito')+(s.equipo?' en '+s.equipo:'')+'. ¿Cómo lo llamarías, en pocas palabras? '+(s.equipo?'También puedes elegir uno de los habituales.':'Si lo prefieres, dime de qué equipo eres y te enseño los habituales.'),
 {slot:'nombre',opciones:s.equipo?A.opciones('trabajo',e,D,TD).slice(0,-1):A.opciones('equipo',e,D,TD)});return {estado:e,respuestas:out};}
 if(!s.equipo){pregunta('equipo');return {estado:e,respuestas:out};}
 pregunta('trabajo',s.dolor?'¿En cuál de estos trabajos te pasa?':'Estos son trabajos habituales de '+s.equipo+'. ¿Cuál es el tuyo?');return {estado:e,respuestas:out};}
