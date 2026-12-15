@@ -4,6 +4,10 @@
 
 **[Abrir la demo en vivo](https://ferdinandozcc.github.io/circuito-adopcion-ia/)**
 
+Conseguir que la gente use la IA es importante. No es suficiente.
+
+El reto de verdad es convertir esa adopción en nuevas formas de trabajar, en procesos rediseñados y pensados desde la IA, en mejores decisiones y en valor de negocio que se pueda medir. Para eso hay que unir tecnología, personas y transformación del negocio.
+
 Una empresa puede formar a casi toda su plantilla, dar acceso a todos y tener a menos de la mitad usando la IA cada semana. Este repositorio trata de lo que pasa después de la formación.
 
 Tiene dos entradas, porque la adopción tiene dos lados.
@@ -214,7 +218,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 
 ## Summary in English
 
-A static, model-free demo of how I would run AI adoption across the teams of an agency group. Company and data are fictional. Teams discover their own use cases from their real work and get a chain of recipes (skills) to combine. The programme lead sees adoption by team, pilots judged against a bar fixed beforehand, what teams ask for and what moves between teams. Automation is measured in discounted hours. Augmentation is measured with a blind paired comparison, a second-rater agreement check and how often the person changed their own work, and it is never priced in euros. A 90-day view turns this into hypotheses, a per-team decision tree and team-level activation and retention. Code computes every number and the build fails if the committee page cites one that was not computed.
+Getting people to use AI is important, and it is not enough. The real challenge is turning adoption into new ways of working, redesigned and AI-native processes, better decisions and measurable business value, by connecting technology, people and business transformation. This is a static, model-free demo of how I would run AI adoption across the teams of an agency group. Company and data are fictional. Teams discover their own use cases from their real work and get a chain of recipes (skills) to combine. The programme lead sees adoption by team, pilots judged against a bar fixed beforehand, what teams ask for and what moves between teams. Automation is measured in discounted hours. Augmentation is measured with a blind paired comparison, a second-rater agreement check and how often the person changed their own work, and it is never priced in euros. A 90-day view turns this into hypotheses, a per-team decision tree and team-level activation and retention. Code computes every number and the build fails if the committee page cites one that was not computed.
 
 ## Supuestos
 
