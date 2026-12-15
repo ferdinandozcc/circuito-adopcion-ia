@@ -1,4 +1,4 @@
-![Recorrido corto por el panel](docs/cabecera.gif)
+![Recorrido corto por la demo](docs/cabecera.gif)
 
 # Circuito de adopción de IA
 
@@ -10,13 +10,13 @@ El reto de verdad es convertir esa adopción en nuevas formas de trabajar, en pr
 
 Una empresa puede formar a casi toda su plantilla, dar acceso a todos y tener a menos de la mitad usando la IA cada semana. Este repositorio trata de lo que pasa después de la formación.
 
-Tiene dos entradas, porque la adopción tiene dos lados.
+Tiene dos entradas, porque la adopción tiene dos lados. Cada una es una página, y la portada lleva a las dos.
 
 | | Para tu equipo | Para quien dirige el programa |
 |---|---|---|
 | La pregunta | En qué trabajo mío me sirve y cómo lo pido | Dónde está la adopción y qué se escala |
-| Lo que ve | Su recorrido, sus casos de más valor, las recetas que puede combinar | El embudo por equipo, los pilotos, lo que piden los equipos y lo que se comparte |
-| Lo que deja | Una búsqueda que dice qué trabajo le importa | Una decisión calculada y una página para el comité |
+| Lo que ve | Un asistente que hace la primera conversación, su recorrido, sus casos de más valor y las recetas que puede combinar | El embudo por equipo, los pilotos, lo que piden los equipos y lo que se comparte |
+| Lo que deja | Una ficha que dice qué trabajo le importa, y que llega a la otra página | Una decisión calculada y una página para el comité |
 
 Todo corre sobre el Grupo Meridiana, un grupo de agencias ficticio con seis equipos y 211 personas. Los datos están generados para esta demostración. El método, las reglas y las pruebas son reales.
 
@@ -56,6 +56,24 @@ En los datos de la demo hay nueve pilotos de este tipo. Cuatro se escalan. Uno s
 | Qué se cuenta | Horas ahorradas, a la mitad, menos el coste de cada uso y el mantenimiento | Preferencia a ciegas, veces que la persona cambió su trabajo, vueltas del cliente y coste por entrega |
 | En la demo | 88,9 horas al mes a 38 € son 3.378 € brutos y 1.428 € netos | 47 de 56, el 51,8%, 48,4 vueltas menos al mes |
 | Por qué | Una hora ahorrada no es una hora facturada | Un trabajo mejor no se multiplica por un precio hora |
+
+## El asistente, que hace la primera conversación
+
+Un equipo experto pequeño no llega a todos los equipos sentándose con cada persona. La primera conversación casi siempre pregunta lo mismo, por dónde empiezo, y la respuesta ya está escrita en la carpeta de recetas.
+
+El asistente hace ese primer triaje. Pregunta qué trabajo te está dando guerra, entiende un trabajo o una queja, y devuelve qué receta hay, la frase para pedirla, tres comprobaciones antes de usarla y qué sigue siendo tuyo. Si el trabajo puede ir por dos caminos, lo pregunta. Si no entiende, lo dice, enseña lo que ha reconocido y ofrece hablar con una persona. Si aparecen datos personales, para.
+
+| | Hoy, con sesiones uno a uno | Con el asistente delante |
+|---|---|---|
+| Primer contacto | 42 de las 64 sesiones del mes | Lo hace el asistente en unos minutos, sin esperar hueco |
+| Agenda del equipo experto | Llena de primeras conversaciones | 31,5 horas al mes cambian de uso, 7,9 por persona |
+| Lo que el programa aprende | Lo que cada persona experta recuerde | Una ficha por conversación, por equipo y sin nombres |
+
+**El conocimiento vuelve.** Cada conversación deja una ficha con el equipo, el trabajo dicho con sus palabras, el tipo, el dato y con qué se encontró. Envía una desde la página del equipo y ábrela en la del programa. Aparece en la cola de lo que piden los equipos. En el grupo ficticio, 9 de los 17 pilotos nacieron de una búsqueda de un equipo.
+
+**Lo que no hace.** No se gana la confianza de un equipo que desconfía, no decide si los datos de un cliente aguantan un modelo de medición y no rediseña un proceso que cruza tres equipos. Las horas que libera son para eso. Son horas que cambian de uso, no un ahorro en euros, y salen de supuestos que están a la vista.
+
+**Lo que es de verdad.** En la demo no hay ningún modelo. El asistente sigue un guion, reconoce palabras y lo dice en su primer mensaje. Lo que sí es real es el fichero `docs/asistente.md`, que se genera solo desde la carpeta de recetas y la guía. Son las instrucciones para montar el mismo asistente en un portal de IA con un modelo. Cuando una receta cambia, el asistente cambia con ella.
 
 ## El taller del equipo, que funciona con lo que escribes
 
@@ -118,19 +136,20 @@ La pestaña de procesos enseña cuatro procesos de principio a fin, como son hoy
 
 ## Si tienes cinco minutos
 
-Abre la demo y pulsa los siete pasos de **Empieza aquí**, en orden. El botón de recorrido completo enseña seis más.
+Abre la demo y sigue las ocho paradas de la portada, en orden. Cada una abre la página que toca y señala dónde mirar. El botón de recorrido completo enseña ocho más.
 
 | Paso | Qué vas a ver | Qué demuestra |
 |---|---|---|
-| 1. Un equipo como cliente | Qué hace, qué le importa, qué le frena, dónde se cae su recorrido y un guion de quince minutos para su reunión | Cada equipo es un cliente distinto del programa |
+| 1. El asistente | Una conversación que acaba en una receta, una frase para pedirla y una ficha para el programa | La primera conversación no necesita la agenda de una persona experta |
 | 2. El taller del equipo | Una herramienta que funciona con lo que escribas. Añade un trabajo y mira cómo cambian el orden y la hoja de ruta | Los equipos descubren su caso y salen con un plan propio |
 | 3. Tres recetas combinadas | Una receta que automatiza prepara el material para dos que aumentan, y tres comprobaciones antes de usarla | Las recetas se encadenan por lo que reciben y entregan |
-| 4. Los dos listones | Nueve pilotos que aumentan y ocho que automatizan | Un piloto puede escalarse aunque tarde más, si el trabajo sale mejor |
-| 5. Un proceso entero, antes y después | Tres tiras de días, una por versión, con las esperas en gris | La diferencia entre asistir una tarea y rediseñar un proceso se ve en diez segundos |
-| 6. Los primeros 90 días | Cinco hipótesis, un árbol de decisión por equipo y lo que se espera en cada tramo | Cómo se arranca sin autoridad sobre los equipos |
-| 7. La página para el comité | Doce puntos, el puente con el programa global, los riesgos y lo que queda por decidir | Cada cifra está calculada y una comprobación lo verifica |
+| 4. Tu ficha llega al programa | La ficha que enviaste en el paso 1, en la cola de lo que piden los equipos | El conocimiento va de los equipos al programa, y no solo al revés |
+| 5. Los dos listones | Nueve pilotos que aumentan y ocho que automatizan | Un piloto puede escalarse aunque tarde más, si el trabajo sale mejor |
+| 6. Un proceso entero, antes y después | Tres tiras de días, una por versión, con las esperas en gris | La diferencia entre asistir una tarea y rediseñar un proceso se ve en diez segundos |
+| 7. Los primeros 90 días | Cinco hipótesis, un árbol de decisión por equipo y lo que se espera en cada tramo | Cómo se arranca sin autoridad sobre los equipos |
+| 8. La página para el comité | Doce puntos, el puente con el programa global, los riesgos y lo que queda por decidir | Cada cifra está calculada y una comprobación lo verifica |
 
-El recorrido completo añade la búsqueda con tus palabras, la guía de verbos y la carpeta, dónde se cae la adopción, lo que piden los equipos, la comparación de una a una frente a un programa y lo que cruza de un equipo a otro.
+El recorrido completo añade un equipo visto como cliente, la búsqueda con tus palabras, la agenda que libera el asistente, la guía de verbos y la carpeta, dónde se cae la adopción, lo que piden los equipos, la comparación de una a una frente a un programa y lo que cruza de un equipo a otro.
 
 ## Los primeros 90 días
 
@@ -242,13 +261,13 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
-python build.py                # monta docs/index.html y docs/hechos.json
-python -m pytest -q            # 211 pruebas
+python build.py                # monta las tres páginas de docs/, asistente.md y hechos.json
+python -m pytest -q            # 234 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```
 
-Las pruebas del taller necesitan Node para ejecutar las reglas de la página. Sin Node se saltan.
+Las pruebas del taller y del asistente necesitan Node para ejecutar las reglas de la página. Sin Node se saltan.
 
 El paquete `circuito` usa solo la biblioteca estándar de Python.
 
@@ -260,14 +279,16 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 | `circuito/calculo.py` | Embudo, barreras, los dos listones, recetas compartidas, dónde corre cada caso y la regla de las tres veces |
 | `circuito/arranque.py` | Las hipótesis, el árbol de decisión por equipo y la activación y retención |
 | `circuito/taller.py` y `taller.js` | El taller del equipo. Las mismas reglas en los dos sitios, con pruebas que comprueban que coinciden |
+| `circuito/asistente.py` y `asistente.js` | El asistente. Python prepara el catálogo, las cifras del triaje y las instrucciones para un portal. La conversación corre en la página y las pruebas la ejecutan entera |
 | `circuito/procesos.py` | Los procesos enteros, sus medidas, la regla que protege las decisiones y cuándo se pilota y se escala cada uno |
 | `circuito/descubrir.py` | Lee la carpeta de recetas y la guía, encadena recetas, arma la frase y suma lo que piden los equipos |
 | `circuito/medicion.py` | Las fuentes ficticias, la ejecución aislada del programa y la comparación de los dos modos |
 | `circuito/comite.py` | La página del comité y la comprobación de que cada cifra está en los hechos |
 | `circuito/equipo.py` | La parte de la página que mira cada equipo |
-| `circuito/panel.py` | La parte de quien dirige el programa y el montaje de la página |
+| `circuito/panel.py` | La parte de quien dirige el programa, la portada y el montaje de las tres páginas |
 | `recetas/` | Quince recetas, una carpeta cada una |
 | `guia/verbos.json` | Los nueve verbos y las palabras que los activan |
+| `guia/quejas.json` | Nueve quejas con sus palabras, y a qué dolor lleva cada una |
 | `tests/` | Las pruebas, con nombres que dicen lo que protegen |
 
 ## Reglas que el código hace cumplir
@@ -277,6 +298,9 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 - **El listón no se toca después.** La decisión de cada piloto sale de una función con sus casos de prueba, una por tipo.
 - **Una receta que aumenta no suma horas ni lleva euros.** Dos pruebas.
 - **Lo que calcula la página coincide con lo que calcula el código.** Las pruebas ejecutan las reglas del taller con Node y las comparan caso por caso.
+- **El asistente no se inventa una receta.** Si no reconoce el trabajo dos veces, lo dice y ofrece una persona. Una prueba ejecuta esa conversación.
+- **La respuesta del asistente es la que calcula el código.** Una prueba recorre todos los trabajos conocidos y compara la cadena, la frase y el siguiente paso.
+- **La ficha que llega al programa no lleva a ninguna persona.** Lleva el equipo, y lo que se lee del navegador se limpia antes de enseñarlo.
 - **Unos trabajos elegidos a mano no deciden un piloto,** por buenos que salgan.
 - **Un rediseño no quita una decisión que hoy toma una persona.** Si lo hace, no se puede pilotar.
 - **Un proceso más rápido y peor no se escala.** Otra prueba.
@@ -287,7 +311,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 
 ## Summary in English
 
-Getting people to use AI is important, and it is not enough. The real challenge is turning adoption into new ways of working, redesigned and AI-native processes, better decisions and measurable business value, by connecting technology, people and business transformation. This is a static, model-free demo of how I would run AI adoption across the teams of an agency group. Company and data are fictional. Teams discover their own use cases from their real work and get a chain of recipes (skills) to combine. The programme lead sees adoption by team, pilots judged against a bar fixed beforehand, what teams ask for and what moves between teams. Whole processes are shown before and after, measured in calendar days, handoffs and human decisions kept, with a rule that a redesign may never remove a human decision. Automation is measured in discounted hours. Augmentation is measured with a blind paired comparison, a second-rater agreement check and how often the person changed their own work, and it is never priced in euros. A 90-day view turns this into hypotheses, a per-team decision tree and team-level activation and retention. Code computes every number and the build fails if the committee page cites one that was not computed.
+Getting people to use AI is important, and it is not enough. The real challenge is turning adoption into new ways of working, redesigned and AI-native processes, better decisions and measurable business value, by connecting technology, people and business transformation. This is a static, model-free demo of how I would run AI adoption across the teams of an agency group. Company and data are fictional. Teams discover their own use cases from their real work and get a chain of recipes (skills) to combine. A scripted, rule-based assistant handles the first conversation that would otherwise need a slot in an expert's calendar, and each conversation leaves a team-level record that shows up on the programme page, so knowledge flows from teams to the programme as well. The same catalogue and guardrails are generated as a ready-to-paste instruction file for an assistant on a real AI portal. The programme lead sees adoption by team, pilots judged against a bar fixed beforehand, what teams ask for and what moves between teams. Whole processes are shown before and after, measured in calendar days, handoffs and human decisions kept, with a rule that a redesign may never remove a human decision. Automation is measured in discounted hours. Augmentation is measured with a blind paired comparison, a second-rater agreement check and how often the person changed their own work, and it is never priced in euros. A 90-day view turns this into hypotheses, a per-team decision tree and team-level activation and retention. Code computes every number and the build fails if the committee page cites one that was not computed.
 
 ## Supuestos
 
@@ -298,6 +322,7 @@ Getting people to use AI is important, and it is not enough. The real challenge 
 - Los umbrales del listón de aumento están en `datos/grupo.json`. Diez comparaciones, cinco repetidas por una segunda persona con un 70% de acuerdo, un 5% de probabilidad de azar como mucho, veinte comparaciones como tope y un 25% de tiempo añadido.
 - De las horas ahorradas solo se cuenta la mitad, y cada receta cuesta dos horas al mes de mantener. Los dos números son supuestos.
 - Los umbrales del árbol de los 90 días también son supuestos.
+- El triaje supone cuatro personas expertas, dieciséis sesiones al mes cada una, 45 minutos por sesión y un 65% de primer contacto. Un programa real pone sus cifras en `datos/grupo.json`.
 
 ## Lo que vendría después
 
@@ -313,6 +338,8 @@ Ideas que encajan y no están hechas.
 
 - Los datos son inventados. En una empresa real el embudo saldría de los registros de uso de su portal y la encuesta de sus equipos.
 - No se conecta a ninguna plataforma publicitaria ni a ningún portal de IA.
+- El asistente de la demo reconoce palabras y no entiende frases. Con un modelo detrás entendería más, y también habría que probar que respeta las reglas, cosa que aquí garantiza el guion.
+- Las fichas del asistente viven en el navegador de quien prueba la demo. En un programa real irían a un registro del portal.
 - No hay modelo en ninguna parte. La comparación mide texto, no calidad de respuesta.
 - La encuesta de barreras admite una sola respuesta por persona. Una real pediría ordenar varias.
 - Las cifras de los pilotos están puestas para que se vean todos los casos, incluidos los que salen mal. No son resultados de nadie.

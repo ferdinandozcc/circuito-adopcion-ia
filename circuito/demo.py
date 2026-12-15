@@ -69,6 +69,12 @@ PILOTOS_AUMENTO = [
     ("A9", "Cuentas", "Preparar el argumentario de una renovación", None, 12, 12, False, 5, 5, "del cliente", 1.8, 1.0, 0.8, 0.8, 120, 110, 0, 5, True, 0.40),
 ]
 
+# De dónde salió la idea de cada piloto. "busqueda" es que varios equipos lo buscaron y no había nada. "programa" es que lo propuso
+# quien dirige el programa. Sirve para ver cuánto del trabajo nace de lo que piden los equipos.
+ORIGEN = {"P1": "programa", "P2": "programa", "P3": "busqueda", "P4": "programa", "P5": "busqueda", "P6": "programa", "P7": "programa",
+          "P8": "busqueda", "A1": "busqueda", "A2": "busqueda", "A3": "programa", "A4": "busqueda", "A5": "busqueda", "A6": "busqueda",
+          "A7": "programa", "A8": "programa", "A9": "busqueda"}
+
 # Entregas hechas con una receta en cada ventana de 30 días, de la más antigua a la más reciente. Por equipo, nunca por persona.
 VENTANAS = {"Medios": [0, 2, 5, 9, 8, 10], "Datos y medición": [4, 9, 12, 15, 14, 16], "Creatividad": [0, 1, 3, 2, 1, 4],
             "Estrategia": [1, 3, 6, 7, 5, 8], "Cuentas": [2, 6, 9, 11, 12, 10], "Salud": [0, 0, 1, 3, 2, 4]}
@@ -378,6 +384,7 @@ def generar() -> dict:
                              "internas_despues": ip, "min_antes": ma, "min_despues": md, "cambio": c, "usos_mes": u, "revisor": rv,
                              "coste_eur": k2}
                             for i, e, t, r, n, k, sg, db, ac, vd, va, vp, ia, ip, ma, md, c, u, rv, k2 in PILOTOS_AUMENTO],
+        "origen_pilotos": ORIGEN,
         "ventanas": VENTANAS,
         "procesos": json.loads(json.dumps(PROCESOS)),
         "global": [{"capacidad": c, "estado": e, "nota": n} for c, e, n in GLOBAL],
@@ -393,7 +400,10 @@ def generar() -> dict:
                       "aumento_minimo_pares": 10, "aumento_azar_maximo": 0.05, "aumento_tope_pares": 20, "aumento_tiempo_maximo": 0.25,
                       "aumento_minimo_dobles": 5, "aumento_acuerdo_minimo": 0.70, "criterio_bajo": 0.10, "criterio_alto": 0.80,
                       "realizacion": 0.5, "proceso_minimo_ciclos": 6, "proceso_reduccion": 0.20, "proceso_trabajo_sin_ciclo": 0.30, "horas_por_dia": 8, "proceso_cobertura": 0.5, "proceso_espera": 0.4,
-                      "correlacion_clara": 0.6, "correlacion_minima": 0.3, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
+                      "correlacion_clara": 0.6,
+                      # el equipo experto y sus primeras sesiones. Todo esto son supuestos para dar una idea del orden de magnitud
+                      "triaje": {"personas_expertas": 4, "sesiones_mes_por_persona": 16, "minutos_sesion": 45, "parte_que_es_primer_contacto": 0.65,
+                                 "dias_de_espera": 5, "minutos_con_asistente": 4}, "correlacion_minima": 0.3, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
                       "arbol": {"busquedas_por_persona": 0.8, "pct_listo": 45.0, "pct_semanal": 40.0, "repite_de_semanal": 60.0,
                                 "pct_aportan": 10.0}},
     }

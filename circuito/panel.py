@@ -1,32 +1,38 @@
-"""Monta docs/index.html, una sola página sin dependencias externas."""
+"""Monta las tres páginas de docs/, sin dependencias externas. Una portada, la página del equipo y la del programa."""
 import json
 from html import escape as h
 
-from circuito import arranque, calculo, comite, descubrir, equipo, medicion, procesos
+from circuito import arranque, asistente, calculo, comite, descubrir, equipo, medicion, procesos
 from circuito.calculo import ETAPAS, es
 from circuito.equipo import etq
 
 COLOR = {"Escalar": "si", "Arreglar": "arreglar", "Parar": "no", "Seguir midiendo": "medir", "En espera": "espera",
          "Piloto": "si", "Reutilizar": "arreglar", "No ahora": "medir"}
 # pestaña, título, qué resaltar, respuesta que abrir, si entra en el recorrido corto
-PASOS = [("tuequipo", "Conoce a un equipo como cliente", "#tuequipo .eq.on .viaje", None, True),
+PASOS = [("asistente", "Habla con el asistente", "#charla", None, True),
          ("taller", "Usa el taller y mira su hoja de ruta", "#t-ruta", None, True),
          ("descubre", "Mira cómo se combinan tres recetas", "#res-T01-cuestiona .cadena", "T01-cuestiona", True),
+         ("demanda", "Mira llegar tu ficha al programa", "#cola-viva", None, True),
          ("pilotos", "Compara los dos listones", "#pilotos .listones", None, True),
          ("procesos", "Mira un proceso entero, antes y después", "#procesos .proc.on .tiras", None, True),
          ("arranque", "Lee el árbol de los primeros 90 días", "#arranque .arbol", None, True),
          ("comite", "Lee la página para el comité", "#comite .hoja", None, True),
+         ("tuequipo", "Conoce a un equipo como cliente", "#tuequipo .eq.on .viaje", None, False),
          ("descubre", "Descubre un caso con tus palabras", "#descubre .libre", None, False),
          ("biblioteca", "Mira la guía de verbos y la carpeta", "#biblioteca .verbos", None, False),
+         ("triaje", "Mira qué agenda libera el asistente", "#triaje .antesdespues", None, False),
          ("adopcion", "Mira dónde se cae la adopción", "#adopcion table", None, False),
          ("demanda", "Mira lo que piden los equipos", "#demanda .huecos", None, False),
          ("medir", "Compara una a una con un programa", "#medir .cmp", None, False),
          ("recetas", "Mira lo que cruza de un equipo a otro", "#recetas .matriz", None, False)]
-TABS = [("tuequipo", "Tu equipo", "equipo"), ("taller", "El taller de tu equipo", "equipo"), ("descubre", "Descubre tu caso", "equipo"), ("biblioteca", "Recetas y guía", "equipo"),
+TABS = [("asistente", "El asistente", "equipo"), ("tuequipo", "Tu equipo", "equipo"), ("taller", "El taller de tu equipo", "equipo"),
+        ("descubre", "Descubre tu caso", "equipo"), ("biblioteca", "Recetas y guía", "equipo"),
         ("arranque", "Primeros 90 días", "programa"), ("adopcion", "Adopción y barreras", "programa"),
         ("pilotos", "Pilotos", "programa"), ("procesos", "Procesos", "programa"), ("demanda", "Lo que piden los equipos", "programa"),
-        ("medir", "Coste y dato", "programa"),
+        ("triaje", "Lo que libera el asistente", "programa"), ("medir", "Coste y dato", "programa"),
         ("recetas", "Lo que se comparte", "programa"), ("comite", "Comité", "programa")]
+PAGINAS = {"equipo": ("equipo.html", "Para tu equipo"), "programa": ("programa.html", "Para quien dirige el programa")}
+REPO = "https://github.com/ferdinandozcc/circuito-adopcion-ia"
 
 
 def chip(texto: str) -> str:
@@ -225,13 +231,39 @@ def _demanda(g: dict) -> str:
     return f"""<section id="demanda" class="tab" data-modo="programa">
 <h2>Lo que piden los equipos</h2>
 <p class="lead">Cada vez que alguien busca su caso deja dicho qué trabajo le importa y qué le ayudaría. Sumado por equipo, eso es la demanda del programa. Nadie ha tenido que rellenar una encuesta.</p>
+<div id="cola-viva"></div>
 <div class="fichas">{ficha(es(d['sesiones']), f"búsquedas en {d['semanas']} semanas")}{ficha(es(d['pct_aumenta']) + "%", "buscaban hacer mejor un trabajo")}{ficha(es(d['pct_sin_salida']) + "%", "no encontraron algo que usar")}</div>
 <div class="dos"><div class="caja"><h3>Con qué se encontraron</h3><div class="lista">{sal}</div></div>
 <div class="caja"><h3>Por equipo</h3>{tabla(["Equipo", "Búsquedas", "Por persona", "Para hacerlo mejor", "Con algo que usar hoy", "Lo más buscado"], eq, "compacta")}</div></div>
 <h3>Lo que se busca y todavía no se puede usar</h3>
 <p>Es la cola de trabajo del programa, ordenada por las veces que se ha buscado.</p>
 <div class="huecos">{tabla(["Trabajo", "Tipo", "Búsquedas", "Qué pasa con él"], hue, "compacta")}</div>
-<p class="nota">Las búsquedas se cuentan por equipo y por trabajo. No se guarda quién buscó.</p>
+<p class="nota">Las búsquedas se cuentan por equipo y por trabajo. No se guarda quién buscó. El recuadro de arriba lee lo que el asistente ha guardado en este navegador. Las cifras de debajo son las del grupo ficticio.</p>
+<script>window.EQUIPOS={json.dumps([e["equipo"] for e in d["por_equipo"]], ensure_ascii=False)};</script>
+</section>"""
+
+
+def _triaje(g: dict) -> str:
+    t, c = asistente.triaje(g), asistente.circular(g)
+    return f"""<section id="triaje" class="tab" data-modo="programa">
+<h2>Lo que libera el asistente</h2>
+<p class="lead">El asistente hace el primer triaje y recoge lo que piden los equipos. Libera la agenda del equipo experto para los casos difíciles, y le devuelve escrito lo que ha oído. No lo sustituye.</p>
+<div class="antesdespues"><div class="caja hoy"><h3>Hoy, con sesiones uno a uno</h3>
+<div class="fichas">{ficha(es(t['sesiones_mes']), "sesiones al mes entre " + es(t['personas_expertas']) + " personas expertas")}{ficha(es(t['dias_de_espera']) + " días", "de espera para tener hueco")}</div>
+<p>{es(t['pct_primer_contacto'])}% de esas sesiones son un primer contacto. Alguien pregunta por dónde empezar, y la respuesta ya está escrita en la carpeta de recetas.</p></div>
+<div class="caja con"><h3>Con el asistente delante</h3>
+<div class="fichas">{ficha(es(t['primer_contacto_mes']), "primeras conversaciones al mes que hace el asistente")}{ficha(es(t['horas_que_cambian_de_uso_mes']) + " h", "al mes que cambian de uso")}{ficha(es(t['minutos_con_asistente']) + " min", "sin esperar hueco")}</div>
+<p>Quedan {es(t['sesiones_que_quedan'])} sesiones al mes con una persona. Cada persona experta recupera {es(t['horas_por_persona_mes'])} horas al mes para lo que solo ella puede hacer.</p></div></div>
+<p class="nota">Estas cifras salen de supuestos que el programa cambia por los suyos. {es(t['sesiones_mes_por_persona'])} sesiones al mes por persona, {es(t['minutos_sesion'])} minutos cada una y {es(t['pct_primer_contacto'])}% de primer contacto. Son horas que cambian de uso. No son un ahorro en euros.</p>
+<div class="dos"><div class="caja"><h3>En qué se usan esas horas</h3><ul>{"".join(f"<li>{h(x)}</li>" for x in t['no_sustituye'])}</ul></div>
+<div class="caja"><h3>Lo que vuelve de los equipos al programa</h3>
+<div class="fichas">{ficha(f"{es(c['pilotos_de_busqueda'])} de {es(c['pilotos'])}", "pilotos que nacieron de una búsqueda de un equipo")}{ficha(es(c['pct_descubre_de_otro_equipo']) + "%", "de las búsquedas con receta dieron con una de otro equipo")}</div>
+<p>Las {es(c['correcciones'])} correcciones de receta que hay hasta hoy vinieron de un equipo distinto del que la mantiene. Son pocas todavía para sacar una conclusión. {es(c['pct_sin_salida'])}% de las búsquedas no encontraron nada que usar. Esa es la cola de trabajo del programa, y está en <a href="#demanda" data-ir="demanda">Lo que piden los equipos</a>.</p>
+<p class="nota">No se mira {h(c['vanidad'][0].lower())}, ni {h(c['vanidad'][1].lower())}, ni {h(c['vanidad'][2].lower())}. Ninguna de las tres dice si un equipo trabaja de otra manera.</p></div></div>
+<h3>Para llevarlo a un portal de IA de verdad</h3>
+<p>La conversación de esta demo sigue un guion. En un portal con un modelo, el mismo catálogo y las mismas reglas son las instrucciones del asistente. El fichero se genera solo desde la carpeta de recetas, así que cuando una receta cambia, el asistente cambia con ella.</p>
+<div class="ops"><button type="button" id="kit-copia">Copiar las instrucciones</button><a href="{REPO}/blob/main/docs/asistente.md">Verlas en el repositorio</a></div>
+<details><summary>Leer las instrucciones</summary><pre id="kit">{h(asistente.instrucciones(g))}</pre></details>
 </section>"""
 
 
@@ -410,31 +442,75 @@ def _procesos(g: dict) -> str:
 </section>"""
 
 
-def pagina(g: dict, css: str, js: str) -> str:
-    navs = "".join(f'<nav class="tabs" data-modo="{m}" aria-label="Secciones">'
-                   + "".join(f'<a href="#{i}" data-t="{i}">{h(t)}</a>' for i, t, mm in TABS if mm == m) + "</nav>" for m in ("equipo", "programa"))
-    pasos = json.dumps([{"t": t, "tab": i, "el": el, "res": res, "pral": pral} for i, t, el, res, pral in PASOS], ensure_ascii=False)
-    principios = "".join(f'<a class="principio" href="#{i}" data-ir="{i}"{baja}><b>{h(t)}</b><span>{h(x)}</span></a>' for i, t, x, baja in [
-        ("medir", "Mide antes de escalar", "El coste y el tiempo de cada análisis, antes de llevarlo a más equipos.", ""),
-        ("medir", "El agente va a los datos", "Los casos que hoy se quedan fuera porque el dato no puede moverse.", ' data-baja="donde"'),
-        ("recetas", "Lo que se revisa, mejora", "Cada corrección de una persona es la versión siguiente de la receta.", "")])
+def _cabeza(g: dict, titulo: str, css: str, larga: bool) -> str:
+    resto = ('<p>El reto es convertir esa adopción en nuevas formas de trabajar, en procesos rediseñados y pensados desde la IA, en mejores decisiones y en valor que se pueda medir. '
+             'Aquí seis equipos descubren en qué les sirve, y quien dirige el programa ve qué escalar y qué proceso rediseñar.</p>') if larga else ""
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Circuito de adopción de IA</title><style>{css}</style></head><body>
-<header><div class="in"><div><h1>Circuito de adopción de IA</h1><p class="idea">Conseguir que la gente use la IA es importante. No es suficiente.</p><p>El reto es convertir esa adopción en nuevas formas de trabajar, en procesos rediseñados y pensados desde la IA, en mejores decisiones y en valor que se pueda medir. Aquí seis equipos descubren en qué les sirve, y quien dirige el programa ve qué escalar y qué proceso rediseñar.</p></div>
+<title>{h(titulo)}</title><style>{css}</style></head><body>
+<header><div class="in"><div><h1>Circuito de adopción de IA</h1><p class="idea">Conseguir que la gente use la IA es importante. No es suficiente.</p>{resto}</div>
 <div class="aviso">{h(g['aviso'])}</div></div></header>
-<main>
-<div class="modos" role="tablist" aria-label="Para quién">
-<button type="button" class="modo" data-modo="equipo" data-ir="tuequipo"><b>Para tu equipo</b><span>Un taller que funciona con vuestro trabajo. Por dónde empezar, hoja de ruta de 90 días y cómo medirlo.</span></button>
-<button type="button" class="modo" data-modo="programa" data-ir="arranque"><b>Para quien dirige el programa</b><span>Dónde está la adopción, qué se escala, qué piden los equipos y qué se comparte.</span></button>
-</div>
-<div class="tipos"><span>{etq('automatiza')} El trabajo sale hecho y tú lo revisas.</span><span>{etq('aumenta')} El trabajo lo haces tú y sale mejor.</span></div>
-<div class="principios" data-modo="programa">{principios}</div>
-{navs}
-{equipo.tu_equipo(g)}{equipo.el_taller(g)}{equipo.descubre(g)}{equipo.biblioteca(g)}
-{_arranque(g)}{_adopcion(g)}{_pilotos(g)}{_procesos(g)}{_demanda(g)}{_medir()}{_recetas(g)}{_comite(g)}
-</main>
-<footer>Empresa y datos ficticios. El código, las reglas y las fuentes de cada idea están en el <a href="https://github.com/ferdinandozcc/circuito-adopcion-ia">repositorio</a>. Hecho por Ferdinando Zanardi.</footer>
-<script>window.GUIA={{titulo:"Empieza aquí",mira:"Mira aquí",mas:"Recorrido completo",menos:"Recorrido corto",pasos:{pasos}}};{js}</script>
+<main>"""
+
+
+PIE = f'</main>\n<footer>Empresa y datos ficticios. El código, las reglas y las fuentes de cada idea están en el <a href="{REPO}">repositorio</a>. Hecho por Ferdinando Zanardi.</footer>'
+TIPOS = f"<div class=\"tipos\"><span>{etq('automatiza')} El trabajo sale hecho y tú lo revisas.</span><span>{etq('aumenta')} El trabajo lo haces tú y sale mejor.</span></div>"
+PUERTAS = {"equipo": "Un asistente que hace la primera conversación, un taller con vuestro trabajo, hoja de ruta de 90 días y cómo medirlo.",
+           "programa": "Dónde está la adopción, qué se escala, qué piden los equipos, qué libera el asistente y qué se comparte."}
+
+
+def _puertas(actual: str | None) -> str:
+    aqui = {m: (' on', ' aria-current="page"') if m == actual else ("", "") for m in PAGINAS}
+    return '<div class="modos">' + "".join(
+        f'<a class="modo{aqui[m][0]}" href="{PAGINAS[m][0]}"{aqui[m][1]}><b>{PAGINAS[m][1]}</b><span>{PUERTAS[m]}</span></a>' for m in PAGINAS) + "</div>"
+
+
+def _recorrido() -> list[dict]:
+    modo = {i: m for i, _, m in TABS}
+    return [{"t": t, "tab": i, "el": el, "res": res, "pral": pral, "pag": modo[i]} for i, t, el, res, pral in PASOS]
+
+
+def pagina(g: dict, css: str, js: str, cual: str) -> str:
+    """La página de una de las dos entradas, `equipo` o `programa`."""
+    nav = '<nav class="tabs" aria-label="Secciones">' + "".join(f'<a href="#{i}" data-t="{i}">{h(t)}</a>' for i, t, m in TABS if m == cual) + "</nav>"
+    if cual == "equipo":
+        extra, cuerpo = "", equipo.el_asistente(g) + equipo.tu_equipo(g) + equipo.el_taller(g) + equipo.descubre(g) + equipo.biblioteca(g)
+    else:
+        extra = '<div class="principios">' + "".join(f'<a class="principio" href="#{i}" data-ir="{i}"{baja}><b>{h(t)}</b><span>{h(x)}</span></a>' for i, t, x, baja in [
+            ("medir", "Mide antes de escalar", "El coste y el tiempo de cada análisis, antes de llevarlo a más equipos.", ""),
+            ("medir", "El agente va a los datos", "Los casos que hoy se quedan fuera porque el dato no puede moverse.", ' data-baja="donde"'),
+            ("recetas", "Lo que se revisa, mejora", "Cada corrección de una persona es la versión siguiente de la receta.", "")]) + "</div>"
+        cuerpo = _arranque(g) + _adopcion(g) + _pilotos(g) + _procesos(g) + _demanda(g) + _triaje(g) + _medir() + _recetas(g) + _comite(g)
+    guia = json.dumps({"titulo": "Empieza aquí", "mira": "Mira aquí", "mas": "Recorrido completo", "menos": "Recorrido corto", "pasos": _recorrido()}, ensure_ascii=False)
+    return f"""{_cabeza(g, "Circuito de adopción de IA. " + PAGINAS[cual][1], css, False)}
+<p class="volver"><a href="index.html">Portada</a></p>
+{_puertas(cual)}
+{TIPOS}
+{extra}{nav}
+{cuerpo}
+{PIE}
+<script>window.GUIA={guia};{js}</script>
+</body></html>
+"""
+
+
+def inicio(g: dict, css: str) -> str:
+    """La portada. La idea, las dos puertas y el recorrido corto. No lleva código."""
+    t, c = asistente.triaje(g), asistente.circular(g)
+    pasos = "".join(f'<li><a href="{PAGINAS[p["pag"]][0]}?paso={n}#{p["tab"]}"><span>{h(p["t"])}</span><small>{"Equipo" if p["pag"] == "equipo" else "Programa"}</small></a></li>'
+                    for n, p in enumerate(_recorrido()) if p["pral"])
+    return f"""{_cabeza(g, "Circuito de adopción de IA", css, True)}
+<h2>Dos entradas</h2>
+<p class="lead">La misma carpeta de recetas se ve desde dos sitios. Un equipo entra a resolver su trabajo. Quien dirige el programa entra a decidir qué escalar. Lo que un equipo pide en su página llega a la del programa.</p>
+{_puertas(None)}
+{TIPOS}
+<h2>Tres tensiones y lo que propone la demo</h2>
+<div class="hitos"><div class="caja"><h3>Llegar a todos los equipos</h3><p>Un asistente hace la primera conversación. De {es(t['sesiones_mes'])} sesiones al mes, {es(t['primer_contacto_mes'])} son un primer contacto que ya no espera hueco.</p></div>
+<div class="caja"><h3>Demostrar que el trabajo mejora</h3><p>Un listón para lo que se automatiza y otro, distinto, para lo que se hace mejor. Los dos se ven siempre con colores distintos.</p></div>
+<div class="caja"><h3>Aprender de los equipos</h3><p>{es(c['pilotos_de_busqueda'])} de {es(c['pilotos'])} pilotos nacieron de lo que un equipo buscó. Lo que se pide y no existe es la cola de trabajo del programa.</p></div></div>
+<h2>Cinco minutos</h2>
+<p>Ocho paradas en orden. Cada una abre la página que toca y señala dónde mirar.</p>
+<ol class="recorrido">{pasos}</ol>
+{PIE}
 </body></html>
 """

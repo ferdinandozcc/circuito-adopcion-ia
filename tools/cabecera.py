@@ -24,11 +24,15 @@ async def capturar() -> list[Path]:
     async with async_playwright() as p:
         navegador = await p.chromium.launch(executable_path=os.getenv("CHROME") or None)
         pagina = await navegador.new_page(viewport={"width": 1280, "height": 800})
-        await pagina.goto((RAIZ / "docs" / "index.html").as_uri())
+        await pagina.goto((RAIZ / "docs" / "equipo.html").as_uri())
         cortos = [p for p in PASOS if p[4]]
         for i in range(len(cortos)):
-            await pagina.click(f".guia button.pral >> nth={i}")
-            await pagina.wait_for_timeout(1100)
+            if i == 0:   # la primera parada se enseña con una conversación hecha y su ficha enviada
+                await pagina.fill("#c-texto", "Quiero que me cuestionen el reparto de presupuesto antes de enseñarlo")
+                await pagina.press("#c-texto", "Enter")
+                await pagina.click("button[data-hacer=enviar]")
+            await pagina.click(f".guia button.pral >> nth={i}")   # si la parada está en la otra página, el recorrido la abre
+            await pagina.wait_for_timeout(1500)
             ruta = Path(f"/tmp/circuito-cabecera-{i}.png")
             await pagina.screenshot(path=str(ruta))
             salida.append(ruta)

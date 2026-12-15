@@ -1,0 +1,191 @@
+"""El asistente es un guion con reglas que corre en el navegador. Estas pruebas ejecutan conversaciones enteras con Node y comprueban
+que la respuesta final es la misma que calcula Python, que no se inventa nada y que la ficha no lleva a ninguna persona."""
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from circuito import asistente, calculo, descubrir, taller
+
+RAIZ = Path(__file__).resolve().parent.parent
+G = calculo.cargar()
+S = G["supuestos"]
+D = asistente.datos(G)
+TD = taller.datos(G)
+RES = {r["id"]: r for r in descubrir.resultados(G)}
+RECETAS = descubrir.leer_recetas()
+NODE = shutil.which("node")
+con_node = pytest.mark.skipif(NODE is None, reason="hace falta Node para ejecutar el código de la página")
+JS = (RAIZ / "circuito" / "asistente.js").read_text(encoding="utf-8")
+
+
+def en_la_pagina(funcion: str, *argumentos: object) -> object:
+    programa = ("const A=require(process.argv[1]);const [f,a,D,TD]=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+                "const r=f==='conversar'?A.conversar(a[0],D,TD):A[f].apply(null,a);console.log(JSON.stringify(r===undefined?null:r));")
+    salida = subprocess.run([NODE, "-e", programa, str(RAIZ / "circuito" / "asistente.js")], input=json.dumps([funcion, argumentos, D, TD]),
+                            capture_output=True, text=True, check=True)
+    return json.loads(salida.stdout)
+
+
+def conversar(*mensajes: dict) -> tuple[list[dict], dict]:
+    """Devuelve lo que contesta el asistente en el último turno y el estado en que queda."""
+    r = en_la_pagina("conversar", list(mensajes))
+    return r["turnos"][-1], r["estado"]
+
+
+def final(*mensajes: dict) -> dict:
+    ultimo, _ = conversar(*mensajes)
+    hechas = [x for x in ultimo if x["tipo"] == "final"]
+    assert hechas, [x["texto"] for x in ultimo]
+    return hechas[0]["datos"]
+
+
+def test_cada_trabajo_conocido_lleva_su_respuesta_calculada():
+    for t in D["tareas"]:
+        for v in t["verbos"]:
+            assert D["resultados"][f"{t['id']}-{v}"]["cadena"] == RES[f"{t['id']}-{v}"]["cadena"]
+    assert len(D["resultados"]) == len(RES)
+
+
+def test_cada_queja_lleva_a_un_dolor_del_taller_y_a_un_verbo_de_la_guia():
+    verbos = {v["verbo"] for v in descubrir.leer_verbos()}
+    assert [d["id"] for d in D["dolores"]] == [x["id"] for x in TD["dolores"]]
+    assert {d["verbo"] for d in D["dolores"]} <= verbos
+    assert all(d["r"] for d in D["dolores"])
+
+
+def test_las_cifras_del_triaje_salen_de_los_supuestos():
+    t, s = asistente.triaje(G), S["triaje"]
+    assert t["sesiones_mes"] == s["personas_expertas"] * s["sesiones_mes_por_persona"]
+    assert t["primer_contacto_mes"] + t["sesiones_que_quedan"] == t["sesiones_mes"]
+    assert t["horas_que_cambian_de_uso_mes"] == round(t["primer_contacto_mes"] * s["minutos_sesion"] / 60, 1)
+    assert "euros" not in json.dumps(t)
+
+
+def test_lo_que_vuelve_de_los_equipos_se_cuenta_sobre_los_pilotos_y_las_busquedas():
+    c = asistente.circular(G)
+    assert c["pilotos"] == len(G["origen_pilotos"]) == len(G["pilotos"]) + len(G["pilotos_aumento"])
+    assert c["pilotos_de_busqueda"] == sum(1 for o in G["origen_pilotos"].values() if o == "busqueda")
+    assert 0 < c["busquedas_con_receta_de_otro_equipo"] <= c["busquedas_con_receta"]
+    assert c["correcciones_de_otro_equipo"] <= c["correcciones"]
+
+
+def test_las_instrucciones_nombran_cada_receta_y_cada_regla():
+    texto = asistente.instrucciones(G)
+    for r in RECETAS:
+        assert r["nombre"] in texto, r["id"]
+    for regla in asistente.REGLAS:
+        assert regla in texto
+    for v in descubrir.leer_verbos():
+        assert v["verbo"] in texto
+
+
+@con_node
+def test_cada_trabajo_conocido_acaba_en_la_misma_cadena_que_calcula_python():
+    for t in D["tareas"]:
+        for v in t["verbos"]:
+            f = final({"slot": "tarea", "valor": t["id"]}, {"slot": "verbo", "valor": v}) if len(t["verbos"]) > 1 else final({"slot": "tarea", "valor": t["id"]})
+            r = RES[f"{t['id']}-{v}"]
+            assert [p["id"] for p in f["res"]["cadena"]] == [p["id"] for p in r["cadena"]]
+            assert (f["res"]["paso"], f["res"]["tipo"], f["res"]["frase"]) == (r["paso"], r["tipo"], r["frase"])
+            assert f["ficha"]["salida"] == asistente.salida_de(r["paso"]) and f["ficha"]["equipo"] == t["eq"]
+
+
+@con_node
+def test_un_trabajo_nuevo_se_mira_con_las_reglas_del_taller():
+    for nombre, dolor, termina, dato, veces in [("Parte de incidencias de facturación", "fallos", "documento", "interno", 4),
+                                                 ("Recomendación de inversión anual", "devuelven", "decisión", "cliente", 2),
+                                                 ("Cartel de la fiesta", "arrancar", "idea", "interno", 1)]:
+        f = final({"slot": "otro", "valor": 1}, {"texto": nombre}, {"slot": "equipo", "valor": "Cuentas"}, {"slot": "dolor", "valor": dolor},
+                  {"slot": "termina", "valor": termina}, {"slot": "dato", "valor": dato}, {"slot": "veces", "valor": veces})
+        m = taller.mirar({"nombre": nombre, "veces": veces, "minutos": 60, "termina": termina, "dato": dato, "contrato": True, "dolor": dolor}, RECETAS, S)
+        assert (f["res"]["paso"], f["res"]["tipo"], [p["id"] for p in f["res"]["cadena"]]) == (m["paso"], m["tipo"], [m["receta"]] if m["receta"] else []), nombre
+        assert f["ficha"]["entrada"] == "libre" and f["ficha"]["trabajo"] == nombre
+
+
+@con_node
+def test_de_una_frase_saca_el_trabajo_sin_preguntar_de_mas():
+    f = final({"texto": "quiero que me cuestionen el reparto de presupuesto del trimestre antes de enseñarlo"})
+    assert [p["id"] for p in f["res"]["cadena"]] == [p["id"] for p in RES["T01-cuestiona"]["cadena"]]
+    ultimo, estado = conversar({"texto": "soy de cuentas y me paso el lunes montando el parte de incidencias de facturación, un informe interno, cada semana"})
+    assert estado["slots"]["equipo"] == "Cuentas" and estado["slots"]["dato"] == "interno" and estado["slots"]["veces"] == 4.3
+    assert ultimo[0]["slot"] == "nombre"   # lo único que le falta es cómo se llama el trabajo
+
+
+@con_node
+def test_cuando_un_trabajo_tiene_dos_caminos_lo_pregunta():
+    ultimo, _ = conversar({"texto": "el informe semanal de resultados de campaña"})
+    assert ultimo[0]["tipo"] == "pregunta" and ultimo[0]["slot"] == "verbo" and "dos caminos" in ultimo[0]["texto"]
+    tipos = {final({"texto": "el informe semanal de resultados de campaña"}, {"slot": "verbo", "valor": o["valor"]})["res"]["tipo"] for o in ultimo[0]["opciones"]}
+    assert tipos == {"automatiza", "aumenta"}
+
+
+@con_node
+def test_si_no_entiende_lo_dice_y_no_se_inventa_una_receta():
+    primero, _ = conversar({"texto": "asdf qwer"})
+    segundo, _ = conversar({"texto": "asdf qwer"}, {"texto": "zx"})
+    assert primero[0]["tipo"] == segundo[0]["tipo"] == "no_entiendo"
+    assert [o["slot"] for o in segundo[0]["opciones"]] == ["nombre", "humano"]
+    tercero, estado = conversar({"texto": "asdf qwer"}, {"texto": "zx"}, {"slot": "humano", "valor": 1})
+    assert tercero[0]["tipo"] == "humano" and tercero[0]["datos"]["ficha"]["salida"] == "no_entendido" and tercero[0]["datos"]["ficha"]["recetas"] == []
+    assert estado["listo"]
+
+
+@con_node
+def test_con_datos_personales_para_y_manda_a_una_persona():
+    ultimo, _ = conversar({"slot": "otro", "valor": 1}, {"texto": "ordenar las fichas de pacientes"}, {"slot": "equipo", "valor": "Salud"},
+                          {"slot": "dolor", "valor": "tarda"}, {"slot": "termina", "valor": "documento"}, {"slot": "dato", "valor": "cliente_personal"},
+                          {"slot": "veces", "valor": 8})
+    assert [x["tipo"] for x in ultimo] == ["final", "humano"]
+    assert ultimo[0]["datos"]["ficha"]["salida"] == "parado_por_dato" and ultimo[0]["datos"]["res"]["cadena"] == []
+
+
+@con_node
+def test_una_correccion_deshace_lo_ultimo():
+    ultimo, estado = conversar({"slot": "dolor", "valor": "tarda"}, {"slot": "equipo", "valor": "Medios"}, {"texto": "no, perdón"})
+    assert estado["slots"]["equipo"] is None and estado["slots"]["dolor"] == "tarda"
+    assert ultimo[-1]["slot"] == "equipo"
+    ultimo, estado = conversar({"texto": "el acta de la reunión"}, {"texto": "no, es otro"})
+    assert not estado["listo"] and ultimo[0]["slot"] == "trabajo"
+
+
+@con_node
+def test_la_ficha_no_lleva_a_ninguna_persona():
+    f = final({"slot": "dolor", "valor": "no_se_usa"}, {"slot": "equipo", "valor": "Datos y medición"}, {"slot": "tarea", "valor": "T07"})["ficha"]
+    assert set(f) == {"equipo", "entrada", "trabajo", "tipo", "dato", "salida", "recetas", "utilidad"}
+    sucia = {"v": 1, "fichas": [dict(f, nombre="Ana", cliente="Banco", cuando=5), {"salida": "otra"}, None, dict(f, equipo="__proto__", recetas=["R1", "<b>", 3])]}
+    limpia = en_la_pagina("limpiaCola", sucia, D["equipos"])
+    assert len(limpia) == 2 and all(set(x) == set(f) | {"cuando"} for x in limpia)
+    assert limpia[1]["equipo"] is None and limpia[1]["recetas"] == ["R1"]
+    for rota in (None, [], {"v": 2, "fichas": [f]}, {"v": 1, "fichas": "x"}):
+        assert en_la_pagina("limpiaCola", rota, D["equipos"]) == []
+    assert len(en_la_pagina("limpiaCola", {"v": 1, "fichas": [f] * 200}, D["equipos"])) == 60
+
+
+@con_node
+@pytest.mark.parametrize("texto,veces,minutos", [("dos veces por semana", 8.6, None), ("cada lunes, media hora", 4.3, 30), ("una vez al mes", 1, None),
+                                                 ("cada dos semanas un par de horas", 2.1, 120), ("a diario 45 minutos", 20, 45), ("1,5 horas", None, 90),
+                                                 ("cuando toca", None, None)])
+def test_entiende_cada_cuanto_y_cuanto_dura(texto, veces, minutos):
+    assert en_la_pagina("frecuencia", texto) == veces
+    assert en_la_pagina("duracion", texto) == minutos
+
+
+@con_node
+def test_un_paso_no_cambia_el_estado_que_recibe():
+    estado = en_la_pagina("nuevo")
+    r = en_la_pagina("paso", estado, {"slot": "dolor", "valor": "tarda"}, D, TD)
+    assert r["estado"]["slots"]["dolor"] == "tarda" and estado["slots"]["dolor"] is None
+
+
+def test_la_pagina_no_llama_a_nadie_y_dice_que_no_hay_modelo():
+    for prohibido in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML=r.texto", "eval("):
+        assert prohibido not in JS
+    equipo, programa = ((RAIZ / "docs" / f).read_text(encoding="utf-8") for f in ("equipo.html", "programa.html"))
+    assert "window.ASISTENTE=" in equipo and 'id="charla"' in equipo and "Aquí no hay ningún modelo" in equipo
+    assert 'id="cola-viva"' in programa and 'id="kit"' in programa and "window.EQUIPOS=" in programa
+    for texto in (equipo, programa, (RAIZ / "README.md").read_text(encoding="utf-8"), (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")):
+        assert not re.search(r"sustituye (a )?las sesiones", texto)

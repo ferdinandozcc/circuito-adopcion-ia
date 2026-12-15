@@ -1,0 +1,11 @@
+[
+ {"dolor": "tarda", "queja": "Se me va la semana en esto", "frases": ["me come horas", "me paso el lunes montando", "no me da tiempo", "me lleva demasiado", "se me va la mañana", "tardo mucho", "quitarme de encima", "trabajo repetitivo", "siempre lo mismo", "a mano"]},
+ {"dolor": "fallos", "queja": "Me da miedo enviarlo con un fallo", "frases": ["miedo enviar con un fallo", "se me escapan errores", "revisar antes de mandarlo", "comprobar referencias", "que no se cuele nada", "me lo devuelven de médico-legal", "comprobar que encaja con la marca"]},
+ {"dolor": "devuelven", "queja": "Siempre me lo devuelven o me lo discuten", "frases": ["siempre me devuelven", "me lo discuten", "me lo tumban", "poner a prueba la recomendación", "buscarle las costuras", "puntos débiles", "defender la idea", "que me lo cuestionen"]},
+ {"dolor": "opciones", "queja": "Elijo sin haber comparado opciones", "frases": ["comparar opciones", "no sé cuál elegir", "ver escenarios", "varias alternativas", "cuadrar el reparto", "qué prometemos"]},
+ {"dolor": "arrancar", "queja": "Me atasco al empezar", "frases": ["me atasco con la hoja en blanco", "me cuesta arrancar", "siempre presentamos las mismas ideas", "que no suene todo igual", "sacar territorios", "abrir caminos"]},
+ {"dolor": "preguntas", "queja": "El cliente me pilla con preguntas que no esperaba", "frases": ["reunión tensa", "reunión difícil", "me pillan con preguntas", "qué me van a preguntar", "llegar preparado", "defender la inversión"]},
+ {"dolor": "no_se_usa", "queja": "Entrego el análisis y nadie decide nada con él", "frases": ["se queda en un cajón", "nadie cambia nada", "no se usa para decidir", "qué decisión cambia", "bajar datos a una decisión", "luego no cambian nada"]},
+ {"dolor": "otro_equipo", "queja": "El otro equipo no sabe qué hacer con lo que le paso", "frases": ["medios no cambia nada", "no saben qué hacer con mis números", "traducir el resultado", "pasarlo al plan", "convertir en cambios", "que lo puedan ejecutar"]},
+ {"dolor": "no_se_entiende", "queja": "No consigo que lo entienda quien no es técnico", "frases": ["el cliente nunca entiende los números", "explicar sin jerga", "que lo entienda", "explicar un estudio", "demasiado técnico"]}
+]

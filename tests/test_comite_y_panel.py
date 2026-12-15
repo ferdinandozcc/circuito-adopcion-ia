@@ -8,6 +8,11 @@ from circuito import calculo, comite
 RAIZ = Path(__file__).resolve().parent.parent
 G = calculo.cargar()
 H = comite.hechos(G)
+PAGINAS = ["index.html", "equipo.html", "programa.html"]
+
+
+def leer(nombre: str) -> str:
+    return (RAIZ / "docs" / nombre).read_text(encoding="utf-8")
 TEXTO = " ".join(t for _, t in comite.redactar(H))
 
 
@@ -32,7 +37,7 @@ def _texto_visible(html: str) -> str:
 
 
 def test_la_prosa_no_usa_rayas_ni_dos_puntos_a_mitad_de_frase():
-    textos = {"panel": _texto_visible((RAIZ / "docs" / "index.html").read_text(encoding="utf-8"))}
+    textos = {p: _texto_visible(leer(p)) for p in PAGINAS}
     leeme = (RAIZ / "README.md").read_text(encoding="utf-8")
     leeme = re.sub(r"```.*?```|`[^`]*`|\]\([^)]*\)", " ", leeme, flags=re.S)
     textos["README"] = leeme.split("## Summary in English")[0] + leeme.split("## Supuestos")[1]
@@ -49,22 +54,27 @@ def test_una_cifra_inventada_se_detecta():
 
 
 def test_el_panel_del_repositorio_esta_al_dia():
-    antes = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
-    hechos = (RAIZ / "docs" / "hechos.json").read_text(encoding="utf-8")
+    montado = [*PAGINAS, "hechos.json", "asistente.md"]
+    antes = {f: leer(f) for f in montado}
     subprocess.run([sys.executable, "build.py"], cwd=RAIZ, check=True, capture_output=True)
-    assert (RAIZ / "docs" / "index.html").read_text(encoding="utf-8") == antes
-    assert (RAIZ / "docs" / "hechos.json").read_text(encoding="utf-8") == hechos
+    for f in montado:
+        assert leer(f) == antes[f], f
 
 
 def test_el_panel_avisa_de_que_todo_es_ficticio_y_no_carga_nada_de_fuera():
-    html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
-    assert "empresa ficticia" in html
-    assert "<script src" not in html and "<link" not in html and "@import" not in html
+    for pagina in PAGINAS:
+        html = leer(pagina)
+        assert "empresa ficticia" in html, pagina
+        assert "<script src" not in html and "<link" not in html and "@import" not in html, pagina
+    assert "<script" not in leer("index.html")   # la portada no lleva código
 
 
 def test_la_guia_apunta_a_elementos_que_existen():
     from circuito import panel
-    html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
+    modo = {i: m for i, _, m in panel.TABS}
+    for n, (tab, *_resto, corto) in enumerate(panel.PASOS):
+        assert (f'href="{panel.PAGINAS[modo[tab]][0]}?paso={n}#{tab}"' in leer("index.html")) is corto
+    html = leer("equipo.html") + leer("programa.html")
     clases = set(" ".join(re.findall(r'class=["\']([^"\']+)["\']', html)).split())
     for tab, _, selector, res, _ in panel.PASOS:
         assert f'<section id="{tab}" class="tab" data-modo=' in html
@@ -77,12 +87,12 @@ def test_la_guia_apunta_a_elementos_que_existen():
                 assert set(trozo[1:].split(".")) <= clases, selector
             else:
                 assert f"<{trozo}" in html, selector
-    assert len(panel.PASOS) == 13 and sum(1 for p in panel.PASOS if p[4]) == 7
+    assert len(panel.PASOS) == 16 and sum(1 for p in panel.PASOS if p[4]) == 8
 
 
 def test_cada_pestana_pertenece_a_una_de_las_dos_entradas():
-    html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
     from circuito import panel
     for ident, _, modo in panel.TABS:
-        assert f'<section id="{ident}" class="tab" data-modo="{modo}">' in html
+        for otro, (fichero, _) in panel.PAGINAS.items():
+            assert (f'<section id="{ident}" class="tab" data-modo="{modo}">' in leer(fichero)) is (otro == modo), ident
     assert {m for _, _, m in panel.TABS} == {"equipo", "programa"}
