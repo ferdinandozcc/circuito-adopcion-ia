@@ -131,6 +131,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 34px;color:var(--gris);font
 .cadena li+li::before{content:"→";position:absolute;left:-21px;top:38%;font-size:18px;color:var(--gris)}
 .cadena b{display:block;margin-top:5px}.cadena small{display:block;color:var(--gris);font-size:12.5px}
 code{font:12.5px Consolas,"Courier New",monospace;background:var(--pizarra2);padding:1px 6px;border-radius:4px}
+pre code{background:none;padding:0;border-radius:0;color:inherit;font:inherit}
 .frase{background:#101b2d;color:#e3ebf7;border-radius:8px;padding:11px 15px;margin:10px 0}
 .frase>span{color:#9fb2cc}.frase p{margin:3px 0 0}.frase b{color:#fff;text-decoration:underline;text-decoration-color:#6f8fb8;text-underline-offset:3px}
 .cuatro{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -172,7 +173,7 @@ table.matriz td.propio{color:var(--gris);background:var(--fondo)}
 .nodia{margin:0;padding-left:18px}.nodia li{margin:5px 0}
 .caja ul{margin:4px 0 0;padding-left:18px}.caja li{margin:5px 0;font-size:14px}
 @media (max-width:860px){.hitos,.antes{grid-template-columns:1fr}}
-.nopreg{color:#9aa6b8}
+.nopreg{color:#5f6b7d;font-style:italic}
 .sub{margin-top:26px;padding-top:18px;border-top:2px solid var(--linea)}
 h3.grande{font-size:21px;margin-top:0}
 header p.idea{font-size:18px;color:#fff;font-weight:600;margin:6px 0 4px}
