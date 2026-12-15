@@ -72,8 +72,8 @@ def test_el_panel_avisa_de_que_todo_es_ficticio_y_no_carga_nada_de_fuera():
 def test_la_guia_apunta_a_elementos_que_existen():
     from circuito import panel
     modo = {i: m for i, _, m in panel.TABS}
-    for n, (tab, *_resto, corto) in enumerate(panel.PASOS):
-        assert (f'href="{panel.PAGINAS[modo[tab]][0]}?paso={n}#{tab}"' in leer("index.html")) is corto
+    for n, (tab, *_resto) in enumerate(panel.PASOS):   # la portada enseña el recorrido completo
+        assert f'href="{panel.PAGINAS[modo[tab]][0]}?paso={n}#{tab}"' in leer("index.html")
     html = leer("equipo.html") + leer("programa.html")
     clases = set(" ".join(re.findall(r'class=["\']([^"\']+)["\']', html)).split())
     for tab, _, selector, res, _ in panel.PASOS:

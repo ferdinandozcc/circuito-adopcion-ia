@@ -1,6 +1,7 @@
 """Monta las tres páginas de docs/, sin dependencias externas. Una portada, la página del equipo y la del programa."""
 import json
 from html import escape as h
+from urllib.parse import quote
 
 from circuito import arranque, asistente, calculo, comite, descubrir, equipo, medicion, procesos
 from circuito.calculo import ETAPAS, es
@@ -500,8 +501,13 @@ def inicio(g: dict, css: str) -> str:
     """La portada. La idea, las dos puertas y el recorrido corto. No lleva código."""
     t, c = asistente.triaje(g), asistente.circular(g)
     pasos = "".join(f'<li><a href="{PAGINAS[p["pag"]][0]}?paso={n}#{p["tab"]}"><span>{h(p["t"])}</span><small>{"Equipo" if p["pag"] == "equipo" else "Programa"}</small></a></li>'
-                    for n, p in enumerate(_recorrido()) if p["pral"])
+                    for n, p in enumerate(_recorrido()))
+    ejemplos = "".join(f'<a href="equipo.html?di={quote(x)}#asistente">{h(x)}</a>' for x in asistente.EJEMPLOS)
     return f"""{_cabeza(g, "Circuito de adopción de IA", css, True)}
+<div class="entrada"><h2>Empieza por el asistente</h2>
+<p class="lead">Escribe un trabajo que repites o algo que te molesta de él. Te dice si hay una receta, cómo pedirla y qué sigue siendo tuyo, y deja una ficha para el programa. Es la primera conversación que hoy pide hueco en la agenda del equipo experto. Aquí no hay ningún modelo. Sigue un guion, y lo dice.</p>
+<form class="libre" action="equipo.html#asistente" method="get"><label for="di">Tu trabajo o tu queja</label><input type="text" id="di" name="di" maxlength="300" required autocomplete="off" placeholder="Por ejemplo, siempre me discuten el reparto de presupuesto"><button type="submit">Preguntar al asistente</button></form>
+<div class="ejemplos"><span>O prueba con</span>{ejemplos}</div></div>
 <h2>Dos entradas</h2>
 <p class="lead">La misma carpeta de recetas se ve desde dos sitios. Un equipo entra a resolver su trabajo. Quien dirige el programa entra a decidir qué escalar. Lo que un equipo pide en su página llega a la del programa.</p>
 {_puertas(None)}
@@ -510,8 +516,8 @@ def inicio(g: dict, css: str) -> str:
 <div class="hitos"><div class="caja"><h3>Llegar a todos los equipos</h3><p>Un asistente hace la primera conversación. De {es(t['sesiones_mes'])} sesiones al mes, {es(t['primer_contacto_mes'])} son un primer contacto, y el asistente puede hacer hasta ese número sin esperar hueco.</p></div>
 <div class="caja"><h3>Demostrar que el trabajo mejora</h3><p>Un listón para lo que se automatiza y otro, distinto, para lo que se hace mejor. Los dos se ven siempre con colores distintos.</p></div>
 <div class="caja"><h3>Aprender de los equipos</h3><p>{es(c['pilotos_de_busqueda'])} de {es(c['pilotos'])} pilotos nacieron de lo que un equipo buscó. Lo que se pide y no existe es la cola de trabajo del programa.</p></div></div>
-<h2>Cinco minutos</h2>
-<p>Ocho paradas en orden. Cada una abre la página que toca y señala dónde mirar.</p>
+<h2>El recorrido</h2>
+<p>Dieciséis paradas en orden. Cada una abre la página que toca y señala dónde mirar. Las ocho primeras caben en cinco minutos.</p>
 <ol class="recorrido">{pasos}</ol>
 {PIE}
 </body></html>

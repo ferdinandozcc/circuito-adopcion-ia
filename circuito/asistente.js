@@ -287,7 +287,11 @@ if(!ultima)return;var f=JSON.parse(JSON.stringify(ultima));f.cuando=Date.now();f
 var ok=escribir([f].concat(leer()));[].forEach.call(b.parentNode.querySelectorAll('button[data-hacer="enviar"],button[data-hacer="no"]'),function(x){x.disabled=true;});ultima=null;
 hecho.innerHTML=(b.dataset.hacer==='no'?'Apuntado como que no te ha servido. Pide quince minutos con quien hace de embajador en tu equipo. ':'')+(ok?'La ficha ya está en la cola del programa, en este navegador. <a href="programa.html#demanda">Verla en la página del programa</a>':'No se ha podido guardar en este navegador.');});
 caja.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var t=campo.value.trim();if(!t)return;campo.value='';manda({texto:t},t);});
-empieza();}
+empieza();
+/* Se llega desde la portada con una frase ya escrita */
+var trae=/[?&]di=([^&#]*)/.exec(location.search);
+if(trae){var frase='';try{frase=decodeURIComponent(trae[1].replace(/\+/g,' ')).trim().slice(0,300);}catch(err){frase='';}
+if(frase)manda({texto:frase},frase);try{history.replaceState(null,'',location.pathname+location.hash);}catch(err){/* sin historial no pasa nada */}}}
 
 var kit=document.getElementById('kit-copia');
 if(kit)kit.addEventListener('click',function(){var t=document.getElementById('kit').textContent,fin=function(ok){kit.textContent=ok?'Copiadas':'No se han podido copiar. Selecciona el texto.';};

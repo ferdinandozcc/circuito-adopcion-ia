@@ -210,8 +210,7 @@ def biblioteca(g: dict) -> str:
 def el_asistente(g: dict) -> str:
     """La conversación. Todo lo que contesta lo decide `asistente.js` con reglas, sobre los datos que van en la página."""
     d = asistente.datos(g)
-    ejemplos = ["Quiero que me cuestionen el reparto de presupuesto antes de enseñarlo", "El informe semanal de resultados de campaña",
-                "Entrego el análisis y luego nadie cambia nada", "Soy de Cuentas y monto cada semana un parte interno de incidencias de facturación"]
+    ejemplos = asistente.EJEMPLOS
     return f"""<section id="asistente" class="tab" data-modo="equipo">
 <h2>El asistente</h2>
 <p class="lead">Cuéntale un trabajo o una queja. Te dice qué receta hay, cómo pedirla, qué comprobar antes y qué sigue siendo tuyo. Es la primera conversación que hoy pide hueco en la agenda del equipo experto, y aquí dura unos minutos.</p>
