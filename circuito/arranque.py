@@ -24,7 +24,7 @@ RAMAS = {
                     "Pedirle una corrección concreta a una receta que usa cada semana.",
                     "Las correcciones que aporta", "Si no llega ninguna, se revisa si corregir es demasiado difícil."),
     "sostenido": ("Sostenido", "Busca, encuentra, repite y aporta.",
-                  "Que enseñe cómo lo hace a un equipo que todavía no ha empezado. Entre iguales, sin pasar por el programa.",
+                  "Que enseñe cómo lo hace a un equipo que todavía no ha empezado, y que sea el primero en rediseñar un proceso entero.",
                   "Los usos de sus recetas en otros equipos", "Si baja el uso propio, vuelve al árbol como cualquier otro."),
 }
 NO_EL_PRIMER_DIA = [

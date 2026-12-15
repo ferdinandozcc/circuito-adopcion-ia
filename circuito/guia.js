@@ -34,6 +34,9 @@ var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 $('.eqb').forEach(function(b){b.addEventListener('click',function(){equipo(b.dataset.eq);limpiar();});});
 $('.tb').forEach(function(b){b.addEventListener('click',function(){limpiar();trabajo(b.dataset.t);});});
 $('.vb').forEach(function(b){b.addEventListener('click',function(){respuesta(b.dataset.res);});});
+function proceso(id){$('.prb').forEach(function(b){b.classList.toggle('on',b.dataset.pr===id);});$('.proc').forEach(function(d){d.classList.toggle('on',d.dataset.pr===id);});}
+$('.prb').forEach(function(b){b.addEventListener('click',function(){proceso(b.dataset.pr);});});
+if($('.prb')[0])proceso($('.prb')[0].dataset.pr);
 $('.caso').forEach(function(b){b.addEventListener('click',function(){abrir('descubre');caso(b.dataset.res);});});
 
 /* lo que alguien escribe con sus palabras. Coincidencia de raíces, igual que circuito/descubrir.py */

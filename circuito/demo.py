@@ -193,6 +193,124 @@ PROPUESTAS = [  # tarea, equipo, veces al mes, minutos cada vez, clase de dato, 
 ]
 
 
+def _p(nombre, quien, tipo, horas, dias, recetas=(), decide=None, viene=(), vueltas=0.0, dias_vuelta=0.0):
+    """Un paso de un proceso. tipo es trabajo, espera, revision o decision. `viene` dice de qué pasos de hoy sale."""
+    return {"paso": nombre, "quien": quien, "tipo": tipo, "horas": horas, "dias": dias, "recetas": list(recetas), "decide": decide,
+            "viene_de": list(viene), "vueltas": vueltas, "dias_vuelta": dias_vuelta}
+
+
+# Procesos enteros, de la petición a la aprobación. Cada uno tal como se hace hoy, rediseñado y, si lo hay, nativo de IA.
+# Los tiempos son ilustrativos. Lo que importa es la forma del proceso y qué se mide.
+PROCESOS = [
+    {"id": "PR1", "nombre": "De un resultado de medición a un plan de medios cambiado", "ciclos_mes": 6,
+     "empieza": "Un cliente quiere saber qué funcionó", "termina": "El cliente aprueba un plan distinto",
+     "hoy": [
+         _p("Pedir los datos de campaña al cliente y a las plataformas", "Datos y medición", "espera", 0.5, 4),
+         _p("Preparar y cuadrar los datos", "Datos y medición", "trabajo", 6, 2),
+         _p("Analizar el retorno por canal", "Datos y medición", "trabajo", 5, 2),
+         _p("Escribir el informe de resultados", "Datos y medición", "trabajo", 4, 1),
+         _p("Esperar hueco en la reunión de la cuenta", "Cuentas", "espera", 0, 3),
+         _p("Presentar el resultado a Cuentas y Estrategia", "Datos y medición", "trabajo", 1.5, 1),
+         _p("Decidir qué significa para el cliente", "Estrategia", "decision", 2, 2, decide="significado"),
+         _p("Pedir a Medios un plan nuevo y esperar turno", "Cuentas", "espera", 0.5, 2),
+         _p("Rehacer el plan de medios", "Medios", "trabajo", 6, 3, decide="reparto"),
+         _p("Revisar el plan antes de enviarlo", "Medios", "revision", 1, 1, vueltas=0.4, dias_vuelta=2),
+         _p("Presentar al cliente y esperar su respuesta", "Cuentas", "decision", 1.5, 5, decide="aprobacion_del_cliente", vueltas=1.9, dias_vuelta=3),
+     ],
+     "redisenado": [
+         _p("Comprobar que el dato aguanta la pregunta, con el dato que ya llega cada semana", "Datos y medición", "revision", 0.5, 0.5, ["R13"], viene=[1, 2]),
+         _p("Calcular el retorno por canal", "Datos y medición", "trabajo", 0.5, 0.5, ["R1"], viene=[3]),
+         _p("Leer el resultado en una sola sesión con quien decide", "Datos y medición", "decision", 1.5, 1, ["R8"], "significado", [4, 5, 6, 7]),
+         _p("Traducir la lectura a cambios del plan, Medición y Medios juntos", "Medios", "trabajo", 1.5, 1, ["R14"], viene=[8]),
+         _p("Comparar tres repartos y elegir uno", "Medios", "decision", 2, 1, ["R11"], "reparto", [9]),
+         _p("Cuestionar la propuesta antes de que lo haga el cliente", "Estrategia", "revision", 1, 0.5, ["R7"]),
+         _p("Control de calidad del plan", "Medios", "revision", 0.3, 0.5, ["R3"], viene=[10], vueltas=0.1, dias_vuelta=1),
+         _p("Presentar al cliente con sus preguntas ya previstas", "Cuentas", "decision", 1.5, 3, ["R10"], "aprobacion_del_cliente", [11], 1.3, 2),
+     ],
+     "nativo": [
+         _p("Cada lunes un agente calcula el retorno de todas las campañas, junto al dato", "Datos y medición", "trabajo", 0, 0, ["R1"], viene=[1, 2, 3]),
+         _p("Solo si un canal se mueve más del umbral, prepara la lectura y tres repartos", "Datos y medición", "trabajo", 0, 0, ["R8", "R11"], viene=[4, 9]),
+         _p("Medición comprueba la lectura antes de que nadie la vea", "Datos y medición", "revision", 0.5, 0.5, ["R13"]),
+         _p("Sesión semanal de media hora donde se decide el cambio", "Estrategia", "decision", 1.5, 0.5, ["R14", "R7"], "significado", [5, 6, 7, 8]),
+         _p("Medios elige el reparto en la misma sesión", "Medios", "decision", 0.5, 0, [], "reparto", [9, 10]),
+         _p("Cuentas lo lleva al cliente esa semana", "Cuentas", "decision", 1, 2, ["R10"], "aprobacion_del_cliente", [11], 0.5, 1),
+     ],
+     "ciclos_mes_nativo": 24,
+     "nativo_porque": "Nadie puede medir todas las campañas todas las semanas a mano. El proceso deja de empezar cuando alguien pregunta y pasa a empezar cuando el dato cambia.",
+     "nativo_depende": "Que un agente pueda correr junto al dato del cliente, y que las recetas de lectura y de traducción al plan estén medidas.",
+     "papeles": {
+         "Datos y medición": ("Cuadrar datos a mano y escribir un informe que se lee una vez.", "Comprobar si el dato aguanta la pregunta y leer el resultado con quien decide.", "Responder de que la cifra es correcta."),
+         "Estrategia": ("Recibir un informe cerrado días después.", "Decidir en la misma sesión en que se lee el resultado y cuestionar el plan.", "Decidir qué significa para el cliente."),
+         "Medios": ("Esperar turno para rehacer un plan a partir de un correo.", "Sentarse con Medición a traducir la lectura y comparar tres repartos.", "Elegir el reparto y responder de él."),
+         "Cuentas": ("Hacer de mensajero entre equipos.", "Llegar al cliente con sus preguntas previstas.", "La relación con el cliente."),
+     },
+     "se_aprende": "Quien entra nuevo aprendía cuadrando datos. Ahora aprende revisando lo que marca la comprobación y explicando por qué un dato no sirve.",
+     "piloto": None},
+    {"id": "PR2", "nombre": "De un briefing de concurso a una propuesta enviada", "ciclos_mes": 4,
+     "empieza": "Llega un briefing de nuevo negocio", "termina": "La dirección decide enviar la propuesta",
+     "hoy": [
+         _p("Recibir y repartir el briefing", "Cuentas", "trabajo", 1, 1),
+         _p("Esperar a poder juntar a todos", "Cuentas", "espera", 0, 2),
+         _p("Reunión de arranque", "Cuentas", "trabajo", 2, 1),
+         _p("Resumen de la competencia", "Estrategia", "trabajo", 4, 2),
+         _p("Resumen de la investigación", "Estrategia", "trabajo", 6, 3),
+         _p("Idea creativa", "Creatividad", "trabajo", 10, 4, decide="idea"),
+         _p("Plan de medios", "Medios", "trabajo", 8, 3),
+         _p("Alcance de medición y de IA, que llega al final", "Datos y medición", "trabajo", 3, 2),
+         _p("Juntar el documento", "Cuentas", "trabajo", 6, 2),
+         _p("Revisión de la dirección", "Dirección", "revision", 2, 1, vueltas=1.5, dias_vuelta=2),
+         _p("Decidir si se envía", "Dirección", "decision", 0.5, 1, decide="envio"),
+     ],
+     "redisenado": [
+         _p("Briefing y alcance de datos e IA el primer día", "Datos y medición", "trabajo", 2, 1, ["R15", "R13"], viene=[1, 2, 3, 8]),
+         _p("Competencia e investigación a la vez", "Estrategia", "trabajo", 2, 1, ["R4", "R6"], viene=[4, 5]),
+         _p("Abrir territorios y elegir la idea", "Creatividad", "decision", 6, 3, ["R9"], "idea", [6]),
+         _p("Plan de medios con tres repartos", "Medios", "trabajo", 4, 2, ["R11"], viene=[7]),
+         _p("Cuestionar la propuesta entera", "Estrategia", "revision", 1, 0.5, ["R7"]),
+         _p("Juntar el documento", "Cuentas", "trabajo", 3, 1, viene=[9]),
+         _p("Revisión de la dirección", "Dirección", "revision", 1.5, 1, viene=[10], vueltas=0.8, dias_vuelta=1),
+         _p("Decidir si se envía", "Dirección", "decision", 0.5, 1, decide="envio", viene=[11]),
+     ],
+     "nativo": [], "ciclos_mes_nativo": 0, "nativo_porque": "", "nativo_depende": "",
+     "papeles": {
+         "Datos y medición": ("Llegar al final a poner medición a una propuesta ya escrita.", "Decir el primer día qué se puede prometer con los datos del cliente.", "Responder de lo que se promete medir."),
+         "Estrategia": ("Dos resúmenes largos, uno detrás de otro.", "Cuestionar la propuesta entera antes de la dirección.", "La recomendación."),
+         "Creatividad": ("Defender la primera idea.", "Abrir cinco caminos antes de elegir.", "La idea es del equipo."),
+         "Cuentas": ("Perseguir a cada equipo para juntar el documento.", "Coordinar un arranque con todos el primer día.", "Firmar la propuesta."),
+     },
+     "se_aprende": "Quien entra nuevo aprendía haciendo los resúmenes. Ahora aprende comprobando las fuentes de lo que resume la receta.",
+     "piloto": None},
+    {"id": "PR3", "nombre": "De un borrador de material de salud a la aprobación médico-legal", "ciclos_mes": 20,
+     "empieza": "El cliente encarga un material", "termina": "La revisión médico-legal lo aprueba y se entrega",
+     "hoy": [
+         _p("Recibir el encargo", "Salud", "trabajo", 1, 1),
+         _p("Reunir las referencias aprobadas", "Salud", "trabajo", 2, 2),
+         _p("Escribir el borrador", "Salud", "trabajo", 3.3, 3),
+         _p("Revisión interna", "Salud", "revision", 1, 1),
+         _p("Cola de la revisión médico-legal", "Revisión médico-legal", "espera", 0, 4),
+         _p("Revisión médico-legal", "Revisión médico-legal", "decision", 1.5, 1, decide="aprobacion_medico_legal", vueltas=2.1, dias_vuelta=4),
+         _p("Entregar al cliente", "Salud", "trabajo", 0.5, 1),
+     ],
+     "redisenado": [
+         _p("Recibir el encargo y las referencias a la vez", "Salud", "trabajo", 1.5, 1, viene=[1, 2]),
+         _p("Escribir el borrador con cada afirmación unida a su referencia", "Salud", "trabajo", 3, 2, viene=[3]),
+         _p("Comprobar cada afirmación antes de enviarlo", "Salud", "revision", 0.75, 0.5, ["R12"], viene=[4]),
+         _p("Cola de la revisión médico-legal", "Revisión médico-legal", "espera", 0, 3, viene=[5]),
+         _p("Revisión médico-legal", "Revisión médico-legal", "decision", 1, 1, decide="aprobacion_medico_legal", viene=[6], vueltas=1.1, dias_vuelta=3),
+         _p("Entregar al cliente", "Salud", "trabajo", 0.5, 1, viene=[7]),
+     ],
+     "nativo": [], "ciclos_mes_nativo": 0, "nativo_porque": "", "nativo_depende": "",
+     "papeles": {
+         "Salud": ("Enviar a revisión para descubrir qué falla.", "Comprobar cada afirmación antes de enviar y entregar el borrador con sus referencias unidas.", "Escribir el material y responder de él."),
+         "Revisión médico-legal": ("Devolver materiales por afirmaciones sin referencia.", "Revisar el fondo, con la referencia de cada afirmación delante.", "Aprobar o no. Su revisión sigue siendo obligatoria."),
+     },
+     "se_aprende": "Quien entra nuevo aprendía con las devoluciones. Ahora aprende viendo qué afirmaciones marca la comprobación y por qué.",
+     # ciclos medidos, en días, de materiales seguidos antes y después. Comparación a ciegas del material final.
+     "piloto": {"antes": [21, 19, 24, 20, 22, 23, 21], "despues": [13, 11, 12, 14, 11, 12], "seguidos": True, "pares": 12, "preferidas": 9,
+                "vueltas_antes": 2.1, "vueltas_despues": 1.1}},
+]
+
+
 def _serie(rng: random.Random, final: int, personas: int) -> list[int]:
     """Uso semanal de las últimas doce semanas, creciente hasta el valor final."""
     inicio = max(1, round(final * rng.uniform(0.35, 0.6)))
@@ -236,6 +354,7 @@ def generar() -> dict:
                              "coste_eur": k2}
                             for i, e, t, r, n, k, sg, db, ac, vd, va, vp, ia, ip, ma, md, c, u, rv, k2 in PILOTOS_AUMENTO],
         "ventanas": VENTANAS,
+        "procesos": json.loads(json.dumps(PROCESOS)),
         "global": [{"capacidad": c, "estado": e, "nota": n} for c, e, n in GLOBAL],
         "personas": {e: {"hace": a, "le_importa": b, "le_frena": c} for e, (a, b, c) in PERSONAS.items()},
         "tareas": [{"id": i, "equipo": e, "trabajo": t, "termina": f, "dato": d, "contrato_permite_portal": p, "veces_mes": v,
@@ -248,7 +367,8 @@ def generar() -> dict:
                       "minimo_mediciones": 10, "entorno_cliente_disponible": False,
                       "aumento_minimo_pares": 10, "aumento_azar_maximo": 0.05, "aumento_tope_pares": 20, "aumento_tiempo_maximo": 0.25,
                       "aumento_minimo_dobles": 5, "aumento_acuerdo_minimo": 0.70, "criterio_bajo": 0.10, "criterio_alto": 0.80,
-                      "realizacion": 0.5, "correlacion_clara": 0.6, "correlacion_minima": 0.3, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
+                      "realizacion": 0.5, "proceso_minimo_ciclos": 6, "proceso_reduccion": 0.20, "proceso_cobertura": 0.5, "proceso_espera": 0.4,
+                      "correlacion_clara": 0.6, "correlacion_minima": 0.3, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
                       "arbol": {"busquedas_por_persona": 0.8, "pct_listo": 45.0, "pct_semanal": 40.0, "repite_de_semanal": 60.0,
                                 "pct_aportan": 10.0}},
     }

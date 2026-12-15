@@ -2,7 +2,7 @@
 import json
 from html import escape as h
 
-from circuito import calculo, descubrir
+from circuito import calculo, descubrir, procesos
 from circuito.calculo import ETAPAS, es
 
 PASO = {"Puedes usarla hoy": "si", "Súmate al piloto": "arreglar", "Proponlo como piloto": "espera", "Ya hay un piloto": "medir",
@@ -64,6 +64,16 @@ def _guion(e: dict, por_id: dict) -> str:
 <li><b>Una cosa que se apunta.</b> Dónde se atascó, para que quien mantiene la receta la corrija.</li></ol></div>"""
 
 
+def _sus_procesos(g: dict, equipo: str) -> str:
+    suyos = procesos.de_un_equipo(g, equipo)
+    if not suyos:
+        return ""
+    items = "".join(f"<li><b>{h(x['nombre'])}.</b> Dejas de {h(x['deja'][0].lower() + x['deja'][1:])} Empiezas a {h(x['empieza'][0].lower() + x['empieza'][1:])} "
+                    f"<small>{h(x['estado'])}</small></li>" for x in suyos)
+    return f"""<div class="guion sus"><b>Después de usar recetas viene rediseñar el proceso entero</b><ul>{items}</ul>
+<a href="#procesos" data-ir="procesos">Ver los procesos, antes y después</a></div>"""
+
+
 def tu_equipo(g: dict) -> str:
     eqs = descubrir.equipos(g)
     por_id = {r["id"]: r for r in descubrir.resultados(g)}
@@ -76,6 +86,7 @@ def tu_equipo(g: dict) -> str:
 {_viaje(e)}
 <div class="regla"><b>Lo que más frena a este equipo.</b> «{h(e['barrera'])}». {h(e['accion'])} <b>Lo que le haría avanzar.</b> {h(EMPUJA[e['se_cae_en']])}</div>
 {_guion(e, por_id)}
+{_sus_procesos(g, e['equipo'])}
 <h3>Los casos que más valor le dan</h3>
 <p class="nota">Salen del trabajo real del equipo. {e['listos']} de {e['casos']} se pueden usar hoy. Pulsa uno para ver cómo se haría.</p>
 <div class="dos"><div class="carril auto"><div class="carril-t">{etq('automatiza')}<span>Trabajo que se repite. Se ordena por las horas que ocupa.</span></div>{_casos(e['por_ti'], 'automatiza')}</div>

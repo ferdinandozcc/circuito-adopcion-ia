@@ -70,13 +70,14 @@ def test_la_guia_apunta_a_elementos_que_existen():
         assert f'<section id="{tab}" class="tab" data-modo=' in html
         assert res is None or f'id="res-{res}"' in html
         for trozo in selector.replace(".eq.on", ".eq").split():
+            trozo = trozo.replace(".proc.on", ".proc")
             if trozo.startswith("#"):
                 assert f'id="{trozo[1:]}"' in html, selector
             elif trozo.startswith("."):
                 assert set(trozo[1:].split(".")) <= clases, selector
             else:
                 assert f"<{trozo}" in html, selector
-    assert len(panel.PASOS) == 11 and sum(1 for p in panel.PASOS if p[4]) == 5
+    assert len(panel.PASOS) == 12 and sum(1 for p in panel.PASOS if p[4]) == 6
 
 
 def test_cada_pestana_pertenece_a_una_de_las_dos_entradas():

@@ -57,17 +57,48 @@ En los datos de la demo hay nueve pilotos de este tipo. Cuatro se escalan. Uno s
 | En la demo | 88,9 horas al mes a 38 € son 3.378 € brutos y 1.428 € netos | 47 de 56, el 51,8%, 48,4 vueltas menos al mes |
 | Por qué | Una hora ahorrada no es una hora facturada | Un trabajo mejor no se multiplica por un precio hora |
 
+## De asistir tareas a rediseñar procesos
+
+Casi todo lo que se llama adopción es una persona haciendo más rápido un paso de un proceso que sigue igual. En la demo, el 96,3% del uso de recetas es eso. El valor grande aparece cuando cambia el proceso entero. Hay tres peldaños.
+
+| Peldaño | Qué cambia | Ejemplo en la demo |
+|---|---|---|
+| Tarea asistida | Nada del proceso. Un paso sale más rápido o mejor | El informe de retorno por canal |
+| Proceso rediseñado | Se quitan esperas, se juntan pasos, se adelantan comprobaciones y cambia quién se los pasa a quién | De un borrador de salud a la aprobación médico-legal |
+| Proceso nativo de IA | Una forma de trabajar que no existiría sin IA. Empieza cuando el dato cambia y no cuando alguien pregunta | Medir todas las campañas cada semana y reunirse solo para decidir |
+
+La pestaña de procesos enseña tres procesos de principio a fin, como son hoy y rediseñados, dibujados como una tira de días.
+
+| Proceso | Hoy | Rediseñado | Qué cambia | Estado |
+|---|---|---|---|---|
+| De un resultado de medición a un plan de medios cambiado | 32,5 días, 6 traspasos | 10,7 días, 4 traspasos | Se quitan tres esperas y seis pasos se juntan en dos | Listo para pilotar |
+| De un briefing de concurso a una propuesta enviada | 25 días | 11,3 días | El alcance de datos e IA pasa del final al primer día | Faltan recetas por medir |
+| De un borrador de salud a la aprobación médico-legal | 21,4 días | 11,8 días | La comprobación de afirmaciones se hace antes de enviar | Rediseñado y medido |
+
+**Qué se mide de un proceso.** Días de calendario de principio a fin, parte del ciclo que es espera o devolución, traspasos entre equipos y decisiones que toma una persona. No se miden horas por tarea.
+
+**Qué no puede hacer un rediseño.** Quitar una decisión que hoy toma una persona. El código lo comprueba, y un rediseño que lo hace no se puede pilotar.
+
+**Cuándo se pilota un proceso.** Cuando al menos la mitad de las recetas que necesita ya están publicadas y hoy la espera pesa más del 40% del ciclo. Así los pilotos de receta y el rediseño quedan unidos. Cada receta que pasa su listón acerca un proceso.
+
+**Cuándo se escala.** Cuando en seis ciclos seguidos el ciclo baja un 20%, no vuelve más veces de fuera, lo que sale no es peor en una comparación a ciegas y ninguna decisión de una persona ha desaparecido. En la demo el proceso de salud pasó de 21,4 a 12,2 días medidos.
+
+**Qué cambia para cada equipo.** Cada proceso dice qué deja de hacer cada equipo, qué empieza a hacer, qué sigue siendo suyo y cómo aprende ahora quien entra nuevo. Las horas que baja un equipo no son puestos. Son las horas que hoy se van en esperar, cuadrar y reenviar.
+
+**Lo que esto no es.** Los tiempos de cada paso son ilustrativos. En un caso real salen de seguir diez ciclos con cada equipo. La versión nativa de IA está propuesta y no medida, y depende de que un agente pueda correr junto al dato del cliente.
+
 ## Si tienes cinco minutos
 
-Abre la demo y pulsa los cinco pasos de **Empieza aquí**, en orden. El botón de recorrido completo enseña seis más.
+Abre la demo y pulsa los seis pasos de **Empieza aquí**, en orden. El botón de recorrido completo enseña seis más.
 
 | Paso | Qué vas a ver | Qué demuestra |
 |---|---|---|
 | 1. Un equipo como cliente | Qué hace, qué le importa, qué le frena, dónde se cae su recorrido y un guion de quince minutos para su reunión | Cada equipo es un cliente distinto del programa |
 | 2. Tres recetas combinadas | Una receta que automatiza prepara el material para dos que aumentan, y tres comprobaciones antes de usarla | Las recetas se encadenan por lo que reciben y entregan |
 | 3. Los dos listones | Nueve pilotos que aumentan y ocho que automatizan | Un piloto puede escalarse aunque tarde más, si el trabajo sale mejor |
-| 4. Los primeros 90 días | Cinco hipótesis, un árbol de decisión por equipo y lo que se espera en cada tramo | Cómo se arranca sin autoridad sobre los equipos |
-| 5. La página para el comité | Once puntos, el puente con el programa global, los riesgos y lo que queda por decidir | Cada cifra está calculada y una comprobación lo verifica |
+| 4. Un proceso entero, antes y después | Tres tiras de días, una por versión, con las esperas en gris | La diferencia entre asistir una tarea y rediseñar un proceso se ve en diez segundos |
+| 5. Los primeros 90 días | Cinco hipótesis, un árbol de decisión por equipo y lo que se espera en cada tramo | Cómo se arranca sin autoridad sobre los equipos |
+| 6. La página para el comité | Doce puntos, el puente con el programa global, los riesgos y lo que queda por decidir | Cada cifra está calculada y una comprobación lo verifica |
 
 El recorrido completo añade la búsqueda con tus palabras, la guía de verbos y la carpeta, dónde se cae la adopción, lo que piden los equipos, la comparación de una a una frente a un programa y lo que cruza de un equipo a otro.
 
@@ -104,6 +135,7 @@ Cada rama dice también qué medida se mira cada semana y cuándo se cambia de p
 4. **El código decide.** Escalar, arreglar, parar, seguir midiendo o esperar a un control. Nadie teclea la decisión.
 5. **Lo que pasa el listón se publica como receta.** Tiene un equipo que la mantiene y un registro de versiones.
 6. **Otros equipos la usan y la corrigen.** El reconocimiento va al equipo que aporta, nunca a una persona.
+7. **Cuando un proceso tiene bastantes recetas publicadas, se rediseña entero.** Ahí deja de ser adopción y pasa a ser otra forma de trabajar.
 
 El circuito es permeable en los dos sentidos. Lo que un equipo busca sube al programa sin formularios, y lo que un equipo publica o corrige llega a los demás.
 
@@ -181,7 +213,7 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta docs/index.html y docs/hechos.json
-python -m pytest -q            # 128 pruebas
+python -m pytest -q            # 147 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```
@@ -195,6 +227,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 | `circuito/demo.py` | Genera `datos/grupo.json` con una semilla fija |
 | `circuito/calculo.py` | Embudo, barreras, los dos listones, recetas compartidas, dónde corre cada caso y la regla de las tres veces |
 | `circuito/arranque.py` | Las hipótesis, el árbol de decisión por equipo y la activación y retención |
+| `circuito/procesos.py` | Los procesos enteros, sus medidas, la regla que protege las decisiones y cuándo se pilota y se escala cada uno |
 | `circuito/descubrir.py` | Lee la carpeta de recetas y la guía, encadena recetas, arma la frase y suma lo que piden los equipos |
 | `circuito/medicion.py` | Las fuentes ficticias, la ejecución aislada del programa y la comparación de los dos modos |
 | `circuito/comite.py` | La página del comité y la comprobación de que cada cifra está en los hechos |
@@ -211,6 +244,8 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 - **El listón no se toca después.** La decisión de cada piloto sale de una función con sus casos de prueba, una por tipo.
 - **Una receta que aumenta no suma horas ni lleva euros.** Dos pruebas.
 - **Unos trabajos elegidos a mano no deciden un piloto,** por buenos que salgan.
+- **Un rediseño no quita una decisión que hoy toma una persona.** Si lo hace, no se puede pilotar.
+- **Un proceso más rápido y peor no se escala.** Otra prueba.
 - **Una cadena corre con el dato más delicado que toca.** Otra prueba.
 - **En una cadena, cada receta tiene lo que necesita antes de empezar.** Otra prueba.
 - **Un dato personal de cliente no corre en el portal del grupo,** aunque haya receta.
@@ -218,7 +253,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 
 ## Summary in English
 
-Getting people to use AI is important, and it is not enough. The real challenge is turning adoption into new ways of working, redesigned and AI-native processes, better decisions and measurable business value, by connecting technology, people and business transformation. This is a static, model-free demo of how I would run AI adoption across the teams of an agency group. Company and data are fictional. Teams discover their own use cases from their real work and get a chain of recipes (skills) to combine. The programme lead sees adoption by team, pilots judged against a bar fixed beforehand, what teams ask for and what moves between teams. Automation is measured in discounted hours. Augmentation is measured with a blind paired comparison, a second-rater agreement check and how often the person changed their own work, and it is never priced in euros. A 90-day view turns this into hypotheses, a per-team decision tree and team-level activation and retention. Code computes every number and the build fails if the committee page cites one that was not computed.
+Getting people to use AI is important, and it is not enough. The real challenge is turning adoption into new ways of working, redesigned and AI-native processes, better decisions and measurable business value, by connecting technology, people and business transformation. This is a static, model-free demo of how I would run AI adoption across the teams of an agency group. Company and data are fictional. Teams discover their own use cases from their real work and get a chain of recipes (skills) to combine. The programme lead sees adoption by team, pilots judged against a bar fixed beforehand, what teams ask for and what moves between teams. Whole processes are shown before and after, measured in calendar days, handoffs and human decisions kept, with a rule that a redesign may never remove a human decision. Automation is measured in discounted hours. Augmentation is measured with a blind paired comparison, a second-rater agreement check and how often the person changed their own work, and it is never priced in euros. A 90-day view turns this into hypotheses, a per-team decision tree and team-level activation and retention. Code computes every number and the build fails if the committee page cites one that was not computed.
 
 ## Supuestos
 

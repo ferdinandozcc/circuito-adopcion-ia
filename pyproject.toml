@@ -22,6 +22,7 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 "circuito/equipo.py" = ["E501"]  # párrafos de la página
 "circuito/descubrir.py" = ["E501"]  # frases que ve la persona
 "circuito/arranque.py" = ["E501"]  # frases que ve la persona
+"circuito/procesos.py" = ["E501"]
 "circuito/demo.py" = ["E501"]  # tablas de datos ficticios
 "circuito/calculo.py" = ["E501"]
 "circuito/comite.py" = ["E501"]  # frases de la página del comité

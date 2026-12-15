@@ -5,7 +5,7 @@ que no está en los hechos.
 """
 import re
 
-from circuito import calculo, descubrir, medicion
+from circuito import calculo, descubrir, medicion, procesos
 from circuito.calculo import es
 
 NUMERO = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*")
@@ -15,6 +15,9 @@ def hechos(g: dict) -> dict:
     e, p, r, d = calculo.embudo(g), calculo.pilotos(g), calculo.recetas(g), calculo.donde(g)
     b, c = calculo.barreras(g), medicion.comparar()
     a, dm = calculo.pilotos_aumento(g), descubrir.demanda(g)
+    pr = procesos.procesos(g)
+    medido = next((f for f in pr["procesos"] if f["estado"] == "Rediseñado y medido"), None)
+    listo = next((f for f in pr["procesos"] if f["estado"] == "Listo para pilotar"), None)
     peor = min(e["equipos"], key=lambda f: f["pct"]["semanal"])
     return {
         "fecha": g["fecha"], "personas": e["personas"], "pct_formadas": e["pct_total"]["formadas"],
@@ -40,9 +43,26 @@ def hechos(g: dict) -> dict:
         "avisos_criterio": a["avisos_criterio"], "valor_bruto_mes_escalar_eur": p["valor_bruto_mes_escalar_eur"],
         "realizacion_pct": p["realizacion_pct"], "equipos_sin_dato": [e for e, _ in d["por_equipo"]],
         "global": g["global"],
+        "procesos": len(pr["procesos"]), "pct_uso_en_tareas": pr["escalera"][0]["pct_usos"],
+        "proceso_medido": medido and {"nombre": medido["nombre"], "antes_dias": medido["piloto"]["antes_dias"],
+                                      "despues_dias": medido["piloto"]["despues_dias"], "ciclos": medido["piloto"]["ciclos"]},
+        "proceso_listo": listo and {"nombre": listo["nombre"], "hoy_dias": listo["versiones"]["hoy"]["ciclo_dias"],
+                                    "despues_dias": listo["versiones"]["redisenado"]["ciclo_dias"],
+                                    "faltan": len(listo["versiones"]["redisenado"]["recetas_sin_publicar"])},
         "turnos_una_a_una": c["una_a_una"]["turnos"], "turnos_un_programa": c["un_programa"]["turnos"],
         "coste_una_a_una_eur": c["una_a_una"]["coste_eur"], "coste_un_programa_eur": c["un_programa"]["coste_eur"],
     }
+
+
+def _procesos_txt(h: dict) -> str:
+    texto = f"El {es(h['pct_uso_en_tareas'])}% del uso de recetas sigue siendo asistir una tarea suelta. Hay {es(h['procesos'])} procesos mapeados de principio a fin."
+    if h["proceso_medido"]:
+        m = h["proceso_medido"]
+        texto += f" «{m['nombre']}» ya está rediseñado y medido, de {es(m['antes_dias'])} a {es(m['despues_dias'])} días en {es(m['ciclos'])} ciclos seguidos."
+    if h["proceso_listo"]:
+        x = h["proceso_listo"]
+        texto += f" «{x['nombre']}» está listo para pilotar y pasaría de {es(x['hoy_dias'])} a {es(x['despues_dias'])} días, con {es(x['faltan'])} recetas todavía por medir."
+    return texto
 
 
 def _lista(xs: list[str]) -> str:
@@ -65,6 +85,7 @@ def redactar(h: dict) -> list[tuple[str, str]]:
         ("Arreglar antes de escalar", f"{_lista(h['arreglar'])}. Ahorran tiempo, pero se corrigen más de lo acordado."),
         ("Parar", f"{_lista(h['parar'])}. No llegó al listón fijado antes de empezar."),
         ("Asignar un revisor", f"{_lista(h['en_espera'])}. No se decide hasta que tenga quien lo revise."),
+        ("Del uso al proceso", _procesos_txt(h)),
         ("Lo que ya se comparte", f"{es(h['recetas_reutilizadas'])} de {es(h['recetas'])} recetas las usa algún equipo que no las creó, y el {es(h['permeabilidad_pct'])}% de los usos ocurre fuera del equipo que las mantiene. "
                                   f"Eso son {es(h['horas_fuera_mes'])} horas al mes ahorradas fuera del equipo de origen."),
         ("Lo que hoy no se puede hacer", f"{es(h['casos_bloqueados'])} casos están parados porque el dato no puede salir del entorno del cliente. "
@@ -112,6 +133,8 @@ def bloques(h: dict) -> dict:
     pendientes = [f"Asignar quien revise «{t}»." for t in h["en_espera"]]
     pendientes += [f"Repetir «{t}» con entregas seguidas en vez de elegidas." for t in h["aumento_en_espera"]]
     pendientes += [f"Decidir quién arregla «{t}» y para cuándo." for t in h["arreglar"]]
+    if h["proceso_listo"]:
+        pendientes.append(f"Decidir si se pilota el rediseño de «{h['proceso_listo']['nombre']}» y qué tres equipos lo firman.")
     pendientes.append("Pedir al programa global un entorno donde un agente corra junto al dato del cliente.")
     return {"devuelve": devuelve, "riesgos": riesgos, "pendientes": pendientes}
 
