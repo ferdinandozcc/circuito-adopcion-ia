@@ -12,7 +12,7 @@ PELDANOS = [("asistida", "Tarea asistida", "El proceso es el mismo. Un paso sale
             ("nativo", "Proceso nativo de IA", "Una forma de trabajar que no existiría sin IA. Empieza cuando el dato cambia, no cuando alguien pregunta.")]
 
 
-def medir(pasos: list[dict]) -> dict:
+def medir(pasos: list[dict], horas_dia: float = 8) -> dict:
     """Las medidas de una versión de un proceso. Ciclo en días de calendario, no horas de trabajo."""
     devoluciones = sum(p["vueltas"] * p["dias_vuelta"] for p in pasos)
     dias = sum(p["dias"] for p in pasos)
@@ -22,7 +22,10 @@ def medir(pasos: list[dict]) -> dict:
     for p in pasos:
         horas[p["quien"]] = round(horas.get(p["quien"], 0) + p["horas"], 2)
     duenos = [p["quien"] for p in pasos]
-    return {"pasos": len(pasos), "ciclo_dias": round(ciclo, 1), "trabajo_horas": round(sum(p["horas"] for p in pasos), 1),
+    trabajo = sum(p["horas"] for p in pasos)
+    return {"pasos": len(pasos), "ciclo_dias": round(ciclo, 1), "trabajo_horas": round(trabajo, 1),
+            # de todo el tiempo que el encargo está abierto, cuánto hay alguien trabajando en él
+            "flujo_pct": calculo.pct(trabajo, ciclo * horas_dia) if ciclo else 0.0,
             "espera_dias": round(espera, 1), "espera_pct": calculo.pct(espera, ciclo), "devoluciones_dias": round(devoluciones, 1),
             "traspasos": sum(1 for a, b in zip(duenos, duenos[1:], strict=False) if a != b),
             "decisiones": sorted({p["decide"] for p in pasos if p["decide"]}), "horas_por_equipo": horas}
@@ -47,7 +50,7 @@ def decisiones_que_faltan(hoy: list[dict], nueva: list[dict]) -> list[str]:
     return sorted({p["decide"] for p in hoy if p["decide"]} - {p["decide"] for p in nueva if p["decide"]})
 
 
-def decidir(piloto: dict, faltan: list[str], s: dict) -> tuple[str, str]:
+def decidir(piloto: dict, faltan: list[str], s: dict, menos_trabajo: float = 0.0) -> tuple[str, str]:
     """La decisión de un proceso rediseñado que ya se ha medido. El listón se pone antes."""
     if faltan:
         return "En espera", "El rediseño quita una decisión que hoy toma una persona. No se decide hasta que vuelva."
@@ -58,6 +61,8 @@ def decidir(piloto: dict, faltan: list[str], s: dict) -> tuple[str, str]:
         return "Seguir midiendo", f"Hay {n} ciclos medidos y hacen falta {s['proceso_minimo_ciclos']}."
     reduccion = 1 - mean(piloto["despues"]) / mean(piloto["antes"])
     if reduccion < s["proceso_reduccion"]:
+        if menos_trabajo >= s["proceso_trabajo_sin_ciclo"]:  # se ha acelerado el trabajo y no el proceso
+            return "Arreglar", "El trabajo baja y el ciclo casi no. El cuello de botella es una espera que el rediseño no tocó."
         return "Parar", "El ciclo no baja lo acordado. El rediseño no compensa el cambio."
     if piloto["vueltas_despues"] > piloto["vueltas_antes"]:
         return "Arreglar", "El ciclo baja, pero vuelve más veces de fuera."
@@ -75,7 +80,7 @@ def procesos(g: dict) -> dict:
         for clave, nombre in VERSIONES:
             if not p[clave]:
                 continue
-            m = medir(p[clave])
+            m = medir(p[clave], s["horas_por_dia"])
             usadas = sorted({r for paso in p[clave] for r in paso["recetas"]}, key=lambda r: int(r[1:]))
             publicadas = [r for r in usadas if carpeta[r]["estado"] == "publicada"]
             m.update({"clave": clave, "nombre": nombre, "pasos_lista": p[clave], "recetas": usadas,
@@ -88,7 +93,7 @@ def procesos(g: dict) -> dict:
         hoy, red = versiones["hoy"], versiones["redisenado"]
         piloto = None
         if p["piloto"]:
-            decision, motivo = decidir(p["piloto"], red["faltan_decisiones"], s)
+            decision, motivo = decidir(p["piloto"], red["faltan_decisiones"], s, 1 - red["trabajo_horas"] / hoy["trabajo_horas"])
             antes, despues = mean(p["piloto"]["antes"]), mean(p["piloto"]["despues"])
             piloto = {**p["piloto"], "ciclos": min(len(p["piloto"]["antes"]), len(p["piloto"]["despues"])),
                       "antes_dias": round(antes, 1), "despues_dias": round(despues, 1), "reduccion_pct": round(100 * (1 - despues / antes), 1),
@@ -106,6 +111,8 @@ def procesos(g: dict) -> dict:
         filas.append({"id": p["id"], "nombre": p["nombre"], "empieza": p["empieza"], "termina": p["termina"], "ciclos_mes": p["ciclos_mes"],
                       "versiones": versiones, "estado": estado, "por_que": por_que, "piloto": piloto,
                       "ciclo_menos_pct": round(100 * (1 - red["ciclo_dias"] / hoy["ciclo_dias"]), 1), "dias_devueltos_mes": dias_mes,
+                      "trabajo_menos_pct": round(100 * (1 - red["trabajo_horas"] / hoy["trabajo_horas"]), 1),
+                      "nativo_estado": ("Espera al entorno del cliente" if not s["entorno_cliente_disponible"] else "Propuesto") if p["nativo"] else None,
                       "equipos": sorted(hoy["horas_por_equipo"].keys() | red["horas_por_equipo"].keys()),
                       "papeles": [{"equipo": e, "deja": d, "empieza": em, "sigue": si, "horas_hoy": hoy["horas_por_equipo"].get(e, 0),
                                    "horas_despues": red["horas_por_equipo"].get(e, 0)} for e, (d, em, si) in p["papeles"].items()],

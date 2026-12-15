@@ -10,6 +10,7 @@ COLOR = {"Escalar": "si", "Arreglar": "arreglar", "Parar": "no", "Seguir midiend
          "Piloto": "si", "Reutilizar": "arreglar", "No ahora": "medir"}
 # pestaña, título, qué resaltar, respuesta que abrir, si entra en el recorrido corto
 PASOS = [("tuequipo", "Conoce a un equipo como cliente", "#tuequipo .eq.on .viaje", None, True),
+         ("taller", "Usa el taller y mira su hoja de ruta", "#t-ruta", None, True),
          ("descubre", "Mira cómo se combinan tres recetas", "#res-T01-cuestiona .cadena", "T01-cuestiona", True),
          ("pilotos", "Compara los dos listones", "#pilotos .listones", None, True),
          ("procesos", "Mira un proceso entero, antes y después", "#procesos .proc.on .tiras", None, True),
@@ -21,7 +22,7 @@ PASOS = [("tuequipo", "Conoce a un equipo como cliente", "#tuequipo .eq.on .viaj
          ("demanda", "Mira lo que piden los equipos", "#demanda .huecos", None, False),
          ("medir", "Compara una a una con un programa", "#medir .cmp", None, False),
          ("recetas", "Mira lo que cruza de un equipo a otro", "#recetas .matriz", None, False)]
-TABS = [("tuequipo", "Tu equipo", "equipo"), ("descubre", "Descubre tu caso", "equipo"), ("biblioteca", "Recetas y guía", "equipo"),
+TABS = [("tuequipo", "Tu equipo", "equipo"), ("taller", "El taller de tu equipo", "equipo"), ("descubre", "Descubre tu caso", "equipo"), ("biblioteca", "Recetas y guía", "equipo"),
         ("arranque", "Primeros 90 días", "programa"), ("adopcion", "Adopción y barreras", "programa"),
         ("pilotos", "Pilotos", "programa"), ("procesos", "Procesos", "programa"), ("demanda", "Lo que piden los equipos", "programa"),
         ("medir", "Coste y dato", "programa"),
@@ -342,10 +343,12 @@ def _procesos(g: dict) -> str:
         tope = max(v["ciclo_dias"] for v in vs)
         hoy, red = f["versiones"]["hoy"], f["versiones"]["redisenado"]
         medidas = [("Días de calendario, de principio a fin", "ciclo_dias", ""), ("Horas de trabajo", "trabajo_horas", ""),
-                   ("Parte del ciclo que es espera o devolución", "espera_pct", "%"), ("Traspasos entre equipos", "traspasos", ""),
+                   ("Parte del ciclo que es espera o devolución", "espera_pct", "%"),
+                   ("Del tiempo que está abierto, cuánto se trabaja en él", "flujo_pct", "%"), ("Traspasos entre equipos", "traspasos", ""),
                    ("Pasos", "pasos", "")]
         tab = [[h(n)] + [f"<b>{es(v[k])}{u}</b>" for v in vs] for n, k, u in medidas]
         tab.append(["Decisiones que toma una persona"] + [f"<b>{len(v['decisiones'])}</b>" for v in vs])
+        tab.append(["Veces al mes que se hace"] + [f"<b>{es(f['ciclos_mes_nativo'] if v['clave'] == 'nativo' else f['ciclos_mes'])}</b>" for v in vs])
         c = red["cambios"]
         cambios = []
         if c["esperas_quitadas"]:
@@ -365,14 +368,14 @@ def _procesos(g: dict) -> str:
         pil = ""
         if f["piloto"]:
             p = f["piloto"]
-            pil = f"""<div class="regla"><b>Medido.</b> En {p['ciclos']} materiales seguidos el ciclo pasó de {es(p['antes_dias'])} a {es(p['despues_dias'])} días, un {es(p['reduccion_pct'])}% menos. Las devoluciones de fuera bajaron de {es(p['vueltas_antes'])} a {es(p['vueltas_despues'])}. A ciegas, el material final hecho con el proceso nuevo se prefirió en {p['preferidas']} de {p['pares']}. {chip(p['decision'])} {h(p['motivo'])}</div>"""
+            pil = f"""<div class="regla"><b>Medido.</b> En {p['ciclos']} ciclos seguidos el ciclo pasó de {es(p['antes_dias'])} a {es(p['despues_dias'])} días, un {es(p['reduccion_pct'])}% menos. Las devoluciones de fuera bajaron de {es(p['vueltas_antes'])} a {es(p['vueltas_despues'])}. A ciegas, lo que sale del proceso nuevo se prefirió en {p['preferidas']} de {p['pares']}. Según el mapa, el trabajo baja un {es(f['trabajo_menos_pct'])}%. {chip(p['decision'])} {h(p['motivo'])}</div>"""
         papeles = [[f"<b>{h(x['equipo'])}</b>", h(x["deja"]), h(x["empieza"]), h(x["sigue"]), f"{es(x['horas_hoy'])} h a {es(x['horas_despues'])} h"] for x in f["papeles"]]
         nativo = ""
         if "nativo" in f["versiones"]:
             n = f["versiones"]["nativo"]
             nativo = f"""<div class="caja nativo"><h3>La versión nativa de IA</h3><p>{h(f['nativo_porque'])}</p>
 <p>Pasa de {es(f['ciclos_mes'])} ciclos al mes a {es(f['ciclos_mes_nativo'])}, con {es(n['trabajo_horas'])} horas de personas por ciclo y las mismas {len(n['decisiones'])} decisiones tomadas por personas.</p>
-<p class="nota"><b>De qué depende.</b> {h(f['nativo_depende'])} Hoy está propuesto. No está medido.</p>
+<p class="nota"><b>De qué depende.</b> {h(f['nativo_depende'])} <span class="chip espera">{h(f['nativo_estado'])}</span> Está propuesto y no medido.</p>
 <details><summary>Ver sus pasos</summary>{_pasos(n, carpeta)}</details></div>"""
         fichas_p.append(f"""<div class="proc" data-pr="{f['id']}">
 <p class="de-a"><b>Empieza</b> {h(f['empieza'].lower())}. <b>Termina</b> {h(f['termina'].lower())}. {es(f['ciclos_mes'])} veces al mes. <span class="chip {ESTADO_PROCESO[f['estado']]}">{h(f['estado'])}</span> {h(f['por_que'])}</p>
@@ -383,7 +386,7 @@ def _procesos(g: dict) -> str:
 <div class="caja"><h3>Qué cambia, además de ir más rápido</h3><ul>{"".join(cambios)}</ul>{listo}</div></div>
 <h3>Qué cambia para cada equipo</h3>
 {tabla(["Equipo", "Deja de", "Empieza a", "Sigue siendo suyo", "Horas por ciclo"], papeles, "compacta")}
-<p class="nota"><b>Cómo se aprende ahora.</b> {h(f['se_aprende'])} Las horas que baja un equipo no son puestos. Son las horas que hoy se van en esperar, cuadrar y reenviar.</p>
+<p class="nota"><b>Cómo se aprende ahora.</b> {h(f['se_aprende'])} La regla es que cada semana quien entra nuevo revise con alguien sénior un resultado de la receta y diga qué cambiaría. Las horas que baja un equipo no son puestos. Son las horas que hoy se van en esperar, cuadrar y reenviar, y lo que se gana es llegar a clientes y campañas que hoy no se miran.</p>
 {nativo}
 <details><summary>Ver los pasos de hoy y los del rediseño</summary><h3>Hoy</h3>{_pasos(hoy, carpeta)}<h3>Rediseñado</h3>{_pasos(red, carpeta)}</details>
 </div>""")
@@ -394,7 +397,7 @@ def _procesos(g: dict) -> str:
     li = r["liston"]
     return f"""<section id="procesos" class="tab" data-modo="programa">
 <h2>De asistir tareas a rediseñar procesos</h2>
-<p class="lead">Que la gente use la IA no basta. Una tarea asistida hace más rápido un paso de un proceso que sigue igual. El valor grande aparece cuando el proceso entero cambia. Aquí se ven tres procesos de principio a fin, como son hoy y rediseñados.</p>
+<p class="lead">Que la gente use la IA no basta. Una tarea asistida hace más rápido un paso de un proceso que sigue igual. El valor grande aparece cuando el proceso entero cambia. Aquí se ven cuatro procesos de principio a fin, como son hoy y rediseñados. Uno de ellos se rediseñó y no funcionó, y se enseña igual.</p>
 <div class="escalera">{esc}</div>
 <p class="nota">Casi todo el uso de hoy está en el primer peldaño. Es normal al empezar, y es la razón de esta pestaña.</p>
 <div class="ops">{botones}</div>
@@ -402,6 +405,7 @@ def _procesos(g: dict) -> str:
 <h3>Por cuál empezar</h3>
 <p>Se ordenan por los días de calendario que devuelven al mes. Un proceso se pilota cuando al menos el {li['cobertura_pct']}% de las recetas que necesita ya están publicadas y hoy la espera pasa del {li['espera_pct']}% del ciclo. Se escala cuando, en {li['ciclos']} ciclos seguidos, el ciclo baja un {li['reduccion_pct']}%, no vuelve más veces de fuera, lo que sale no es peor a ciegas y ninguna decisión de una persona ha desaparecido.</p>
 {tabla(["Proceso", "Ciclo", "Veces al mes", "Días devueltos al mes", "Recetas publicadas", "Estado"], orden, "compacta")}
+<div class="regla"><b>Cómo se pilota un proceso que cruza tres equipos sin mandar en ninguno.</b> Un solo cliente durante cuatro semanas, no el departamento entero. Una persona de cada equipo que lo apadrina. Un equipo que lleva el mapa de principio a fin. Y una salida pactada. Si el ciclo o las devoluciones no mejoran, se vuelve a lo de antes. La regla propone candidatos y los tres equipos eligen cuál se pilota.</div>
 <p class="nota">Los tiempos de cada paso son ilustrativos. En un caso real salen de seguir diez ciclos con cada equipo, no de una estimación. Los días devueltos son tiempo de calendario para el cliente, no horas de nadie.</p>
 </section>"""
 
@@ -421,13 +425,13 @@ def pagina(g: dict, css: str, js: str) -> str:
 <div class="aviso">{h(g['aviso'])}</div></div></header>
 <main>
 <div class="modos" role="tablist" aria-label="Para quién">
-<button type="button" class="modo" data-modo="equipo" data-ir="tuequipo"><b>Para tu equipo</b><span>Descubre en qué trabajo tuyo te sirve, con qué recetas y con qué frase pedirlo.</span></button>
+<button type="button" class="modo" data-modo="equipo" data-ir="tuequipo"><b>Para tu equipo</b><span>Un taller que funciona con vuestro trabajo. Por dónde empezar, hoja de ruta de 90 días y cómo medirlo.</span></button>
 <button type="button" class="modo" data-modo="programa" data-ir="arranque"><b>Para quien dirige el programa</b><span>Dónde está la adopción, qué se escala, qué piden los equipos y qué se comparte.</span></button>
 </div>
 <div class="tipos"><span>{etq('automatiza')} El trabajo sale hecho y tú lo revisas.</span><span>{etq('aumenta')} El trabajo lo haces tú y sale mejor.</span></div>
 <div class="principios" data-modo="programa">{principios}</div>
 {navs}
-{equipo.tu_equipo(g)}{equipo.descubre(g)}{equipo.biblioteca(g)}
+{equipo.tu_equipo(g)}{equipo.el_taller(g)}{equipo.descubre(g)}{equipo.biblioteca(g)}
 {_arranque(g)}{_adopcion(g)}{_pilotos(g)}{_procesos(g)}{_demanda(g)}{_medir()}{_recetas(g)}{_comite(g)}
 </main>
 <footer>Empresa y datos ficticios. El código, las reglas y las fuentes de cada idea están en el <a href="https://github.com/ferdinandozcc/circuito-adopcion-ia">repositorio</a>. Hecho por Ferdinando Zanardi.</footer>

@@ -77,7 +77,7 @@ def test_la_guia_apunta_a_elementos_que_existen():
                 assert set(trozo[1:].split(".")) <= clases, selector
             else:
                 assert f"<{trozo}" in html, selector
-    assert len(panel.PASOS) == 12 and sum(1 for p in panel.PASOS if p[4]) == 6
+    assert len(panel.PASOS) == 13 and sum(1 for p in panel.PASOS if p[4]) == 7
 
 
 def test_cada_pestana_pertenece_a_una_de_las_dos_entradas():

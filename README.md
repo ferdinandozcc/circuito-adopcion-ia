@@ -57,9 +57,31 @@ En los datos de la demo hay nueve pilotos de este tipo. Cuatro se escalan. Uno s
 | En la demo | 88,9 horas al mes a 38 € son 3.378 € brutos y 1.428 € netos | 47 de 56, el 51,8%, 48,4 vueltas menos al mes |
 | Por qué | Una hora ahorrada no es una hora facturada | Un trabajo mejor no se multiplica por un precio hora |
 
+## El taller del equipo, que funciona con lo que escribes
+
+Todo lo demás de la demo enseña datos de ejemplo. El taller es una herramienta. Un equipo la abre en una reunión de media hora y sale con un plan.
+
+| Paso | Qué hace el equipo | Qué devuelve el taller |
+|---|---|---|
+| 1 | Elige su equipo y lo que más le frena | La acción que corresponde a ese freno |
+| 2 | Apunta su trabajo de verdad, con cuántas veces lo hace, cuánto tarda, en qué termina, qué dato toca y qué le duele de él | Una lista que puede corregir. Lo que escribe se queda en su navegador |
+| 3 | Nada | Por dónde empezar. Cada trabajo con su tipo, la receta que le corresponde, dónde puede correr y el siguiente paso |
+| 4 | Nada | Su hoja de ruta de 90 días, con dos casos como mucho en cada tramo |
+| 5 | Apunta cada medición de un caso | La decisión en directo, con la misma regla que usa el programa, y la cuenta de lo que vale |
+
+El plan se descarga, y el resumen se copia para llevarlo a quien dirige el programa. Así entra la demanda de cada equipo sin formularios.
+
+**Lo que duele elige el verbo.** «Me lleva demasiado tiempo» lleva a preparar. «Me lo devuelven o me lo discuten» lleva a cuestionar. «Lo entrego y no se usa para decidir» lleva a interpretar. Hay nueve dolores, uno por verbo de la guía.
+
+**Una cuenta que puede salir negativa.** Un caso que pasa el listón y se hace cuatro veces al mes no paga el mantenimiento de su receta. El taller lo dice y explica que compensa cuando la usa otro equipo.
+
+**Las reglas están escritas dos veces.** La página no tiene servidor, así que las reglas del taller están en `circuito/taller.js` y en `circuito/taller.py`. Las pruebas ejecutan las dos con los mismos casos y fallan si no coinciden.
+
+**Lo que hay que saber.** Emparejar un trabajo con una receta es una coincidencia de palabras. Si la receta no encaja, se cambia lo que duele o el nombre del trabajo. En un portal real ese paso lo haría un modelo.
+
 ## De asistir tareas a rediseñar procesos
 
-Casi todo lo que se llama adopción es una persona haciendo más rápido un paso de un proceso que sigue igual. En la demo, el 96,3% del uso de recetas es eso. El valor grande aparece cuando cambia el proceso entero. Hay tres peldaños.
+Casi todo lo que se llama adopción es una persona haciendo más rápido un paso de un proceso que sigue igual. En la demo, el 92,6% del uso de recetas es eso. El valor grande aparece cuando cambia el proceso entero. Hay tres peldaños.
 
 | Peldaño | Qué cambia | Ejemplo en la demo |
 |---|---|---|
@@ -67,15 +89,20 @@ Casi todo lo que se llama adopción es una persona haciendo más rápido un paso
 | Proceso rediseñado | Se quitan esperas, se juntan pasos, se adelantan comprobaciones y cambia quién se los pasa a quién | De un borrador de salud a la aprobación médico-legal |
 | Proceso nativo de IA | Una forma de trabajar que no existiría sin IA. Empieza cuando el dato cambia y no cuando alguien pregunta | Medir todas las campañas cada semana y reunirse solo para decidir |
 
-La pestaña de procesos enseña tres procesos de principio a fin, como son hoy y rediseñados, dibujados como una tira de días.
+La pestaña de procesos enseña cuatro procesos de principio a fin, como son hoy y rediseñados, dibujados como una tira de días. Uno se rediseñó y no funcionó, y se enseña igual.
 
 | Proceso | Hoy | Rediseñado | Qué cambia | Estado |
 |---|---|---|---|---|
 | De un resultado de medición a un plan de medios cambiado | 32,5 días, 6 traspasos | 10,7 días, 4 traspasos | Se quitan tres esperas y seis pasos se juntan en dos | Listo para pilotar |
 | De un briefing de concurso a una propuesta enviada | 25 días | 11,3 días | El alcance de datos e IA pasa del final al primer día | Faltan recetas por medir |
 | De un borrador de salud a la aprobación médico-legal | 21,4 días | 11,8 días | La comprobación de afirmaciones se hace antes de enviar | Rediseñado y medido |
+| De un briefing estratégico a los territorios aprobados | 14,5 días | 11 días | El trabajo baja un 46,7% y el ciclo medido solo un 6,7%. La espera de quien aprueba no se tocó | Rediseño en piloto, por arreglar |
 
-**Qué se mide de un proceso.** Días de calendario de principio a fin, parte del ciclo que es espera o devolución, traspasos entre equipos y decisiones que toma una persona. No se miden horas por tarea.
+**Qué se mide de un proceso.** Días de calendario de principio a fin, parte del ciclo que es espera o devolución, cuánto del tiempo que el encargo está abierto se trabaja en él, traspasos entre equipos y decisiones que toma una persona. No se miden horas por tarea.
+
+**Acelerar el trabajo no es rediseñar.** Si el trabajo baja mucho y el ciclo casi nada, el cuello de botella es una espera que nadie tocó. La regla lo marca para arreglar y no lo cuenta como éxito.
+
+**Cómo se pilota sin mandar en ningún equipo.** Un solo cliente durante cuatro semanas, una persona de cada equipo que lo apadrina, un equipo que lleva el mapa entero y una salida pactada si no mejora.
 
 **Qué no puede hacer un rediseño.** Quitar una decisión que hoy toma una persona. El código lo comprueba, y un rediseño que lo hace no se puede pilotar.
 
@@ -89,16 +116,17 @@ La pestaña de procesos enseña tres procesos de principio a fin, como son hoy y
 
 ## Si tienes cinco minutos
 
-Abre la demo y pulsa los seis pasos de **Empieza aquí**, en orden. El botón de recorrido completo enseña seis más.
+Abre la demo y pulsa los siete pasos de **Empieza aquí**, en orden. El botón de recorrido completo enseña seis más.
 
 | Paso | Qué vas a ver | Qué demuestra |
 |---|---|---|
 | 1. Un equipo como cliente | Qué hace, qué le importa, qué le frena, dónde se cae su recorrido y un guion de quince minutos para su reunión | Cada equipo es un cliente distinto del programa |
-| 2. Tres recetas combinadas | Una receta que automatiza prepara el material para dos que aumentan, y tres comprobaciones antes de usarla | Las recetas se encadenan por lo que reciben y entregan |
-| 3. Los dos listones | Nueve pilotos que aumentan y ocho que automatizan | Un piloto puede escalarse aunque tarde más, si el trabajo sale mejor |
-| 4. Un proceso entero, antes y después | Tres tiras de días, una por versión, con las esperas en gris | La diferencia entre asistir una tarea y rediseñar un proceso se ve en diez segundos |
-| 5. Los primeros 90 días | Cinco hipótesis, un árbol de decisión por equipo y lo que se espera en cada tramo | Cómo se arranca sin autoridad sobre los equipos |
-| 6. La página para el comité | Doce puntos, el puente con el programa global, los riesgos y lo que queda por decidir | Cada cifra está calculada y una comprobación lo verifica |
+| 2. El taller del equipo | Una herramienta que funciona con lo que escribas. Añade un trabajo y mira cómo cambian el orden y la hoja de ruta | Los equipos descubren su caso y salen con un plan propio |
+| 3. Tres recetas combinadas | Una receta que automatiza prepara el material para dos que aumentan, y tres comprobaciones antes de usarla | Las recetas se encadenan por lo que reciben y entregan |
+| 4. Los dos listones | Nueve pilotos que aumentan y ocho que automatizan | Un piloto puede escalarse aunque tarde más, si el trabajo sale mejor |
+| 5. Un proceso entero, antes y después | Tres tiras de días, una por versión, con las esperas en gris | La diferencia entre asistir una tarea y rediseñar un proceso se ve en diez segundos |
+| 6. Los primeros 90 días | Cinco hipótesis, un árbol de decisión por equipo y lo que se espera en cada tramo | Cómo se arranca sin autoridad sobre los equipos |
+| 7. La página para el comité | Doce puntos, el puente con el programa global, los riesgos y lo que queda por decidir | Cada cifra está calculada y una comprobación lo verifica |
 
 El recorrido completo añade la búsqueda con tus palabras, la guía de verbos y la carpeta, dónde se cae la adopción, lo que piden los equipos, la comparación de una a una frente a un programa y lo que cruza de un equipo a otro.
 
@@ -213,10 +241,12 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta docs/index.html y docs/hechos.json
-python -m pytest -q            # 147 pruebas
+python -m pytest -q            # 189 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```
+
+Las pruebas del taller necesitan Node para ejecutar las reglas de la página. Sin Node se saltan.
 
 El paquete `circuito` usa solo la biblioteca estándar de Python.
 
@@ -227,6 +257,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 | `circuito/demo.py` | Genera `datos/grupo.json` con una semilla fija |
 | `circuito/calculo.py` | Embudo, barreras, los dos listones, recetas compartidas, dónde corre cada caso y la regla de las tres veces |
 | `circuito/arranque.py` | Las hipótesis, el árbol de decisión por equipo y la activación y retención |
+| `circuito/taller.py` y `taller.js` | El taller del equipo. Las mismas reglas en los dos sitios, con pruebas que comprueban que coinciden |
 | `circuito/procesos.py` | Los procesos enteros, sus medidas, la regla que protege las decisiones y cuándo se pilota y se escala cada uno |
 | `circuito/descubrir.py` | Lee la carpeta de recetas y la guía, encadena recetas, arma la frase y suma lo que piden los equipos |
 | `circuito/medicion.py` | Las fuentes ficticias, la ejecución aislada del programa y la comparación de los dos modos |
@@ -243,6 +274,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 - **Ninguna cifra por persona.** Todo se mide por equipo, las búsquedas no guardan quién buscó y dos pruebas lo vigilan.
 - **El listón no se toca después.** La decisión de cada piloto sale de una función con sus casos de prueba, una por tipo.
 - **Una receta que aumenta no suma horas ni lleva euros.** Dos pruebas.
+- **Lo que calcula la página coincide con lo que calcula el código.** Las pruebas ejecutan las reglas del taller con Node y las comparan caso por caso.
 - **Unos trabajos elegidos a mano no deciden un piloto,** por buenos que salgan.
 - **Un rediseño no quita una decisión que hoy toma una persona.** Si lo hace, no se puede pilotar.
 - **Un proceso más rápido y peor no se escala.** Otra prueba.

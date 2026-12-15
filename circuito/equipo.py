@@ -2,7 +2,7 @@
 import json
 from html import escape as h
 
-from circuito import calculo, descubrir, procesos
+from circuito import calculo, descubrir, procesos, taller
 from circuito.calculo import ETAPAS, es
 
 PASO = {"Puedes usarla hoy": "si", "Súmate al piloto": "arreglar", "Proponlo como piloto": "espera", "Ya hay un piloto": "medir",
@@ -204,4 +204,46 @@ def biblioteca(g: dict) -> str:
 <div class="rueda"><table class="compacta verbos"><thead><tr><th>Verbo</th><th>Lo que quieres</th><th>Otras palabras que lo activan</th><th>Tipo</th><th>Recetas que responden</th></tr></thead><tbody>{"".join(filas)}</tbody></table></div>
 <h3>La carpeta</h3>
 {"".join(bloques)}
+</section>"""
+
+
+def el_taller(g: dict) -> str:
+    """La herramienta del equipo. Todo lo que se ve aquí lo calcula `taller.js` en el navegador con lo que la persona escribe."""
+    d = taller.datos(g)
+    equipos = "".join(f'<button type="button" data-eq="{h(e)}">{h(e)}</button>' for e in d["equipos"])
+    barreras = "".join(f"<option>{h(b)}</option>" for b in d["barreras"])
+    dolores = "".join(f'<option value="{x["id"]}">{h(x["texto"])}</option>' for x in d["dolores"])
+    clases = "".join(f'<option value="{k}">{h(v)}</option>' for k, v in d["datos"].items())
+    return f"""<section id="taller" class="tab" data-modo="equipo">
+<h2>El taller de tu equipo</h2>
+<p class="lead">Esta parte funciona con lo que escribas. Un equipo apunta su trabajo de verdad y lo que le duele de él, y sale con un orden para empezar, una hoja de ruta de 90 días y una forma de medir si le compensa. Media hora en una reunión de equipo, con quien hace de embajador.</p>
+<h3>1. Vuestro equipo y lo que más os frena</h3>
+<div class="ops t-eq">{equipos}</div>
+<div class="form"><label>Lo que más os frena<select id="t-barrera">{barreras}</select></label></div>
+<p class="nota" id="t-accion"></p>
+<h3>2. Vuestro trabajo de verdad</h3>
+<p>Empieza con trabajos habituales del equipo. Quita los que no sean vuestros y añade los que falten, con vuestras palabras.</p>
+<div class="rueda"><table class="compacta"><thead><tr><th>Trabajo</th><th>Veces al mes</th><th>Cada vez</th><th>Termina en</th><th>Dato que toca</th><th>Lo que os duele</th><th></th></tr></thead><tbody id="t-trabajos"></tbody></table></div>
+<div class="form anade"><label class="ancho">Un trabajo vuestro<input type="text" id="n-nombre" maxlength="90" placeholder="Por ejemplo, informe mensual de inversión para dirección"></label>
+<label>Veces al mes<input type="number" id="n-veces" min="1" value="4"></label><label>Minutos cada vez<input type="number" id="n-min" min="1" value="90"></label>
+<label>Termina en<select id="n-termina"><option value="documento">Un documento que se repite</option><option value="decisión">Una decisión o una recomendación</option><option value="idea">Una idea</option></select></label>
+<label>Dato que toca<select id="n-dato">{clases}</select></label><label class="ck"><input type="checkbox" id="n-contrato" checked>El contrato permite usar el portal</label>
+<label>Lo que os duele de él<select id="n-dolor">{dolores}</select></label><button type="button" id="t-anade">Añadir</button></div>
+<h3>3. Por dónde empezar</h3>
+<p>Primero lo que cuesta menos empezar. Dentro de eso, lo que más horas os ocupa.</p>
+<div class="rueda"><table class="compacta"><thead><tr><th></th><th>Trabajo</th><th>Tipo</th><th>Receta</th><th>Dónde corre</th><th>Lo que hay en juego</th><th>Siguiente paso</th></tr></thead><tbody id="t-orden"></tbody></table></div>
+<p class="nota" id="t-resumen"></p>
+<h3>4. Vuestra hoja de ruta de 90 días</h3>
+<p>Dos casos como mucho en cada tramo. Un equipo no puede cambiarlo todo a la vez.</p>
+<div class="hitos" id="t-ruta"></div>
+<p class="nota" id="t-cola"></p>
+<h3>5. Medid un caso y mirad qué dicen las medidas</h3>
+<p>Elegid un caso y apuntad cada vez que lo hagáis. La decisión sale de la misma regla que usa el programa, y cambia según apuntáis.</p>
+<div class="form"><label class="ancho">Caso<select id="t-caso"></select></label></div>
+<div id="t-medir"></div>
+<h3>Llevaos el plan</h3>
+<div class="ops"><button type="button" id="t-baja">Descargar el plan del equipo</button><button type="button" id="t-copia">Copiar el resumen para el programa</button><button type="button" id="t-cero">Empezar de cero</button></div>
+<textarea id="t-texto" rows="10" hidden readonly aria-label="Resumen para el programa"></textarea>
+<p class="nota">Lo que escribes se queda en tu navegador y no se envía a ningún sitio. Aquí no hay ningún modelo. Emparejar un trabajo con una receta es una coincidencia de palabras, así que si la receta no encaja, cambia lo que os duele o el nombre del trabajo. En un programa real, el resumen que se copia es lo que el equipo lleva a la reunión con quien dirige el programa, y así entra su demanda sin formularios.</p>
+<script>window.TALLER={json.dumps(d, ensure_ascii=False)};</script>
 </section>"""

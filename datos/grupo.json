@@ -1766,6 +1766,196 @@
    "piloto": null
   },
   {
+   "id": "PR4",
+   "nombre": "De un briefing estratégico a los territorios aprobados",
+   "ciclos_mes": 9,
+   "empieza": "Estrategia tiene la investigación",
+   "termina": "La dirección creativa elige territorios",
+   "hoy": [
+    {
+     "paso": "Resumir la investigación y escribir el briefing",
+     "quien": "Estrategia",
+     "tipo": "trabajo",
+     "horas": 6,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Pasar el briefing a Creatividad",
+     "quien": "Estrategia",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Pensar territorios",
+     "quien": "Creatividad",
+     "tipo": "trabajo",
+     "horas": 6,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Revisión entre Estrategia y Creatividad",
+     "quien": "Estrategia",
+     "tipo": "revision",
+     "horas": 2,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.5,
+     "dias_vuelta": 1
+    },
+    {
+     "paso": "Esperar hueco de la dirección creativa",
+     "quien": "Dirección creativa",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 7,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Elegir los territorios",
+     "quien": "Dirección creativa",
+     "tipo": "decision",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": "territorios",
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    }
+   ],
+   "redisenado": [
+    {
+     "paso": "Resumir la investigación y escribir el briefing",
+     "quien": "Estrategia",
+     "tipo": "trabajo",
+     "horas": 3,
+     "dias": 1.5,
+     "recetas": [
+      "R6"
+     ],
+     "decide": null,
+     "viene_de": [
+      1
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Abrir territorios en una sesión conjunta",
+     "quien": "Creatividad",
+     "tipo": "trabajo",
+     "horas": 4,
+     "dias": 1.5,
+     "recetas": [
+      "R9"
+     ],
+     "decide": null,
+     "viene_de": [
+      2,
+      3,
+      4
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Esperar hueco de la dirección creativa",
+     "quien": "Dirección creativa",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 7,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [
+      5
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Elegir los territorios",
+     "quien": "Dirección creativa",
+     "tipo": "decision",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": "territorios",
+     "viene_de": [
+      6
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    }
+   ],
+   "nativo": [],
+   "ciclos_mes_nativo": 0,
+   "nativo_porque": "",
+   "nativo_depende": "",
+   "papeles": {
+    "Estrategia": [
+     "Pasar un briefing por correo y discutirlo después.",
+     "Abrir los territorios con Creatividad en la misma sesión.",
+     "El briefing."
+    ],
+    "Creatividad": [
+     "Trabajar varios días sobre un briefing que luego se discute.",
+     "Poner a prueba el briefing contra cinco caminos el primer día.",
+     "La idea."
+    ],
+    "Dirección creativa": [
+     "Nada. Su espera es la misma.",
+     "Nada todavía. Su agenda es el cuello de botella.",
+     "Elegir los territorios."
+    ]
+   },
+   "se_aprende": "Quien entra nuevo aprendía resumiendo estudios. Ahora aprende comprobando las fuentes de cada hallazgo que resume la receta.",
+   "piloto": {
+    "antes": [
+     15,
+     14,
+     16,
+     15,
+     14,
+     15
+    ],
+    "despues": [
+     14,
+     13,
+     15,
+     14,
+     13,
+     14
+    ],
+    "seguidos": true,
+    "pares": 10,
+    "preferidas": 7,
+    "vueltas_antes": 0.5,
+    "vueltas_despues": 0.3
+   }
+  },
+  {
    "id": "PR3",
    "nombre": "De un borrador de material de salud a la aprobación médico-legal",
    "ciclos_mes": 20,
@@ -2839,6 +3029,8 @@
   "realizacion": 0.5,
   "proceso_minimo_ciclos": 6,
   "proceso_reduccion": 0.2,
+  "proceso_trabajo_sin_ciclo": 0.3,
+  "horas_por_dia": 8,
   "proceso_cobertura": 0.5,
   "proceso_espera": 0.4,
   "correlacion_clara": 0.6,

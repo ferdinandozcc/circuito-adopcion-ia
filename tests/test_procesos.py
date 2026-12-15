@@ -62,6 +62,23 @@ def test_la_decision_de_un_proceso_rediseñado(cambios, esperado):
     assert procesos.decidir({**PILOTO, **cambios}, [], S)[0] == esperado
 
 
+def test_acelerar_el_trabajo_sin_acortar_el_ciclo_no_es_un_rediseño_que_funcione():
+    """El trabajo baja casi a la mitad y el ciclo apenas se mueve, porque la espera de quien aprueba sigue igual."""
+    f = POR["PR4"]
+    assert f["trabajo_menos_pct"] > 30 and f["piloto"]["reduccion_pct"] < 20
+    assert "cuello de botella" in f["piloto"]["motivo"]
+    lento = {**PILOTO, "despues": [19] * 6}
+    assert procesos.decidir(lento, [], S, menos_trabajo=0.45)[0] == "Arreglar"
+    assert procesos.decidir(lento, [], S, menos_trabajo=0.10)[0] == "Parar"
+
+
+def test_del_tiempo_que_un_encargo_esta_abierto_se_trabaja_una_parte_pequeña():
+    m = procesos.medir([paso(1, horas=4), paso(4, "espera", horas=0)], 8)
+    assert m["flujo_pct"] == 10
+    for f in R["procesos"]:
+        assert 0 < f["versiones"]["hoy"]["flujo_pct"] < 50
+
+
 def test_cada_paso_de_hoy_tiene_destino_y_cada_receta_existe():
     for p in G["procesos"]:
         for clave in ("redisenado", "nativo"):
@@ -85,6 +102,7 @@ def test_la_cobertura_sale_del_estado_de_cada_receta_en_su_carpeta():
 def test_los_tres_estados_de_la_demo_salen_de_las_reglas():
     assert POR["PR1"]["estado"] == "Listo para pilotar" and POR["PR2"]["estado"] == "Faltan recetas por medir"
     assert POR["PR3"]["estado"] == "Rediseñado y medido" and POR["PR3"]["piloto"]["decision"] == "Escalar"
+    assert POR["PR4"]["estado"] == "Rediseño en piloto" and POR["PR4"]["piloto"]["decision"] == "Arreglar"
     g = json.loads(json.dumps(G))
     g["supuestos"]["proceso_cobertura"] = 0.9
     assert procesos.procesos(g)["procesos"][0]["estado"] == "Faltan recetas por medir"

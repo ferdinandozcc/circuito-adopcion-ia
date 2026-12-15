@@ -7156,8 +7156,8 @@
     "nota": "Este mercado los probará con los casos que hoy esperan al dato."
    }
   ],
-  "procesos": 3,
-  "pct_uso_en_tareas": 96.3,
+  "procesos": 4,
+  "pct_uso_en_tareas": 92.6,
   "proceso_medido": {
    "nombre": "De un borrador de material de salud a la aprobación médico-legal",
    "antes_dias": 21.4,
@@ -7658,6 +7658,7 @@
       "pasos": 11,
       "ciclo_dias": 32.5,
       "trabajo_horas": 28.0,
+      "flujo_pct": 10.8,
       "espera_dias": 15.5,
       "espera_pct": 47.7,
       "devoluciones_dias": 6.5,
@@ -7819,6 +7820,7 @@
       "pasos": 8,
       "ciclo_dias": 10.7,
       "trabajo_horas": 8.8,
+      "flujo_pct": 10.3,
       "espera_dias": 2.7,
       "espera_pct": 25.2,
       "devoluciones_dias": 2.7,
@@ -8021,6 +8023,7 @@
       "pasos": 6,
       "ciclo_dias": 3.5,
       "trabajo_horas": 3.5,
+      "flujo_pct": 12.5,
       "espera_dias": 0.5,
       "espera_pct": 14.3,
       "devoluciones_dias": 0.5,
@@ -8197,6 +8200,8 @@
     "piloto": null,
     "ciclo_menos_pct": 67.1,
     "dias_devueltos_mes": 130.8,
+    "trabajo_menos_pct": 68.6,
+    "nativo_estado": "Espera al entorno del cliente",
     "equipos": [
      "Cuentas",
      "Datos y medición",
@@ -8253,6 +8258,7 @@
       "pasos": 11,
       "ciclo_dias": 25.0,
       "trabajo_horas": 42.5,
+      "flujo_pct": 21.2,
       "espera_dias": 5.0,
       "espera_pct": 20.0,
       "devoluciones_dias": 3.0,
@@ -8415,6 +8421,7 @@
       "pasos": 8,
       "ciclo_dias": 11.3,
       "trabajo_horas": 20.0,
+      "flujo_pct": 22.1,
       "espera_dias": 0.8,
       "espera_pct": 7.1,
       "devoluciones_dias": 0.8,
@@ -8615,6 +8622,8 @@
     "piloto": null,
     "ciclo_menos_pct": 54.8,
     "dias_devueltos_mes": 54.8,
+    "trabajo_menos_pct": 52.9,
+    "nativo_estado": null,
     "equipos": [
      "Creatividad",
      "Cuentas",
@@ -8663,6 +8672,291 @@
     "ciclos_mes_nativo": 0
    },
    {
+    "id": "PR4",
+    "nombre": "De un briefing estratégico a los territorios aprobados",
+    "empieza": "Estrategia tiene la investigación",
+    "termina": "La dirección creativa elige territorios",
+    "ciclos_mes": 9,
+    "versiones": {
+     "hoy": {
+      "pasos": 6,
+      "ciclo_dias": 14.5,
+      "trabajo_horas": 15,
+      "flujo_pct": 12.9,
+      "espera_dias": 8.5,
+      "espera_pct": 58.6,
+      "devoluciones_dias": 0.5,
+      "traspasos": 3,
+      "decisiones": [
+       "territorios"
+      ],
+      "horas_por_equipo": {
+       "Estrategia": 8,
+       "Creatividad": 6,
+       "Dirección creativa": 1
+      },
+      "clave": "hoy",
+      "nombre": "Hoy",
+      "pasos_lista": [
+       {
+        "paso": "Resumir la investigación y escribir el briefing",
+        "quien": "Estrategia",
+        "tipo": "trabajo",
+        "horas": 6,
+        "dias": 2,
+        "recetas": [],
+        "decide": null,
+        "viene_de": [],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       },
+       {
+        "paso": "Pasar el briefing a Creatividad",
+        "quien": "Estrategia",
+        "tipo": "espera",
+        "horas": 0,
+        "dias": 1,
+        "recetas": [],
+        "decide": null,
+        "viene_de": [],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       },
+       {
+        "paso": "Pensar territorios",
+        "quien": "Creatividad",
+        "tipo": "trabajo",
+        "horas": 6,
+        "dias": 2,
+        "recetas": [],
+        "decide": null,
+        "viene_de": [],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       },
+       {
+        "paso": "Revisión entre Estrategia y Creatividad",
+        "quien": "Estrategia",
+        "tipo": "revision",
+        "horas": 2,
+        "dias": 1,
+        "recetas": [],
+        "decide": null,
+        "viene_de": [],
+        "vueltas": 0.5,
+        "dias_vuelta": 1
+       },
+       {
+        "paso": "Esperar hueco de la dirección creativa",
+        "quien": "Dirección creativa",
+        "tipo": "espera",
+        "horas": 0,
+        "dias": 7,
+        "recetas": [],
+        "decide": null,
+        "viene_de": [],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       },
+       {
+        "paso": "Elegir los territorios",
+        "quien": "Dirección creativa",
+        "tipo": "decision",
+        "horas": 1,
+        "dias": 1,
+        "recetas": [],
+        "decide": "territorios",
+        "viene_de": [],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       }
+      ],
+      "recetas": [],
+      "recetas_sin_publicar": [],
+      "cobertura_pct": 0.0,
+      "faltan_decisiones": [],
+      "cambios": null
+     },
+     "redisenado": {
+      "pasos": 4,
+      "ciclo_dias": 11.0,
+      "trabajo_horas": 8,
+      "flujo_pct": 9.1,
+      "espera_dias": 7.0,
+      "espera_pct": 63.6,
+      "devoluciones_dias": 0.0,
+      "traspasos": 2,
+      "decisiones": [
+       "territorios"
+      ],
+      "horas_por_equipo": {
+       "Estrategia": 3,
+       "Creatividad": 4,
+       "Dirección creativa": 1
+      },
+      "clave": "redisenado",
+      "nombre": "Rediseñado",
+      "pasos_lista": [
+       {
+        "paso": "Resumir la investigación y escribir el briefing",
+        "quien": "Estrategia",
+        "tipo": "trabajo",
+        "horas": 3,
+        "dias": 1.5,
+        "recetas": [
+         "R6"
+        ],
+        "decide": null,
+        "viene_de": [
+         1
+        ],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       },
+       {
+        "paso": "Abrir territorios en una sesión conjunta",
+        "quien": "Creatividad",
+        "tipo": "trabajo",
+        "horas": 4,
+        "dias": 1.5,
+        "recetas": [
+         "R9"
+        ],
+        "decide": null,
+        "viene_de": [
+         2,
+         3,
+         4
+        ],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       },
+       {
+        "paso": "Esperar hueco de la dirección creativa",
+        "quien": "Dirección creativa",
+        "tipo": "espera",
+        "horas": 0,
+        "dias": 7,
+        "recetas": [],
+        "decide": null,
+        "viene_de": [
+         5
+        ],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       },
+       {
+        "paso": "Elegir los territorios",
+        "quien": "Dirección creativa",
+        "tipo": "decision",
+        "horas": 1,
+        "dias": 1,
+        "recetas": [],
+        "decide": "territorios",
+        "viene_de": [
+         6
+        ],
+        "vueltas": 0.0,
+        "dias_vuelta": 0.0
+       }
+      ],
+      "recetas": [
+       "R6",
+       "R9"
+      ],
+      "recetas_sin_publicar": [
+       {
+        "id": "R6",
+        "nombre": "Resumen de investigación",
+        "estado": "en piloto"
+       }
+      ],
+      "cobertura_pct": 50.0,
+      "faltan_decisiones": [],
+      "cambios": {
+       "desaparecen": [],
+       "esperas_quitadas": [
+        "Pasar el briefing a Creatividad"
+       ],
+       "se_juntan": 3,
+       "en": 1,
+       "nuevos": [],
+       "se_adelantan": []
+      }
+     }
+    },
+    "estado": "Rediseño en piloto",
+    "por_que": "El trabajo baja y el ciclo casi no. El cuello de botella es una espera que el rediseño no tocó.",
+    "piloto": {
+     "antes": [
+      15,
+      14,
+      16,
+      15,
+      14,
+      15
+     ],
+     "despues": [
+      14,
+      13,
+      15,
+      14,
+      13,
+      14
+     ],
+     "seguidos": true,
+     "pares": 10,
+     "preferidas": 7,
+     "vueltas_antes": 0.5,
+     "vueltas_despues": 0.3,
+     "ciclos": 6,
+     "antes_dias": 14.8,
+     "despues_dias": 13.8,
+     "reduccion_pct": 6.7,
+     "decision": "Arreglar",
+     "motivo": "El trabajo baja y el ciclo casi no. El cuello de botella es una espera que el rediseño no tocó."
+    },
+    "ciclo_menos_pct": 24.1,
+    "dias_devueltos_mes": 31.5,
+    "trabajo_menos_pct": 46.7,
+    "nativo_estado": null,
+    "equipos": [
+     "Creatividad",
+     "Dirección creativa",
+     "Estrategia"
+    ],
+    "papeles": [
+     {
+      "equipo": "Estrategia",
+      "deja": "Pasar un briefing por correo y discutirlo después.",
+      "empieza": "Abrir los territorios con Creatividad en la misma sesión.",
+      "sigue": "El briefing.",
+      "horas_hoy": 8,
+      "horas_despues": 3
+     },
+     {
+      "equipo": "Creatividad",
+      "deja": "Trabajar varios días sobre un briefing que luego se discute.",
+      "empieza": "Poner a prueba el briefing contra cinco caminos el primer día.",
+      "sigue": "La idea.",
+      "horas_hoy": 6,
+      "horas_despues": 4
+     },
+     {
+      "equipo": "Dirección creativa",
+      "deja": "Nada. Su espera es la misma.",
+      "empieza": "Nada todavía. Su agenda es el cuello de botella.",
+      "sigue": "Elegir los territorios.",
+      "horas_hoy": 1,
+      "horas_despues": 1
+     }
+    ],
+    "se_aprende": "Quien entra nuevo aprendía resumiendo estudios. Ahora aprende comprobando las fuentes de cada hallazgo que resume la receta.",
+    "nativo_porque": "",
+    "nativo_depende": "",
+    "ciclos_mes_nativo": 0
+   },
+   {
     "id": "PR3",
     "nombre": "De un borrador de material de salud a la aprobación médico-legal",
     "empieza": "El cliente encarga un material",
@@ -8673,6 +8967,7 @@
       "pasos": 7,
       "ciclo_dias": 21.4,
       "trabajo_horas": 9.3,
+      "flujo_pct": 5.4,
       "espera_dias": 12.4,
       "espera_pct": 57.9,
       "devoluciones_dias": 8.4,
@@ -8782,6 +9077,7 @@
       "pasos": 6,
       "ciclo_dias": 11.8,
       "trabajo_horas": 6.8,
+      "flujo_pct": 7.2,
       "espera_dias": 6.3,
       "espera_pct": 53.4,
       "devoluciones_dias": 3.3,
@@ -8934,6 +9230,8 @@
     },
     "ciclo_menos_pct": 44.9,
     "dias_devueltos_mes": 192.0,
+    "trabajo_menos_pct": 26.9,
+    "nativo_estado": null,
     "equipos": [
      "Revisión médico-legal",
      "Salud"
@@ -8966,18 +9264,18 @@
    {
     "clave": "asistida",
     "procesos": 0,
-    "usos_mes": 523,
+    "usos_mes": 503,
     "nombre": "Tarea asistida",
     "que": "El proceso es el mismo. Un paso sale más rápido o mejor.",
-    "pct_usos": 96.3
+    "pct_usos": 92.6
    },
    {
     "clave": "redisenado",
-    "procesos": 1,
-    "usos_mes": 20,
+    "procesos": 2,
+    "usos_mes": 40,
     "nombre": "Proceso rediseñado",
     "que": "Se quitan, se juntan o se adelantan pasos y cambia quién se los pasa a quién.",
-    "pct_usos": 3.7
+    "pct_usos": 7.4
    },
    {
     "clave": "nativo",
@@ -8992,7 +9290,8 @@
   "por_cual_empezar": [
    "PR3",
    "PR1",
-   "PR2"
+   "PR2",
+   "PR4"
   ],
   "liston": {
    "ciclos": 6,
