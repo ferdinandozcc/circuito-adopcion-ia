@@ -1,0 +1,777 @@
+{
+ "aviso": "Grupo Meridiana es una empresa ficticia. Todos los datos están generados para esta demostración.",
+ "fecha": "2026-12-15",
+ "semanas": 12,
+ "equipos": [
+  {
+   "nombre": "Medios",
+   "personas": 64,
+   "acceso": 64,
+   "formadas": 58,
+   "uso_semanal": [
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    21,
+    22,
+    22,
+    24,
+    25,
+    27
+   ],
+   "repiten": 15,
+   "aportan": 6,
+   "responsables": 6,
+   "responsables_activos": 3
+  },
+  {
+   "nombre": "Datos y medición",
+   "personas": 28,
+   "acceso": 28,
+   "formadas": 27,
+   "uso_semanal": [
+    9,
+    11,
+    13,
+    13,
+    14,
+    16,
+    16,
+    18,
+    17,
+    18,
+    21,
+    21
+   ],
+   "repiten": 17,
+   "aportan": 9,
+   "responsables": 3,
+   "responsables_activos": 3
+  },
+  {
+   "nombre": "Creatividad",
+   "personas": 41,
+   "acceso": 41,
+   "formadas": 33,
+   "uso_semanal": [
+    5,
+    4,
+    4,
+    7,
+    6,
+    6,
+    8,
+    9,
+    8,
+    9,
+    10,
+    11
+   ],
+   "repiten": 5,
+   "aportan": 1,
+   "responsables": 4,
+   "responsables_activos": 1
+  },
+  {
+   "nombre": "Estrategia",
+   "personas": 19,
+   "acceso": 19,
+   "formadas": 18,
+   "uso_semanal": [
+    4,
+    5,
+    5,
+    6,
+    7,
+    6,
+    7,
+    7,
+    7,
+    8,
+    9,
+    10
+   ],
+   "repiten": 6,
+   "aportan": 2,
+   "responsables": 2,
+   "responsables_activos": 1
+  },
+  {
+   "nombre": "Cuentas",
+   "personas": 37,
+   "acceso": 37,
+   "formadas": 35,
+   "uso_semanal": [
+    10,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22
+   ],
+   "repiten": 14,
+   "aportan": 5,
+   "responsables": 4,
+   "responsables_activos": 3
+  },
+  {
+   "nombre": "Salud",
+   "personas": 22,
+   "acceso": 22,
+   "formadas": 21,
+   "uso_semanal": [
+    3,
+    2,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    5,
+    6,
+    5,
+    5
+   ],
+   "repiten": 2,
+   "aportan": 0,
+   "responsables": 2,
+   "responsables_activos": 0
+  }
+ ],
+ "barreras": [
+  "No sé en qué tarea me sirve",
+  "No me fío del resultado",
+  "No tengo tiempo para probar",
+  "No sé si puedo usar datos de cliente",
+  "Mi responsable no lo pide",
+  "Ya tengo mi forma de hacerlo"
+ ],
+ "encuesta": {
+  "Medios": [
+   14,
+   6,
+   11,
+   9,
+   5,
+   4
+  ],
+  "Datos y medición": [
+   2,
+   5,
+   3,
+   6,
+   0,
+   2
+  ],
+  "Creatividad": [
+   9,
+   12,
+   6,
+   2,
+   5,
+   8
+  ],
+  "Estrategia": [
+   3,
+   4,
+   5,
+   1,
+   2,
+   2
+  ],
+  "Cuentas": [
+   5,
+   4,
+   8,
+   10,
+   2,
+   3
+  ],
+  "Salud": [
+   3,
+   4,
+   2,
+   9,
+   4,
+   1
+  ]
+ },
+ "pilotos": [
+  {
+   "id": "P1",
+   "equipo": "Datos y medición",
+   "tarea": "Informe semanal de retorno por canal",
+   "antes": [
+    134,
+    97,
+    83,
+    79,
+    99,
+    115,
+    102,
+    88,
+    83,
+    89,
+    103,
+    68
+   ],
+   "despues": [
+    30,
+    29,
+    39,
+    36,
+    33,
+    28,
+    31,
+    34,
+    25,
+    36,
+    36,
+    26,
+    27,
+    24
+   ],
+   "corregidas": 1,
+   "coste_eur": 0.42,
+   "usos_mes": 36,
+   "revisor": true,
+   "dato_permitido": true
+  },
+  {
+   "id": "P2",
+   "equipo": "Medios",
+   "tarea": "Primer borrador de un plan de medios",
+   "antes": [
+    178,
+    183,
+    143,
+    174,
+    178,
+    175,
+    229,
+    193,
+    152,
+    188,
+    158,
+    209
+   ],
+   "despues": [
+    101,
+    96,
+    111,
+    103,
+    111,
+    97,
+    95,
+    107,
+    143,
+    126,
+    97,
+    109
+   ],
+   "corregidas": 2,
+   "coste_eur": 0.95,
+   "usos_mes": 22,
+   "revisor": true,
+   "dato_permitido": true
+  },
+  {
+   "id": "P3",
+   "equipo": "Cuentas",
+   "tarea": "Acta y acciones de una reunión con cliente",
+   "antes": [
+    36,
+    37,
+    28,
+    29,
+    37,
+    31,
+    32,
+    44,
+    31,
+    39,
+    40,
+    36
+   ],
+   "despues": [
+    10,
+    7,
+    10,
+    10,
+    9,
+    9,
+    8,
+    9,
+    8,
+    9,
+    10,
+    10,
+    8,
+    9,
+    11,
+    9,
+    9,
+    10,
+    10,
+    5
+   ],
+   "corregidas": 1,
+   "coste_eur": 0.08,
+   "usos_mes": 140,
+   "revisor": true,
+   "dato_permitido": true
+  },
+  {
+   "id": "P4",
+   "equipo": "Creatividad",
+   "tarea": "Versiones de una pieza para cinco formatos",
+   "antes": [
+    129,
+    137,
+    114,
+    106,
+    144,
+    113,
+    108,
+    123,
+    155,
+    129,
+    106,
+    76
+   ],
+   "despues": [
+    85,
+    115,
+    96,
+    95,
+    116,
+    105,
+    111,
+    108,
+    93,
+    107,
+    99,
+    86,
+    97
+   ],
+   "corregidas": 1,
+   "coste_eur": 1.6,
+   "usos_mes": 30,
+   "revisor": true,
+   "dato_permitido": true
+  },
+  {
+   "id": "P5",
+   "equipo": "Estrategia",
+   "tarea": "Resumen de investigación para un briefing",
+   "antes": [
+    148,
+    115,
+    183,
+    113,
+    189,
+    122,
+    132,
+    129,
+    131,
+    155,
+    124,
+    259
+   ],
+   "despues": [
+    78,
+    70,
+    85,
+    86,
+    62,
+    51
+   ],
+   "corregidas": 0,
+   "coste_eur": 0.55,
+   "usos_mes": 12,
+   "revisor": true,
+   "dato_permitido": true
+  },
+  {
+   "id": "P6",
+   "equipo": "Salud",
+   "tarea": "Borrador de material para profesional sanitario",
+   "antes": [
+    166,
+    231,
+    186,
+    215,
+    206,
+    205,
+    213,
+    201,
+    169,
+    251,
+    180,
+    177
+   ],
+   "despues": [
+    76,
+    90,
+    85,
+    95,
+    83,
+    85,
+    80,
+    110,
+    89,
+    100,
+    119
+   ],
+   "corregidas": 1,
+   "coste_eur": 0.7,
+   "usos_mes": 16,
+   "revisor": false,
+   "dato_permitido": true
+  },
+  {
+   "id": "P7",
+   "equipo": "Cuentas",
+   "tarea": "Respuesta a una petición de propuesta",
+   "antes": [
+    242,
+    263,
+    260,
+    197,
+    250,
+    269,
+    251,
+    179,
+    274,
+    192,
+    252,
+    251
+   ],
+   "despues": [
+    141,
+    102,
+    123,
+    148,
+    113,
+    148,
+    109,
+    129,
+    145,
+    123,
+    144,
+    1
+   ],
+   "corregidas": 5,
+   "coste_eur": 1.1,
+   "usos_mes": 9,
+   "revisor": true,
+   "dato_permitido": true
+  },
+  {
+   "id": "P8",
+   "equipo": "Medios",
+   "tarea": "Control de calidad de un plan antes de enviarlo",
+   "antes": [
+    48,
+    40,
+    53,
+    39,
+    60,
+    47,
+    47,
+    47,
+    40,
+    54,
+    55,
+    10
+   ],
+   "despues": [
+    21,
+    19,
+    22,
+    19,
+    21,
+    20,
+    20,
+    21,
+    19,
+    17,
+    19,
+    16,
+    21,
+    18,
+    12
+   ],
+   "corregidas": 1,
+   "coste_eur": 0.21,
+   "usos_mes": 60,
+   "revisor": true,
+   "dato_permitido": true
+  }
+ ],
+ "recetas": [
+  {
+   "id": "R1",
+   "nombre": "Retorno por canal",
+   "dueno": "Datos y medición",
+   "piloto": "P1",
+   "minutos_ahorrados": null,
+   "usos_mes": {
+    "Datos y medición": 36,
+    "Medios": 24,
+    "Cuentas": 11
+   },
+   "revisadas": 71,
+   "corregidas": 4,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-10-06",
+     "cambio": "Primera versión del piloto.",
+     "aporta": "Datos y medición"
+    },
+    {
+     "v": 2,
+     "fecha": "2026-10-20",
+     "aporta": "Medios",
+     "cambio": "Resta las devoluciones de las ventas. La primera versión sumaba ventas brutas y favorecía a retail media."
+    },
+    {
+     "v": 3,
+     "fecha": "2026-11-10",
+     "aporta": "Cuentas",
+     "cambio": "Deja fuera la semana en curso. El cliente todavía no ha cerrado sus cifras y cambiaban de un día a otro."
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "nombre": "Acta y acciones de reunión",
+   "dueno": "Cuentas",
+   "piloto": "P3",
+   "minutos_ahorrados": null,
+   "usos_mes": {
+    "Cuentas": 140,
+    "Medios": 85,
+    "Estrategia": 30,
+    "Creatividad": 22,
+    "Datos y medición": 18
+   },
+   "revisadas": 120,
+   "corregidas": 6,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-09-15",
+     "cambio": "Primera versión.",
+     "aporta": "Cuentas"
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "nombre": "Control de calidad del plan",
+   "dueno": "Medios",
+   "piloto": "P8",
+   "minutos_ahorrados": null,
+   "usos_mes": {
+    "Medios": 60,
+    "Cuentas": 14
+   },
+   "revisadas": 60,
+   "corregidas": 3,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-09-15",
+     "cambio": "Primera versión.",
+     "aporta": "Medios"
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "nombre": "Resumen de competencia",
+   "dueno": "Estrategia",
+   "piloto": null,
+   "minutos_ahorrados": 55,
+   "usos_mes": {
+    "Estrategia": 14,
+    "Creatividad": 9,
+    "Cuentas": 12
+   },
+   "revisadas": 30,
+   "corregidas": 4,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-09-15",
+     "cambio": "Primera versión.",
+     "aporta": "Estrategia"
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "nombre": "Glosario del cliente",
+   "dueno": "Cuentas",
+   "piloto": null,
+   "minutos_ahorrados": 12,
+   "usos_mes": {
+    "Cuentas": 40,
+    "Medios": 31,
+    "Creatividad": 17,
+    "Datos y medición": 9
+   },
+   "revisadas": 40,
+   "corregidas": 1,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-09-15",
+     "cambio": "Primera versión.",
+     "aporta": "Cuentas"
+    }
+   ]
+  }
+ ],
+ "casos": [
+  {
+   "caso": "Informe de retorno por canal",
+   "equipo": "Datos y medición",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "horas_mes": 38
+  },
+  {
+   "caso": "Acta y acciones de reunión",
+   "equipo": "Cuentas",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "horas_mes": 61
+  },
+  {
+   "caso": "Control de calidad del plan",
+   "equipo": "Medios",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "horas_mes": 26
+  },
+  {
+   "caso": "Resumen de competencia",
+   "equipo": "Estrategia",
+   "dato": "publico",
+   "contrato_permite_portal": true,
+   "horas_mes": 12
+  },
+  {
+   "caso": "Cruce de ventas en tienda con inversión",
+   "equipo": "Datos y medición",
+   "dato": "cliente",
+   "contrato_permite_portal": false,
+   "horas_mes": 44
+  },
+  {
+   "caso": "Segmentos a partir del CRM del cliente",
+   "equipo": "Datos y medición",
+   "dato": "cliente_personal",
+   "contrato_permite_portal": false,
+   "horas_mes": 52
+  },
+  {
+   "caso": "Respuesta a encuestas de pacientes",
+   "equipo": "Salud",
+   "dato": "cliente_personal",
+   "contrato_permite_portal": false,
+   "horas_mes": 30
+  },
+  {
+   "caso": "Plan de medios con precios negociados",
+   "equipo": "Medios",
+   "dato": "cliente",
+   "contrato_permite_portal": false,
+   "horas_mes": 35
+  },
+  {
+   "caso": "Versiones de una pieza",
+   "equipo": "Creatividad",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "horas_mes": 9
+  },
+  {
+   "caso": "Informe de marca con datos de panel",
+   "equipo": "Estrategia",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "horas_mes": 17
+  }
+ ],
+ "propuestas": [
+  {
+   "tarea": "Resumen diario de menciones de marca",
+   "equipo": "Cuentas",
+   "veces_mes": 22,
+   "minutos": 25,
+   "dato": "publico",
+   "parecida": null
+  },
+  {
+   "tarea": "Acta de la reunión interna de planificación",
+   "equipo": "Medios",
+   "veces_mes": 8,
+   "minutos": 30,
+   "dato": "interno",
+   "parecida": "R2"
+  },
+  {
+   "tarea": "Informe anual para un cliente",
+   "equipo": "Estrategia",
+   "veces_mes": 1,
+   "minutos": 600,
+   "dato": "cliente",
+   "parecida": null
+  },
+  {
+   "tarea": "Comprobar nomenclatura de campañas",
+   "equipo": "Medios",
+   "veces_mes": 40,
+   "minutos": 12,
+   "dato": "interno",
+   "parecida": null
+  },
+  {
+   "tarea": "Traducir un informe al portugués",
+   "equipo": "Cuentas",
+   "veces_mes": 2,
+   "minutos": 90,
+   "dato": "cliente",
+   "parecida": null
+  },
+  {
+   "tarea": "Primer análisis de una encuesta",
+   "equipo": "Datos y medición",
+   "veces_mes": 6,
+   "minutos": 120,
+   "dato": "cliente",
+   "parecida": null
+  }
+ ],
+ "supuestos": {
+  "coste_hora_eur": 38.0,
+  "liston_reduccion": 0.3,
+  "liston_correcciones": 0.15,
+  "minimo_mediciones": 10,
+  "entorno_cliente_disponible": false
+ }
+}

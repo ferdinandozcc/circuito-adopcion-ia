@@ -1,0 +1,75 @@
+"""Una página para el comité local. La escribe el código a partir de los hechos, sin modelo.
+
+La comprobación vale también para un borrador escrito por un modelo. Falla si el texto cita una cifra
+que no está en los hechos.
+"""
+import re
+
+from circuito import calculo, medicion
+from circuito.calculo import es
+
+NUMERO = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*")
+
+
+def hechos(g: dict) -> dict:
+    e, p, r, d = calculo.embudo(g), calculo.pilotos(g), calculo.recetas(g), calculo.donde(g)
+    b, c = calculo.barreras(g), medicion.comparar()
+    peor = min(e["equipos"], key=lambda f: f["pct"]["semanal"])
+    return {
+        "fecha": g["fecha"], "personas": e["personas"], "pct_formadas": e["pct_total"]["formadas"],
+        "pct_semanal": e["pct_total"]["semanal"], "pct_repiten": e["pct_total"]["repiten"], "pct_aportan": e["pct_total"]["aportan"],
+        "equipo_menor_uso": peor["equipo"], "pct_menor_uso": peor["pct"]["semanal"],
+        "barrera_principal": b["grupo"][0]["barrera"], "pct_barrera_principal": b["grupo"][0]["pct"],
+        "pilotos": len(p["pilotos"]), "escalar": [f["tarea"] for f in p["pilotos"] if f["decision"] == "Escalar"],
+        "arreglar": [f["tarea"] for f in p["pilotos"] if f["decision"] == "Arreglar"],
+        "parar": [f["tarea"] for f in p["pilotos"] if f["decision"] == "Parar"],
+        "en_espera": [f["tarea"] for f in p["pilotos"] if f["decision"] == "En espera"],
+        "n_escalar": p["cuenta"].get("Escalar", 0), "horas_mes_escalar": p["horas_mes_escalar"], "valor_mes_escalar_eur": p["valor_mes_escalar_eur"],
+        "recetas": len(r["recetas"]), "recetas_reutilizadas": r["reutilizadas"], "horas_fuera_mes": r["horas_fuera_mes"],
+        "casos_bloqueados": d["bloqueados"], "horas_bloqueadas_mes": d["horas_bloqueadas_mes"],
+        "turnos_una_a_una": c["una_a_una"]["turnos"], "turnos_un_programa": c["un_programa"]["turnos"],
+        "coste_una_a_una_eur": c["una_a_una"]["coste_eur"], "coste_un_programa_eur": c["un_programa"]["coste_eur"],
+    }
+
+
+def _lista(xs: list[str]) -> str:
+    return "; ".join(xs) if xs else "ninguno"
+
+
+def redactar(h: dict) -> list[tuple[str, str]]:
+    """Cada punto es un titular y una frase. Las cifras se copian de los hechos."""
+    return [
+        ("Dónde estamos", f"De {es(h['personas'])} personas, el {es(h['pct_formadas'])}% está formado, el {es(h['pct_semanal'])}% usa la IA cada semana "
+                          f"y el {es(h['pct_aportan'])}% ha aportado una receta o una corrección."),
+        ("Dónde actuar primero", f"{h['equipo_menor_uso']} es el equipo con menos uso semanal, un {es(h['pct_menor_uso'])}%. "
+                                 f"La barrera más citada en el grupo es «{h['barrera_principal']}», con un {es(h['pct_barrera_principal'])}% de las respuestas."),
+        ("Escalar", f"{_lista(h['escalar'])}. Entre los {es(h['n_escalar'])} ahorran {es(h['horas_mes_escalar'])} horas al mes, "
+                                f"unos {es(h['valor_mes_escalar_eur'])} euros netos al mes con el coste hora supuesto."),
+        ("Arreglar antes de escalar", f"{_lista(h['arreglar'])}. Ahorran tiempo, pero se corrigen más de lo acordado."),
+        ("Parar", f"{_lista(h['parar'])}. No llegó al listón fijado antes de empezar."),
+        ("Asignar un revisor", f"{_lista(h['en_espera'])}. No se decide hasta que tenga quien lo revise."),
+        ("Lo que ya se comparte", f"{es(h['recetas_reutilizadas'])} de {es(h['recetas'])} recetas las usa algún equipo que no las creó. "
+                                  f"Eso son {es(h['horas_fuera_mes'])} horas al mes ahorradas fuera del equipo de origen."),
+        ("Lo que hoy no se puede hacer", f"{es(h['casos_bloqueados'])} casos están parados porque el dato no puede salir del entorno del cliente. "
+                                         f"Hay {es(h['horas_bloqueadas_mes'])} horas al mes en juego."),
+        ("Lo que cuesta cada forma de trabajar", f"El mismo análisis de medición cuesta {es(h['coste_una_a_una_eur'], 2)} euros en {es(h['turnos_una_a_una'])} turnos "
+                                                 f"llamando a las herramientas una a una, y {es(h['coste_un_programa_eur'], 2)} euros en {es(h['turnos_un_programa'])} turnos con un programa."),
+    ]
+
+
+def _numeros(x: object) -> set[str]:
+    if isinstance(x, dict):
+        return set().union(*(_numeros(v) for v in x.values())) if x else set()
+    if isinstance(x, list):
+        return set().union(*(_numeros(v) for v in x)) if x else set()
+    if isinstance(x, bool):
+        return set()
+    if isinstance(x, int | float):
+        return {es(x), es(x, 2)}
+    return set(NUMERO.findall(str(x)))
+
+
+def comprobar(texto: str, h: dict) -> list[str]:
+    """Las cifras del texto que no están en los hechos. Lista vacía si todo cuadra."""
+    permitidas = _numeros(h)
+    return sorted({n for n in NUMERO.findall(texto) if n not in permitidas})
