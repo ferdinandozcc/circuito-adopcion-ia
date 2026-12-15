@@ -402,7 +402,7 @@ def generar() -> dict:
                       "realizacion": 0.5, "proceso_minimo_ciclos": 6, "proceso_reduccion": 0.20, "proceso_trabajo_sin_ciclo": 0.30, "horas_por_dia": 8, "proceso_cobertura": 0.5, "proceso_espera": 0.4,
                       "correlacion_clara": 0.6,
                       # el equipo experto y sus primeras sesiones. Todo esto son supuestos para dar una idea del orden de magnitud
-                      "triaje": {"personas_expertas": 4, "sesiones_mes_por_persona": 16, "minutos_sesion": 45, "parte_que_es_primer_contacto": 0.65,
+                      "triaje": {"personas_expertas": 4, "sesiones_mes_por_persona": 16, "minutos_sesion": 45, "parte_que_es_primer_contacto": 0.65, "absorcion_prudente": 0.5,
                                  "dias_de_espera": 5, "minutos_con_asistente": 4}, "correlacion_minima": 0.3, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
                       "arbol": {"busquedas_por_persona": 0.8, "pct_listo": 45.0, "pct_semanal": 40.0, "repite_de_semanal": 60.0,
                                 "pct_aportan": 10.0}},

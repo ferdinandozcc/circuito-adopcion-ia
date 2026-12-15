@@ -215,7 +215,7 @@ def el_asistente(g: dict) -> str:
     return f"""<section id="asistente" class="tab" data-modo="equipo">
 <h2>El asistente</h2>
 <p class="lead">Cuéntale un trabajo o una queja. Te dice qué receta hay, cómo pedirla, qué comprobar antes y qué sigue siendo tuyo. Es la primera conversación que hoy pide hueco en la agenda del equipo experto, y aquí dura unos minutos.</p>
-<div id="charla" class="charla"><div class="mensajes" aria-live="polite"></div>
+<div id="charla" class="charla"><div id="anuncio" class="oculto" aria-live="polite" aria-atomic="true"></div><div class="mensajes"></div>
 <div class="ejemplos"><span>Prueba con</span>{"".join(f'<button type="button" data-ejemplo="{h(e)}">{h(e)}</button>' for e in ejemplos)}</div>
 <form><label for="c-texto" class="oculto">Tu mensaje</label><input type="text" id="c-texto" maxlength="300" autocomplete="off" placeholder="Escribe aquí tu trabajo o lo que te molesta de él"><button type="submit">Enviar</button></form></div>
 <div class="dos"><div class="caja"><h3>Lo que el asistente no hace</h3><p>Hace el primer triaje y recoge lo que piden los equipos. Esto sigue siendo trabajo de personas.</p><ul>{"".join(f"<li>{h(x)}</li>" for x in asistente.NO_SUSTITUYE)}</ul></div>

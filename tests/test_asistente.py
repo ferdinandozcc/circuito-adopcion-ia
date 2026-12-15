@@ -62,6 +62,7 @@ def test_las_cifras_del_triaje_salen_de_los_supuestos():
     assert t["sesiones_mes"] == s["personas_expertas"] * s["sesiones_mes_por_persona"]
     assert t["primer_contacto_mes"] + t["sesiones_que_quedan"] == t["sesiones_mes"]
     assert t["horas_que_cambian_de_uso_mes"] == round(t["primer_contacto_mes"] * s["minutos_sesion"] / 60, 1)
+    assert t["prudente"]["primer_contacto_mes"] == round(t["primer_contacto_mes"] * s["absorcion_prudente"]) < t["primer_contacto_mes"]
     assert "euros" not in json.dumps(t)
 
 
@@ -81,6 +82,9 @@ def test_las_instrucciones_nombran_cada_receta_y_cada_regla():
         assert regla in texto
     for v in descubrir.leer_verbos():
         assert v["verbo"] in texto
+    assert asistente.RITMO in texto and "### Un ejemplo" in texto and "recetas          " in texto
+    cadena = RES["T01-cuestiona"]["cadena"]   # el ejemplo de las instrucciones es un caso de verdad del catálogo
+    assert ", ".join(p["llamada"] for p in cadena) in texto and RES["T01-cuestiona"]["paso"] == "Súmate al piloto"
 
 
 @con_node
@@ -104,6 +108,10 @@ def test_un_trabajo_nuevo_se_mira_con_las_reglas_del_taller():
         m = taller.mirar({"nombre": nombre, "veces": veces, "minutos": 60, "termina": termina, "dato": dato, "contrato": True, "dolor": dolor}, RECETAS, S)
         assert (f["res"]["paso"], f["res"]["tipo"], [p["id"] for p in f["res"]["cadena"]]) == (m["paso"], m["tipo"], [m["receta"]] if m["receta"] else []), nombre
         assert f["ficha"]["entrada"] == "libre" and f["ficha"]["trabajo"] == nombre
+        r = next((x for x in RECETAS if x["id"] == m["receta"]), None)
+        dato_final = max([dato] + ([r["toca"]] if r else []), key=calculo.ORDEN_DATO.index)
+        assert (f["res"]["entorno"], f["res"]["dato"], f["res"]["medida"]) == (m["donde"], dato_final, D["medida"][m["tipo"]]), nombre
+        assert [a[1] for a in f["res"]["antes"]] == [True, True, bool(r)], nombre
 
 
 @con_node
@@ -112,7 +120,7 @@ def test_de_una_frase_saca_el_trabajo_sin_preguntar_de_mas():
     assert [p["id"] for p in f["res"]["cadena"]] == [p["id"] for p in RES["T01-cuestiona"]["cadena"]]
     ultimo, estado = conversar({"texto": "soy de cuentas y me paso el lunes montando el parte de incidencias de facturación, un informe interno, cada semana"})
     assert estado["slots"]["equipo"] == "Cuentas" and estado["slots"]["dato"] == "interno" and estado["slots"]["veces"] == 4.3
-    assert ultimo[0]["slot"] == "nombre"   # lo único que le falta es cómo se llama el trabajo
+    assert ultimo[0]["slot"] == "trabajo" and ultimo[0]["opciones"][-1]["slot"] == "otro"   # lo único que le falta es qué trabajo es
 
 
 @con_node
@@ -130,17 +138,34 @@ def test_si_no_entiende_lo_dice_y_no_se_inventa_una_receta():
     assert primero[0]["tipo"] == segundo[0]["tipo"] == "no_entiendo"
     assert [o["slot"] for o in segundo[0]["opciones"]] == ["nombre", "humano"]
     tercero, estado = conversar({"texto": "asdf qwer"}, {"texto": "zx"}, {"slot": "humano", "valor": 1})
-    assert tercero[0]["tipo"] == "humano" and tercero[0]["datos"]["ficha"]["salida"] == "no_entendido" and tercero[0]["datos"]["ficha"]["recetas"] == []
-    assert estado["listo"]
+    assert tercero[0]["slot"] == "equipo" and not estado["listo"]   # antes de dejar constancia pregunta de qué equipo es
+    cuarto, estado = conversar({"texto": "asdf qwer"}, {"texto": "zx"}, {"slot": "humano", "valor": 1}, {"slot": "equipo", "valor": "Cuentas"})
+    ficha = cuarto[0]["datos"]["ficha"]
+    assert cuarto[0]["tipo"] == "humano" and estado["listo"]
+    assert (ficha["salida"], ficha["recetas"], ficha["equipo"], ficha["trabajo"]) == ("no_entendido", [], "Cuentas", "asdf qwer")   # lo primero que escribió, no lo último
 
 
 @con_node
-def test_con_datos_personales_para_y_manda_a_una_persona():
-    ultimo, _ = conversar({"slot": "otro", "valor": 1}, {"texto": "ordenar las fichas de pacientes"}, {"slot": "equipo", "valor": "Salud"},
-                          {"slot": "dolor", "valor": "tarda"}, {"slot": "termina", "valor": "documento"}, {"slot": "dato", "valor": "cliente_personal"},
-                          {"slot": "veces", "valor": 8})
-    assert [x["tipo"] for x in ultimo] == ["final", "humano"]
-    assert ultimo[0]["datos"]["ficha"]["salida"] == "parado_por_dato" and ultimo[0]["datos"]["res"]["cadena"] == []
+def test_con_datos_personales_para_en_ese_momento():
+    aviso, estado = conversar({"slot": "otro", "valor": 1}, {"texto": "ordenar las fichas de pacientes"})
+    assert aviso[0]["tipo"] == "humano" and aviso[0]["slot"] == "equipo" and "datos personales" in aviso[0]["texto"] and not estado["listo"]
+    ultimo, estado = conversar({"slot": "otro", "valor": 1}, {"texto": "ordenar las fichas de pacientes"}, {"slot": "equipo", "valor": "Salud"})
+    assert [x["tipo"] for x in ultimo] == ["humano"] and estado["listo"]   # ni una pregunta más y ninguna receta
+    assert ultimo[0]["datos"]["ficha"] == {"equipo": "Salud", "entrada": "libre", "trabajo": "ordenar las fichas de pacientes", "tipo": None,
+                                           "dato": "cliente_personal", "salida": "parado_por_dato", "recetas": [], "utilidad": None}
+    pulsado, _ = conversar({"slot": "otro", "valor": 1}, {"texto": "cuadro de mando de socios"}, {"slot": "equipo", "valor": "Cuentas"}, {"slot": "dolor", "valor": "tarda"},
+                           {"slot": "termina", "valor": "documento"}, {"slot": "dato", "valor": "cliente_personal"})
+    assert [x["tipo"] for x in pulsado] == ["humano"] and pulsado[0]["datos"]["ficha"]["salida"] == "parado_por_dato"
+    conocido, _ = conversar({"slot": "tarea", "valor": "T09"})   # un trabajo apuntado que toca datos personales enseña su tarjeta y el aviso
+    assert [x["tipo"] for x in conocido] == ["final", "humano"] and conocido[0]["datos"]["ficha"]["salida"] == "parado_por_dato"
+
+
+@con_node
+def test_la_palabra_cliente_no_es_un_dato_personal():
+    for texto in ("soy de cuentas y tengo que hacer un seguimiento de facturas del cliente", "estoy limpiando una encuesta de satisfacción de clientes",
+                  "no lleva datos personales del cliente", "tengo que revisar el plan de medios de Telefónica"):
+        assert conversar({"texto": texto})[1]["slots"]["dato"] != "cliente_personal", texto
+    assert conversar({"texto": "tengo que cruzar el CRM con correos"})[1]["slots"]["dato"] == "cliente_personal"
 
 
 @con_node
@@ -148,8 +173,80 @@ def test_una_correccion_deshace_lo_ultimo():
     ultimo, estado = conversar({"slot": "dolor", "valor": "tarda"}, {"slot": "equipo", "valor": "Medios"}, {"texto": "no, perdón"})
     assert estado["slots"]["equipo"] is None and estado["slots"]["dolor"] == "tarda"
     assert ultimo[-1]["slot"] == "equipo"
-    ultimo, estado = conversar({"texto": "el acta de la reunión"}, {"texto": "no, es otro"})
+    ultimo, estado = conversar({"texto": "resumen de competencia"}, {"texto": "no, es otro"})
     assert not estado["listo"] and ultimo[0]["slot"] == "trabajo"
+    ultimo, estado = conversar({"texto": "el acta de la reunión"}, {"texto": "no, es otro"})   # ante una lista de trabajos, es como pulsar que es otro
+    assert ultimo[0]["slot"] == "nombre" and estado["literal"]
+
+
+@con_node
+def test_empezar_por_no_no_es_corregir():
+    _, estado = conversar({"slot": "equipo", "valor": "Cuentas"}, {"texto": "no tengo tiempo para nada"})
+    assert estado["slots"]["equipo"] == "Cuentas" and estado["slots"]["dolor"] == "tarda"
+    ultimo, estado = conversar({"slot": "dolor", "valor": "tarda"}, {"slot": "equipo", "valor": "Cuentas"}, {"slot": "otro", "valor": 1}, {"texto": "no"})
+    assert estado["slots"]["equipo"] == "Cuentas" and not estado["literal"] and ultimo[-1]["slot"] == "trabajo"
+
+
+@con_node
+@pytest.mark.parametrize("texto", ["resumen de marca", "informe de marca", "informe de datos", "informe de ventas", "analizar una encuesta", "revisar material",
+                                   "adaptar formatos", "informe de campaña", "el acta de la reunión", "tengo que redactar un folleto para médicos a partir de referencias"])
+def test_dos_palabras_corrientes_no_bastan_para_dar_un_trabajo_por_bueno(texto):
+    ultimo, estado = conversar({"texto": texto})
+    assert not estado["listo"] and ultimo[0]["slot"] == "trabajo" and ultimo[0]["opciones"][-1]["slot"] == "otro", texto
+    assert "«" not in ultimo[0]["texto"]   # no enseña las raíces que ha reconocido
+
+
+@con_node
+def test_lo_que_pide_la_persona_elige_entre_trabajos_parecidos():
+    ultimo, _ = conversar({"texto": "me atasco con la hoja en blanco cuando llega un briefing"})
+    assert [o["valor"] for o in ultimo[0]["opciones"][:-1]] == ["T11"]
+    ultimo, estado = conversar({"texto": "saco el retorno por canal y luego Medios no cambia nada"})
+    assert "T28" in [o["valor"] for o in ultimo[0]["opciones"]] and estado["slots"]["dolor"] == "otro_equipo" and estado["slots"]["equipo"] is None
+    _, estado = conversar({"texto": "siempre me lo devuelven y no tengo tiempo"})
+    assert estado["slots"]["dolor"] is None   # dos quejas empatadas no se resuelven a ciegas
+
+
+@con_node
+def test_una_queja_sin_trabajo_no_se_toma_por_el_nombre_de_un_trabajo():
+    ultimo, estado = conversar({"texto": "no tengo tiempo para nada"})
+    assert ultimo[0]["slot"] == "equipo" and not estado["literal"] and estado["slots"]["nombre"] is None
+
+
+@con_node
+@pytest.mark.parametrize("texto,dice", [("¿puedo meter aquí los datos de mi cliente?", "No pegues aquí datos"),
+                                        ("¿esto va a escribir los copys por mí o me va a quitar el trabajo?", "Eso no lo decide un asistente"),
+                                        ("I need help with the client briefing", "solo reconozco español")])
+def test_las_preguntas_sobre_el_asistente_se_contestan_antes_de_buscar_un_trabajo(texto, dice):
+    ultimo, estado = conversar({"texto": texto})
+    assert dice in ultimo[0]["texto"] and estado["slots"]["tarea"] is None and not estado["listo"]
+
+
+@con_node
+def test_el_equipo_se_reconoce_por_cualquiera_de_sus_palabras_y_solo_donde_toca():
+    _, estado = conversar({"slot": "otro", "valor": 1}, {"texto": "parte de incidencias"}, {"texto": "datos"})
+    assert estado["slots"]["equipo"] == "Datos y medición"
+    _, estado = conversar({"texto": "soy de cuentas y cruzo datos de medios cada semana"})
+    assert estado["slots"]["equipo"] == "Cuentas"
+    _, estado = conversar({"texto": "tengo que revisar el plan de medios antes de mandarlo"})
+    assert estado["slots"]["tarea"] == "T03"   # lo encuentra por el trabajo, no porque diga medios
+
+
+@con_node
+def test_un_nombre_propio_no_llega_a_la_ficha():
+    _, estado = conversar({"slot": "otro", "valor": 1}, {"texto": "preparar la propuesta para Banco Santander"})
+    assert estado["slots"]["nombre"] == "preparar la propuesta para [nombre]" and estado["quitado"]
+    f = final({"texto": "tengo que revisar el plan de medios de Telefónica antes de mandarlo"})
+    assert "Telef" not in json.dumps(f["ficha"], ensure_ascii=False)
+    _, estado = conversar({"slot": "otro", "valor": 1}, {"texto": "montar el Excel de Medios"})
+    assert estado["slots"]["nombre"] == "montar el Excel de Medios"
+    _, estado = conversar({"slot": "otro", "valor": 1}, {"texto": "facturación"})
+    assert estado["slots"]["nombre"] == "facturación"   # un nombre de una sola palabra vale cuando se ha pedido el nombre
+
+
+@con_node
+def test_en_salud_recuerda_la_revision_medico_legal():
+    ultimo, _ = conversar({"texto": "me lo devuelven de médico-legal"})
+    assert ultimo[0]["tipo"] == "final" and "sigue siendo obligatoria" in ultimo[0]["texto"]
 
 
 @con_node
@@ -163,11 +260,13 @@ def test_la_ficha_no_lleva_a_ninguna_persona():
     for rota in (None, [], {"v": 2, "fichas": [f]}, {"v": 1, "fichas": "x"}):
         assert en_la_pagina("limpiaCola", rota, D["equipos"]) == []
     assert len(en_la_pagina("limpiaCola", {"v": 1, "fichas": [f] * 200}, D["equipos"])) == 60
+    assert en_la_pagina("limpiaCola", {"v": 1, "fichas": [None] * 60 + [f]}, D["equipos"]) == []   # corta antes de limpiar, para no recorrer una lista enorme
 
 
 @con_node
 @pytest.mark.parametrize("texto,veces,minutos", [("dos veces por semana", 8.6, None), ("cada lunes, media hora", 4.3, 30), ("una vez al mes", 1, None),
-                                                 ("cada dos semanas un par de horas", 2.1, 120), ("a diario 45 minutos", 20, 45), ("1,5 horas", None, 90),
+                                                 ("cada dos semanas un par de horas", 2.1, 120), ("a diario 45 minutos", 20, 45), ("1,5 horas", None, 90), ("cada trimestre", 0.3, None), ("una hora y media", None, 90),
+                                                 ("dos horas y media", None, 150), ("cada quincena", 2, None), ("el reparto del trimestre", None, None),
                                                  ("cuando toca", None, None)])
 def test_entiende_cada_cuanto_y_cuanto_dura(texto, veces, minutos):
     assert en_la_pagina("frecuencia", texto) == veces

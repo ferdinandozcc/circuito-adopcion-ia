@@ -61,15 +61,17 @@ En los datos de la demo hay nueve pilotos de este tipo. Cuatro se escalan. Uno s
 
 Un equipo experto pequeño no llega a todos los equipos sentándose con cada persona. La primera conversación casi siempre pregunta lo mismo, por dónde empiezo, y la respuesta ya está escrita en la carpeta de recetas.
 
-El asistente hace ese primer triaje. Pregunta qué trabajo te está dando guerra, entiende un trabajo o una queja, y devuelve qué receta hay, la frase para pedirla, tres comprobaciones antes de usarla y qué sigue siendo tuyo. Si el trabajo puede ir por dos caminos, lo pregunta. Si no entiende, lo dice, enseña lo que ha reconocido y ofrece hablar con una persona. Si aparecen datos personales, para.
+El asistente hace ese primer triaje. Pregunta qué trabajo te está dando guerra, entiende un trabajo o una queja, y devuelve qué receta hay, la frase para pedirla, tres comprobaciones antes de usarla y qué sigue siendo tuyo. Si el trabajo puede ir por dos caminos, lo pregunta. Si un trabajo se parece a varios, pregunta cuál es antes de responder. Si no entiende, lo dice y ofrece hablar con una persona. Si aparecen datos personales, para en ese momento.
 
 | | Hoy, con sesiones uno a uno | Con el asistente delante |
 |---|---|---|
-| Primer contacto | 42 de las 64 sesiones del mes | Lo hace el asistente en unos minutos, sin esperar hueco |
-| Agenda del equipo experto | Llena de primeras conversaciones | 31,5 horas al mes cambian de uso, 7,9 por persona |
+| Primer contacto | 42 de las 64 sesiones del mes | Hasta 42 las hace el asistente en unos minutos, sin esperar hueco |
+| Agenda del equipo experto | Llena de primeras conversaciones | Hasta 31,5 horas al mes cambian de uso. Si el asistente absorbe la mitad, 15,8 |
 | Lo que el programa aprende | Lo que cada persona experta recuerde | Una ficha por conversación, por equipo y sin nombres |
 
-**El conocimiento vuelve.** Cada conversación deja una ficha con el equipo, el trabajo dicho con sus palabras, el tipo, el dato y con qué se encontró. Envía una desde la página del equipo y ábrela en la del programa. Aparece en la cola de lo que piden los equipos. En el grupo ficticio, 9 de los 17 pilotos nacieron de una búsqueda de un equipo.
+Ese es el techo. Un equipo que desconfía no abre un asistente por su cuenta, y su primera conversación seguirá siendo con una persona.
+
+**El conocimiento vuelve.** Cada conversación deja una ficha con el equipo, el trabajo dicho con sus palabras, el tipo, el dato y con qué se encontró. Envía una desde la página del equipo y ábrela en la del programa. Aparece en la cola de lo que piden los equipos. En el grupo ficticio, 9 de los 17 pilotos nacieron de una búsqueda de un equipo. Una persona del equipo experto lee la cola cada viernes durante media hora y decide qué entra en piloto. Sin ese rato fijo, la cola se queda sin leer.
 
 **Lo que no hace.** No se gana la confianza de un equipo que desconfía, no decide si los datos de un cliente aguantan un modelo de medición y no rediseña un proceso que cruza tres equipos. Las horas que libera son para eso. Son horas que cambian de uso, no un ahorro en euros, y salen de supuestos que están a la vista.
 
@@ -262,7 +264,7 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta las tres páginas de docs/, asistente.md y hechos.json
-python -m pytest -q            # 238 pruebas
+python -m pytest -q            # 263 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```
@@ -300,7 +302,9 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 - **Lo que calcula la página coincide con lo que calcula el código.** Las pruebas ejecutan las reglas del taller con Node y las comparan caso por caso.
 - **El asistente no se inventa una receta.** Si no reconoce el trabajo dos veces, lo dice y ofrece una persona. Una prueba ejecuta esa conversación.
 - **La respuesta del asistente es la que calcula el código.** Una prueba recorre todos los trabajos conocidos y compara la cadena, la frase y el siguiente paso.
-- **La ficha que llega al programa no lleva a ninguna persona.** Lleva el equipo, y lo que se lee del navegador se limpia antes de enseñarlo.
+- **La ficha que llega al programa no lleva a ninguna persona.** Lleva el equipo, y lo que se lee del navegador se limpia antes de enseñarlo. El asistente pide no escribir nombres de clientes y quita lo que parece un nombre propio. No los detecta todos.
+- **Dos palabras corrientes no bastan para dar un trabajo por bueno.** Diez frases de prueba tienen que acabar en una pregunta y no en una respuesta.
+- **Con datos personales el asistente para sin más preguntas.** Otra prueba.
 - **Unos trabajos elegidos a mano no deciden un piloto,** por buenos que salgan.
 - **Un rediseño no quita una decisión que hoy toma una persona.** Si lo hace, no se puede pilotar.
 - **Un proceso más rápido y peor no se escala.** Otra prueba.

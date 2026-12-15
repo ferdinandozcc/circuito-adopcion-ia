@@ -251,14 +251,16 @@ def _triaje(g: dict) -> str:
 <div class="antesdespues"><div class="caja hoy"><h3>Hoy, con sesiones uno a uno</h3>
 <div class="fichas">{ficha(es(t['sesiones_mes']), "sesiones al mes entre " + es(t['personas_expertas']) + " personas expertas")}{ficha(es(t['dias_de_espera']) + " días", "de espera para tener hueco")}</div>
 <p>{es(t['pct_primer_contacto'])}% de esas sesiones son un primer contacto. Alguien pregunta por dónde empezar, y la respuesta ya está escrita en la carpeta de recetas.</p></div>
-<div class="caja con"><h3>Con el asistente delante</h3>
-<div class="fichas">{ficha(es(t['primer_contacto_mes']), "primeras conversaciones al mes que hace el asistente")}{ficha(es(t['horas_que_cambian_de_uso_mes']) + " h", "al mes que cambian de uso")}{ficha(es(t['minutos_con_asistente']) + " min", "sin esperar hueco")}</div>
-<p>Quedan {es(t['sesiones_que_quedan'])} sesiones al mes con una persona. Cada persona experta recupera {es(t['horas_por_persona_mes'])} horas al mes para lo que solo ella puede hacer.</p></div></div>
+<div class="caja con"><h3>Con el asistente delante, como mucho</h3>
+<div class="fichas">{ficha("hasta " + es(t['primer_contacto_mes']), "primeras conversaciones al mes que puede hacer el asistente")}{ficha("hasta " + es(t['horas_que_cambian_de_uso_mes']) + " h", "al mes que cambian de uso")}{ficha(es(t['minutos_con_asistente']) + " min", "sin esperar hueco")}</div>
+<p>Ese es el techo, {es(t['horas_por_persona_mes'])} horas al mes por persona experta si el asistente absorbe todo el primer contacto. No lo hará. Un equipo que desconfía no abre un asistente por su cuenta, y su primera conversación seguirá siendo con una persona. Si absorbe el {es(t['prudente']['pct'])}%, son {es(t['prudente']['primer_contacto_mes'])} conversaciones y {es(t['prudente']['horas'])} horas al mes.</p></div></div>
 <p class="nota">Estas cifras salen de supuestos que el programa cambia por los suyos. {es(t['sesiones_mes_por_persona'])} sesiones al mes por persona, {es(t['minutos_sesion'])} minutos cada una y {es(t['pct_primer_contacto'])}% de primer contacto. Son horas que cambian de uso. No son un ahorro en euros.</p>
 <div class="dos"><div class="caja"><h3>En qué se usan esas horas</h3><ul>{"".join(f"<li>{h(x)}</li>" for x in t['no_sustituye'])}</ul></div>
 <div class="caja"><h3>Lo que vuelve de los equipos al programa</h3>
-<div class="fichas">{ficha(f"{es(c['pilotos_de_busqueda'])} de {es(c['pilotos'])}", "pilotos que nacieron de una búsqueda de un equipo")}{ficha(es(c['pct_descubre_de_otro_equipo']) + "%", "de las búsquedas con receta dieron con una de otro equipo")}</div>
-<p>Las {es(c['correcciones'])} correcciones de receta que hay hasta hoy vinieron de un equipo distinto del que la mantiene. Son pocas todavía para sacar una conclusión. {es(c['pct_sin_salida'])}% de las búsquedas no encontraron nada que usar. Esa es la cola de trabajo del programa, y está en <a href="#demanda" data-ir="demanda">Lo que piden los equipos</a>.</p>
+<div class="fichas">{ficha(f"{es(c['pilotos_de_busqueda'])} de {es(c['pilotos'])}", "pilotos que nacieron de una búsqueda de un equipo")}{ficha(es(c['pct_sin_salida']) + "%", "de las búsquedas no encontraron nada que usar")}</div>
+<p>Las {es(c['correcciones'])} correcciones de receta que hay hasta hoy vinieron de un equipo distinto del que la mantiene. Son pocas todavía para sacar una conclusión. Lo que no encuentra nada es la cola de trabajo del programa, y está en <a href="#demanda" data-ir="demanda">Lo que piden los equipos</a>.</p>
+<p><b>Quién lee la cola.</b> {h(c['ritmo'])} Sin ese rato fijo, la cola se queda sin leer.</p>
+<p><b>Lo que falta por medir desde el primer día.</b> {h(c['por_medir'][0])} {h(c['por_medir'][1])} La demo no tiene todavía esos dos datos.</p>
 <p class="nota">No se mira {h(c['vanidad'][0].lower())}, ni {h(c['vanidad'][1].lower())}, ni {h(c['vanidad'][2].lower())}. Ninguna de las tres dice si un equipo trabaja de otra manera.</p></div></div>
 <h3>Para llevarlo a un portal de IA de verdad</h3>
 <p>La conversación de esta demo sigue un guion. En un portal con un modelo, el mismo catálogo y las mismas reglas son las instrucciones del asistente. El fichero se genera solo desde la carpeta de recetas, así que cuando una receta cambia, el asistente cambia con ella.</p>
@@ -505,7 +507,7 @@ def inicio(g: dict, css: str) -> str:
 {_puertas(None)}
 {TIPOS}
 <h2>Tres tensiones y lo que propone la demo</h2>
-<div class="hitos"><div class="caja"><h3>Llegar a todos los equipos</h3><p>Un asistente hace la primera conversación. De {es(t['sesiones_mes'])} sesiones al mes, {es(t['primer_contacto_mes'])} son un primer contacto que ya no espera hueco.</p></div>
+<div class="hitos"><div class="caja"><h3>Llegar a todos los equipos</h3><p>Un asistente hace la primera conversación. De {es(t['sesiones_mes'])} sesiones al mes, {es(t['primer_contacto_mes'])} son un primer contacto, y el asistente puede hacer hasta ese número sin esperar hueco.</p></div>
 <div class="caja"><h3>Demostrar que el trabajo mejora</h3><p>Un listón para lo que se automatiza y otro, distinto, para lo que se hace mejor. Los dos se ven siempre con colores distintos.</p></div>
 <div class="caja"><h3>Aprender de los equipos</h3><p>{es(c['pilotos_de_busqueda'])} de {es(c['pilotos'])} pilotos nacieron de lo que un equipo buscó. Lo que se pide y no existe es la cola de trabajo del programa.</p></div></div>
 <h2>Cinco minutos</h2>
