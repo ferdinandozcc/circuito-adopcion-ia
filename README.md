@@ -262,7 +262,7 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta las tres páginas de docs/, asistente.md y hechos.json
-python -m pytest -q            # 234 pruebas
+python -m pytest -q            # 238 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```

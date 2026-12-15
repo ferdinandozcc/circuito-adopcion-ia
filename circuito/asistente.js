@@ -106,7 +106,14 @@ else if(A.SLOTS.indexOf(mensaje.slot)>=0){pon(mensaje.slot,v);}
 if(!texto){pregunta(e.pregunta||'trabajo');return {estado:e,respuestas:out};}
 if(A.corrige(texto)&&e.ultimo){var u=e.ultimo;s[u]=null;if(u==='tarea'||u==='nombre'){s.tarea=null;s.nombre=null;s.verbo=null;}if(u==='dolor')s.verbo=null;e.ultimo=null;e.fallos=0;
 if(A.plano(texto).split(' ').length<=3){di('texto','Vale, lo quito.');lleno=true;texto='';}}
-if(texto){e.texto=texto;var o=A.entender(texto,e,D);
+if(texto){e.texto=texto;var o=A.entender(texto,e,D),pl=A.plano(texto);
+/* Dos casos que no son un trabajo. Alguien pregunta qué es esto, o escribe en otro idioma */
+if(!o.tarea&&!o.candidatas.length&&!o.dolores.length&&!e.literal){var otra=null;
+if(/\b(que puedes|que haces|que sabes|que eres|quien eres|para que sirves|como funciona|ayuda|hola|buenas|buenos dias)\b/.test(pl))
+otra='Te ayudo a encontrar en qué trabajo tuyo te sirve la IA. Me dices un trabajo que repites o algo que te molesta de él, y te digo si hay una receta, cómo pedirla y qué sigue siendo tuyo. No escribo el trabajo por ti.';
+else if(/\b(the|with|need|help|what|can you|report|please|want|my|our)\b/.test(pl))otra='En esta demo solo reconozco español. Escríbelo en español o elige una de las opciones.';
+if(otra){di('texto',otra);pregunta(e.pregunta&&e.pregunta!=='nombre'?e.pregunta:'trabajo',e.pregunta&&e.pregunta!=='trabajo'&&e.pregunta!=='nombre'?null:'¿Qué trabajo te está dando guerra esta semana?');
+if(e.pregunta==='trabajo'&&!e.slots.equipo)out[out.length-1].opciones=A.opciones('dolor',e,D,TD);return {estado:e,respuestas:out};}}
 if(o.equipo&&!s.equipo)pon('equipo',o.equipo);
 /* Si ya se sabe el trabajo, se prefiere un dolor que ese trabajo pueda atender */
 var conocida=A.tarea(s.tarea||o.tarea,D),dol=o.dolores[0];

@@ -24,6 +24,7 @@ PALABRAS_TERMINA = {
     "idea": ["idea", "concepto", "territorios", "caminos", "creatividad"],
 }
 GENERICAS = ["antes", "esto", "todo", "toda", "mucho", "siempre", "nunca", "nada", "algo", "luego", "tiene", "hacer", "sale", "cada", "para", "pero",
+             "antes", "ante", "desde", "donde", "unas", "unos", "esos", "esas", "ellos", "nuestro", "nuestra", "cada", "tras", "segun", "tipo", "parte", "nuevo", "nueva",
              "como", "cuando", "quien", "este", "esta", "sobre", "entre", "desde", "hasta", "porque", "puede", "puedan", "saben", "hago", "tengo",
              "quiero", "necesito", "semana", "lunes", "mañana", "horas", "varias", "cual", "otro", "mismo", "mismas", "paso", "pasa", "encima", "aquí"]
 SALIDA = {"Puedes usarla hoy": "receta_lista", "Trae lo que falta": "receta_lista", "Súmate al piloto": "en_piloto",
@@ -58,6 +59,7 @@ def datos(g: dict) -> dict:
     verbos = {v["verbo"]: v for v in descubrir.leer_verbos()}
     # Las palabras de un trabajo no pueden delatar un dolor. "Reunión" está en muchos trabajos y también en una queja.
     de_trabajos = set().union(*(descubrir.raices(t["trabajo"] + " " + t["palabras"]) for t in g["tareas"])) | descubrir.raices(" ".join(GENERICAS))
+    vacias = descubrir.raices(" ".join(GENERICAS))   # palabras que están en el nombre de un trabajo y no lo distinguen
     extra = {}
     for r in recetas:
         u = usos.get(r["id"])
@@ -73,7 +75,7 @@ def datos(g: dict) -> dict:
         "equipos": [e["nombre"] for e in g["equipos"]],
         "tareas": [{"id": t["id"], "eq": t["equipo"], "nombre": t["trabajo"], "verbos": t["verbos"], "termina": t["termina"], "dato": t["dato"],
                     "contrato": t["contrato_permite_portal"], "veces": t["veces_mes"], "minutos": t["minutos"],
-                    "r": sorted(descubrir.raices(t["trabajo"] + " " + t["palabras"]))} for t in sorted(g["tareas"], key=lambda t: int(t["id"][1:]))],
+                    "r": sorted(descubrir.raices(t["trabajo"] + " " + t["palabras"]) - vacias)} for t in sorted(g["tareas"], key=lambda t: int(t["id"][1:]))],
         "verbos": [{"v": v["verbo"], "quiero": v["quiero"], "r": sorted(descubrir.raices(" ".join(v["palabras"])) - de_trabajos)} for v in verbos.values()],
         "dolores": [{"id": q["dolor"], "texto": textos[q["dolor"]], "queja": q["queja"], "verbo": verbo_de[q["dolor"]],
                      "r": sorted(descubrir.raices(q["queja"] + " " + " ".join(q["frases"])) - de_trabajos)} for q in quejas],

@@ -189,3 +189,18 @@ def test_la_pagina_no_llama_a_nadie_y_dice_que_no_hay_modelo():
     assert 'id="cola-viva"' in programa and 'id="kit"' in programa and "window.EQUIPOS=" in programa
     for texto in (equipo, programa, (RAIZ / "README.md").read_text(encoding="utf-8"), (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")):
         assert not re.search(r"sustituye (a )?las sesiones", texto)
+
+
+@con_node
+def test_las_palabras_de_relleno_no_se_confunden_con_un_trabajo():
+    ultimo, estado = conversar({"texto": "no tengo tiempo para nada"})
+    assert estado["slots"]["tarea"] is None and "He reconocido" not in ultimo[0]["texto"]
+
+
+@con_node
+@pytest.mark.parametrize("texto,dice", [("¿qué puedes hacer?", "No escribo el trabajo por ti"), ("hola", "No escribo el trabajo por ti"),
+                                        ("I need help with the weekly report", "solo reconozco español")])
+def test_si_preguntan_que_es_o_escriben_en_otro_idioma_lo_explica(texto, dice):
+    ultimo, estado = conversar({"texto": texto})
+    assert dice in ultimo[0]["texto"] and ultimo[1]["tipo"] == "pregunta" and ultimo[1]["opciones"]
+    assert estado["fallos"] == 0 and not estado["listo"]
