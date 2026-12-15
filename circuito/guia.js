@@ -11,7 +11,7 @@ tabs.forEach(function(a){var on=a.dataset.t===id;a.classList.toggle('on',on);if(
 secciones.forEach(function(s){s.classList.toggle('on',s.id===id);});
 if(mover!==false&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);}
 tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abrir(a.dataset.t);});});
-$('[data-ir]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abrir(a.dataset.ir);});});
+$('[data-ir]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abrir(a.dataset.ir);var d=a.dataset.baja&&document.getElementById(a.dataset.baja);if(d)d.scrollIntoView({block:'start'});});});
 window.addEventListener('hashchange',function(){abrir(location.hash.slice(1),false);});
 
 /* equipo elegido, compartido entre las dos pestañas del equipo */

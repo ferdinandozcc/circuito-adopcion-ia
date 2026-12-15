@@ -8,6 +8,7 @@ verbos: comprueba
 palabras: plan, revisar, enviar, calidad, medios, fallos
 recibe: plan
 entrega: lista_de_fallos
+piloto: P8
 toca: cliente
 firma: Quien envía el plan
 paso: comprueba el plan contra la lista de fallos habituales

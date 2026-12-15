@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,6 +20,24 @@ def test_los_bloques_del_comite_pasan_la_misma_comprobacion():
     b = comite.bloques(H)
     assert b["devuelve"] and b["riesgos"] and b["pendientes"]
     assert comite.comprobar(b["riesgos"][0].replace("22,7%", "27,2%"), H) == ["27,2"]
+
+
+def test_la_fecha_no_sirve_para_colar_una_cifra():
+    assert comite.comprobar("De 2026 personas, 15 usan la IA.", H) == ["15", "2026"]
+
+
+def _texto_visible(html: str) -> str:
+    html = re.sub(r"<style>.*?</style>|<script>.*?</script>|<pre>.*?</pre>|<code>.*?</code>", " ", html, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", html)
+
+
+def test_la_prosa_no_usa_rayas_ni_dos_puntos_a_mitad_de_frase():
+    textos = {"panel": _texto_visible((RAIZ / "docs" / "index.html").read_text(encoding="utf-8"))}
+    for ruta in sorted((RAIZ / "recetas").glob("*/*/RECETA.md")):
+        textos[ruta.parent.name] = ruta.read_text(encoding="utf-8").split("---", 2)[2]
+    for nombre, texto in textos.items():
+        assert "—" not in texto and "–" not in texto, nombre
+        assert re.findall(r"[a-záéíóúñ»]: [a-záéíóúñ¿«]", texto) == [], nombre
 
 
 def test_una_cifra_inventada_se_detecta():
@@ -43,9 +62,17 @@ def test_el_panel_avisa_de_que_todo_es_ficticio_y_no_carga_nada_de_fuera():
 def test_la_guia_apunta_a_elementos_que_existen():
     from circuito import panel
     html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
-    for tab, _, _, res, _ in panel.PASOS:
+    clases = set(" ".join(re.findall(r'class=["\']([^"\']+)["\']', html)).split())
+    for tab, _, selector, res, _ in panel.PASOS:
         assert f'<section id="{tab}" class="tab" data-modo=' in html
         assert res is None or f'id="res-{res}"' in html
+        for trozo in selector.replace(".eq.on", ".eq").split():
+            if trozo.startswith("#"):
+                assert f'id="{trozo[1:]}"' in html, selector
+            elif trozo.startswith("."):
+                assert set(trozo[1:].split(".")) <= clases, selector
+            else:
+                assert f"<{trozo}" in html, selector
     assert len(panel.PASOS) == 11 and sum(1 for p in panel.PASOS if p[4]) == 5
 
 

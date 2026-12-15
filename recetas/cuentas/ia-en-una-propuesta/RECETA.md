@@ -2,12 +2,13 @@
 id: R15
 nombre: IA en una propuesta
 tipo: aumenta
-estado: en piloto
+estado: propuesta
 mantiene: Cuentas
 verbos: compara
 palabras: capacidades, propuesta, concurso, alcance, negocio, nuevo
 recibe: briefing_del_concurso
 entrega: propuesta
+piloto: ninguno
 toca: cliente
 firma: Quien firma la propuesta, con Cumplimiento si toca datos del cliente
 paso: compara dos o tres alcances de IA que se pueden cumplir de verdad

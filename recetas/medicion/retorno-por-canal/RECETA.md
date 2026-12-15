@@ -8,6 +8,7 @@ verbos: prepara
 palabras: retorno, canal, resultados, campaña, informe, ventas, inversión, semanal
 recibe: datos_de_campaña
 entrega: resultado
+piloto: P1
 toca: cliente
 firma: Quien firma el informe
 paso: prepara el retorno por canal de la campaña

@@ -58,17 +58,38 @@ def activacion(g: dict) -> list[dict]:
     return filas
 
 
-def rama(m: dict, u: dict) -> str:
-    """El árbol. Cada pregunta tiene un umbral escrito en los supuestos y la respuesta sale de los datos del equipo."""
+def camino(m: dict, u: dict) -> tuple[str, list[str]]:
+    """El árbol. Devuelve la rama y las preguntas que se le han hecho al equipo, en orden. No a todos se les hacen las mismas.
+    A un equipo que usa poco se le pregunta si busca y si encuentra. A uno que ya la usa, si repite, si le falta oferta y si aporta."""
     if m["pct_semanal"] < u["pct_semanal"]:
         if m["busquedas_por_persona"] < u["busquedas_por_persona"]:
-            return "no_empieza"
-        return "no_encuentra" if m["pct_listo"] < u["pct_listo"] else "no_entra"
+            return "no_empieza", ["pct_semanal", "busquedas_por_persona"]
+        hechas = ["pct_semanal", "busquedas_por_persona", "pct_listo"]
+        return ("no_encuentra" if m["pct_listo"] < u["pct_listo"] else "no_entra"), hechas
     if m["repite_de_semanal"] < u["repite_de_semanal"]:
-        return "no_repite"
+        return "no_repite", ["pct_semanal", "repite_de_semanal"]
     if m["pct_listo"] < u["pct_listo"]:
-        return "pide_mas"
-    return "sostenido" if m["pct_aportan"] >= u["pct_aportan"] else "no_devuelve"
+        return "pide_mas", ["pct_semanal", "repite_de_semanal", "pct_listo"]
+    hechas = ["pct_semanal", "repite_de_semanal", "pct_listo", "pct_aportan"]
+    return ("sostenido" if m["pct_aportan"] >= u["pct_aportan"] else "no_devuelve"), hechas
+
+
+def rama(m: dict, u: dict) -> str:
+    return camino(m, u)[0]
+
+
+def rangos(valores: list[float]) -> list[float]:
+    orden = sorted(valores)
+    return [sum(i + 1 for i, v in enumerate(orden) if v == x) / orden.count(x) for x in valores]
+
+
+def correlacion_de_rangos(a: list[float], b: list[float]) -> float:
+    """Spearman. Dice si ordenar los equipos por una medida los ordena también por la otra. Con seis equipos es una pista, no una prueba."""
+    ra, rb = rangos(a), rangos(b)
+    ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+    arriba = sum((x - ma) * (y - mb) for x, y in zip(ra, rb, strict=True))
+    abajo = (sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb)) ** 0.5
+    return round(arriba / abajo, 2) if abajo else 0.0
 
 
 def arbol(g: dict) -> dict:
@@ -79,12 +100,12 @@ def arbol(g: dict) -> dict:
         d = demanda[f["equipo"]]
         m = {"pct_semanal": f["pct"]["semanal"], "busquedas_por_persona": d["por_persona"], "pct_listo": d["pct_listo"],
              "repite_de_semanal": calculo.pct(f["n"]["repiten"], f["n"]["semanal"]), "pct_aportan": f["pct"]["aportan"]}
-        clave = rama(m, u)
+        clave, hechas = camino(m, u)
         nombre, lectura, accion, mirar, cambiar = RAMAS[clave]
         serie = f["serie"]
         filas.append({"equipo": f["equipo"], **m, "rama": clave, "rama_txt": nombre, "lectura": lectura, "accion": accion, "mirar": mirar,
-                      "cambiar": cambiar, "serie": serie, "cambio_4_semanas": serie[-1] - serie[-5], "mas_pedido": d["mas_pedido"]})
-    tira = max((f for f in filas if f["rama"] != "sostenido"), key=lambda f: f["busquedas_por_persona"])
+                      "cambiar": cambiar, "preguntas_hechas": hechas, "serie": serie, "cambio_4_semanas": serie[-1] - serie[-5], "mas_pedido": d["mas_pedido"]})
+    tira = max(([f for f in filas if f["rama"] != "sostenido"] or filas), key=lambda f: f["busquedas_por_persona"])
     parado = min((f for f in filas if f["equipo"] != tira["equipo"]), key=lambda f: f["pct_semanal"])
     cuenta: dict[str, int] = {}
     for f in filas:
@@ -98,26 +119,35 @@ def arbol(g: dict) -> dict:
 
 
 def hipotesis(g: dict) -> list[dict]:
-    """Cada hipótesis dice qué se vería si fuera cierta, qué la desmentiría y qué dicen hoy los datos."""
+    """Cada hipótesis dice qué se vería si fuera cierta, qué la desmentiría y qué dicen hoy los datos.
+    La regla que la da por sostenida comprueba justo lo que el texto dice que la desmentiría."""
     e, d, r, a = calculo.embudo(g), descubrir.demanda(g), calculo.recetas(g), calculo.pilotos_aumento(g)
-    formados_sin_uso = sum(1 for f in e["equipos"] if f["pct"]["formadas"] >= 90 and f["pct"]["semanal"] < 50)
+    s = g["supuestos"]
+    listo = {f["equipo"]: f["pct_listo"] for f in d["por_equipo"]}
+    formadas = [f["pct"]["formadas"] for f in e["equipos"]]
+    semanal = [f["pct"]["semanal"] for f in e["equipos"]]
+    forma_uso = correlacion_de_rangos(formadas, semanal)
+    oferta_uso = correlacion_de_rangos([listo[f["equipo"]] for f in e["equipos"]], semanal)
     filas = [
-        ("La formación ya no es el freno", "Equipos casi del todo formados que siguen sin usarla cada semana.",
-         "Que los equipos con más formación fueran también los que más la usan.",
-         f"{formados_sin_uso} de {len(e['equipos'])} equipos tienen más del 90% formado y menos del 50% de uso semanal.", formados_sin_uso >= 3),
+        ("La formación ya no es el freno", "Casi todos formados, menos de la mitad usándola, y que ordenar los equipos por formación diga poco de quién la usa.",
+         "Que los equipos con más formación fueran con claridad los que más la usan.",
+         f"El {es(e['pct_total']['formadas'])}% está formado y el {es(e['pct_total']['semanal'])}% la usa cada semana. "
+         f"La relación entre el orden por formación y el orden por uso es de {es(forma_uso, 2)}, en una escala de -1 a 1.", forma_uso < s["correlacion_clara"]),
         ("Los equipos buscan hacer mejor su trabajo más que ahorrarse tiempo", "Más de la mitad de las búsquedas son para aumentar.",
          "Que menos de la mitad de las búsquedas fueran para aumentar.",
-         f"El {es(d['pct_aumenta'])}% de {es(d['sesiones'])} búsquedas era para hacer mejor un trabajo.", d["pct_aumenta"] > 50),
-        ("Lo que frena es no encontrar un caso propio que se pueda usar hoy", "Una parte grande de las búsquedas termina sin nada que usar.",
-         "Que casi todas las búsquedas encontraran receta y el uso siguiera sin subir.",
-         f"El {es(d['pct_sin_salida'])}% de las búsquedas no encontró algo que usar.", d["pct_sin_salida"] >= 20),
+         f"En {es(d['sesiones'])} búsquedas, el {es(d['pct_aumenta'])}% buscaba hacer mejor un trabajo.", d["pct_aumenta"] > 50),
+        ("Lo que frena es no encontrar un caso propio que se pueda usar hoy", "Muchas búsquedas sin nada que usar, y más uso en los equipos que más encuentran.",
+         "Que los equipos que más encuentran no fueran los que más la usan.",
+         f"El {es(d['pct_sin_salida'])}% de las búsquedas no encontró algo que usar. "
+         f"La relación entre encontrar y usar, equipo a equipo, es de {es(oferta_uso, 2)} en la misma escala.",
+         d["pct_sin_salida"] >= 20 and oferta_uso > 0),
         ("Una receta vale más cuando la usa otro equipo", "Una parte grande de los usos ocurre fuera del equipo que la mantiene.",
          "Que menos de una cuarta parte de los usos saliera del equipo que la creó.",
          f"El {es(r['permeabilidad_pct'])}% de los usos ocurre fuera del equipo que mantiene la receta.", r["permeabilidad_pct"] >= 25),
         ("En lo que aumenta, el criterio sigue siendo de la persona", "La persona cambia su trabajo unas veces sí y otras no.",
          "Que casi nunca cambiara nada, o que lo cambiara siempre.",
          f"En los pilotos que se escalan, la persona cambió su trabajo en {es(a['cambio_escalar'])} de {es(a['pares_escalar'])} ocasiones, "
-         f"el {es(a['cambio_escalar_pct'])}%.", g["supuestos"]["criterio_bajo"] * 100 <= a["cambio_escalar_pct"] <= g["supuestos"]["criterio_alto"] * 100),
+         f"el {es(a['cambio_escalar_pct'])}%.", s["criterio_bajo"] * 100 <= a["cambio_escalar_pct"] <= s["criterio_alto"] * 100),
     ]
     return [{"hipotesis": h, "veriamos": v, "desmiente": x, "hoy": hoy, "se_sostiene": bool(ok)} for h, v, x, hoy, ok in filas]
 

@@ -8,6 +8,7 @@ verbos: comprueba
 palabras: afirmaciones, referencias, material, sanitario, médico, legal, revisión, borrador
 recibe: borrador, referencias_aprobadas
 entrega: afirmaciones_marcadas
+piloto: A6
 toca: interno
 firma: La revisión médico-legal, que sigue siendo obligatoria
 paso: comprueba cada afirmación contra las referencias aprobadas

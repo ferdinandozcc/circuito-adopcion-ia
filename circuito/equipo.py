@@ -101,7 +101,7 @@ def _resultado(r: dict) -> str:
     if r["cadena"]:
         pasos = "".join(
             f'<li class="{"auto" if p["tipo"] == "automatiza" else "aum"}">{etq(p["tipo"], True)}<b>{h(p["nombre"])}</b><code>{h(p["llamada"])}</code>'
-            f'<small>La mantiene {h(p["mantiene"])}. {"Publicada" if p["estado"] == "publicada" else "En piloto"}.</small>'
+            f'<small>La mantiene {h(p["mantiene"])}. {h(p["estado"].capitalize())}.</small>'
             f'<small>Entrega {h(descubrir.COSAS[p["entrega"]])}.</small></li>' for p in r["cadena"])
         notas = []
         if r["mezcla"]:
@@ -136,7 +136,8 @@ def descubre(g: dict) -> str:
     quiero = "".join(f'<button type="button" class="vb" data-t="{t["id"]}" data-res="{t["id"]}-{v}">{h(verbos[v]["quiero"])}</button>'
                      for t in g["tareas"] for v in t["verbos"])
     indice = {"tareas": [{"id": t["id"], "eq": _slug(t["equipo"]), "nombre": t["trabajo"], "v": t["verbos"],
-                          "r": sorted(descubrir.raices(t["trabajo"] + " " + t["palabras"]))} for t in g["tareas"]],
+                          "r": sorted(descubrir.raices(t["trabajo"] + " " + t["palabras"]))}
+                         for t in sorted(g["tareas"], key=lambda t: int(t["id"][1:]))],
               "verbos": [{"v": v["verbo"], "r": sorted(descubrir.raices(" ".join(v["palabras"])))} for v in verbos.values()]}
     return f"""<section id="descubre" class="tab" data-modo="equipo">
 <h2>Descubre tu caso</h2>
@@ -171,7 +172,7 @@ def biblioteca(g: dict) -> str:
         for r in lista:
             recibe = " y ".join(" o ".join(descubrir.COSAS[a] for a in grupo) for grupo in r["recibe"])
             uso = (f"{es(usos[r['id']]['usos_mes'])} usos al mes, {es(usos[r['id']]['usos_fuera_mes'])} en otros equipos" if r["id"] in usos
-                   else "En piloto, todavía sin publicar")
+                   else ("En piloto, todavía sin publicar" if r["estado"] == "en piloto" else "Propuesta, todavía sin medir"))
             tarjetas.append(f"""<div class="rec {'auto' if r['tipo'] == 'automatiza' else 'aum'}">{etq(r['tipo'])}<b>{h(r['nombre'])}</b><code>{h(r['llamada'])}</code>
 <p>{h(r['hace'])}</p><small><b>Recibe</b> {h(recibe)}. <b>Entrega</b> {h(descubrir.COSAS[r['entrega']])}.</small>
 <small><b>Responde a</b> {h(', '.join(r['verbos']))}. <b>La mantiene</b> {h(r['mantiene'])}.</small><small>{uso}.</small></div>""")

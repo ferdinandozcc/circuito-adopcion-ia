@@ -110,22 +110,25 @@ def pilotos(g: dict) -> dict:
                       "correcciones_pct": round(100 * correcciones, 1), "corregidas": p["corregidas"],
                       "decision": decision, "motivo": motivo, "usos_mes": p["usos_mes"],
                       "horas_mes": round(horas, 1), "coste_mes_eur": round(coste, 2),
-                      "valor_bruto_mes_eur": round(horas * s["coste_hora_eur"]),
-                      "valor_mes_eur": round(horas * s["coste_hora_eur"] * s["realizacion"] - coste),
+                      # el valor sale de las horas ya redondeadas, para que la cuenta que se enseña se pueda repetir a mano
+                      "valor_bruto_mes_eur": round(round(horas, 1) * s["coste_hora_eur"]),
+                      "valor_mes_eur": round(round(horas, 1) * s["coste_hora_eur"] * s["realizacion"] - coste),
                       "coste_por_hora_ahorrada_eur": round(coste / horas, 2) if horas > 0 else None,
                       "revisor": p["revisor"], "dato_permitido": p["dato_permitido"]})
     cuenta: dict[str, int] = {}
     for f in filas:
         cuenta[f["decision"]] = cuenta.get(f["decision"], 0) + 1
     escalar = [f for f in filas if f["decision"] == "Escalar"]
+    horas = round(sum(f["horas_mes"] for f in escalar), 1)
+    usos = round(sum(f["coste_mes_eur"] for f in escalar), 2)
+    mantenimiento = round(len(escalar) * s["mantenimiento_horas_mes"] * s["coste_hora_eur"])
+    bruto = round(horas * s["coste_hora_eur"])
     return {"pilotos": filas, "cuenta": cuenta, "liston_reduccion_pct": round(100 * s["liston_reduccion"]),
             "liston_correcciones_pct": round(100 * s["liston_correcciones"]), "minimo": s["minimo_mediciones"],
-            "coste_hora_eur": s["coste_hora_eur"], "horas_mes_escalar": round(sum(f["horas_mes"] for f in escalar), 1),
-            "realizacion_pct": round(100 * s["realizacion"]), "mantenimiento_horas_mes": s["mantenimiento_horas_mes"],
-            "valor_bruto_mes_escalar_eur": sum(f["valor_bruto_mes_eur"] for f in escalar),
-            "mantenimiento_mes_eur": round(len(escalar) * s["mantenimiento_horas_mes"] * s["coste_hora_eur"]),
-            "valor_mes_escalar_eur": sum(f["valor_mes_eur"] for f in escalar)
-            - round(len(escalar) * s["mantenimiento_horas_mes"] * s["coste_hora_eur"])}
+            "coste_hora_eur": s["coste_hora_eur"], "horas_mes_escalar": horas, "realizacion_pct": round(100 * s["realizacion"]),
+            "mantenimiento_horas_mes": s["mantenimiento_horas_mes"], "valor_bruto_mes_escalar_eur": bruto,
+            "coste_usos_mes_escalar_eur": usos, "mantenimiento_mes_eur": mantenimiento,
+            "valor_mes_escalar_eur": round(bruto * s["realizacion"] - usos - mantenimiento)}
 
 
 def azar(pares: int, preferidas: int) -> float:
@@ -154,11 +157,13 @@ def decidir_aumento(p: dict, s: dict) -> tuple[str, str]:
         return "Arreglar", "Se prefiere a ciegas, pero vuelve más veces de fuera."
     if p["min_despues"] > p["min_antes"] * (1 + s["aumento_tiempo_maximo"]):
         return "Arreglar", "El trabajo sale mejor, pero cuesta demasiado tiempo más."
-    return "Escalar", "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+    return "Escalar", "Se prefiere a ciegas, no vuelve más veces de fuera y no cuesta mucho más tiempo."
 
 
 def criterio(cambio: int, pares: int, s: dict) -> tuple[str, str]:
     """Cuántas veces la persona cambió su trabajo después de usar la receta. No es un listón, es un aviso."""
+    if not pares:
+        return "Aviso", "Todavía no hay comparaciones."
     parte = cambio / pares
     if parte < s["criterio_bajo"]:
         return "Aviso", "Casi nunca cambia nada. O no aporta, o se acepta sin mirar."

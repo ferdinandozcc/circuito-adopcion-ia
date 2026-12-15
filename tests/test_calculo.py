@@ -20,10 +20,22 @@ def test_el_embudo_no_sube_de_una_etapa_a_la_siguiente():
         assert valores == sorted(valores, reverse=True), f["equipo"]
 
 
+def _claves(x: object) -> set[str]:
+    if isinstance(x, dict):
+        return set(x) | set().union(*(_claves(v) for v in x.values())) if x else set()
+    if isinstance(x, list):
+        return set().union(*(_claves(v) for v in x)) if x else set()
+    return set()
+
+
 def test_no_hay_ninguna_cifra_por_persona():
+    """Ningún campo de los datos identifica a alguien. `personas` es un recuento y los nombres de equipo son las únicas etiquetas."""
     texto = (RAIZ / "datos" / "grupo.json").read_text(encoding="utf-8")
-    for campo in ('"persona"', '"nombre_persona"', '"empleado"', '"usuario"', '"email"'):
-        assert campo not in texto
+    prohibido = ("persona_", "nombre_", "empleado", "usuario", "autor", "email", "correo", "dni", "apellido")
+    equipos = {e["nombre"] for e in G["equipos"]}
+    for clave in _claves(G) - equipos:
+        assert clave != "persona" and not any(p in clave.lower() for p in prohibido), clave
+    assert "@" not in texto
 
 
 @pytest.mark.parametrize(("reduccion", "correcciones", "n", "revisor", "dato", "esperado"), [

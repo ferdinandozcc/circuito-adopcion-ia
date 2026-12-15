@@ -2,12 +2,13 @@
 id: R14
 nombre: De la medición al plan
 tipo: aumenta
-estado: en piloto
+estado: propuesta
 mantiene: Datos y medición
 verbos: traduce
 palabras: convertir, resultado, medición, cambios, plan, ajustes, medios
 recibe: resultado
 entrega: ajustes_para_medios
+piloto: ninguno
 toca: cliente
 firma: Quien lleva el plan de medios
 paso: traduce el resultado a cambios concretos del plan, sin jerga

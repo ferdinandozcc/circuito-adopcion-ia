@@ -63,12 +63,13 @@ def test_la_frase_nombra_cada_receta_de_la_cadena_y_lo_que_decide_la_persona():
     for r in RES.values():
         if r["cadena"]:
             assert all(p["llamada"] in r["frase"] for p in r["cadena"])
-            assert "Lo que decido yo" in r["frase"]
+            assert "Lo que queda en mis manos" in r["frase"] and ":" not in r["frase"]
 
 
 @pytest.mark.parametrize(("ident", "paso"), [
     ("T02-prepara", "Puedes usarla hoy"), ("T01-cuestiona", "Súmate al piloto"), ("T04-comprueba", "Espera al entorno del cliente"),
     ("T12-prepara", "Se probó y se paró"), ("T10-prepara", "Proponlo como piloto"), ("T24-prepara", "Ya hay un piloto"),
+    ("T27-comprueba", "Proponlo como piloto"),
 ])
 def test_el_siguiente_paso(ident, paso):
     assert RES[ident]["paso"] == paso
@@ -122,6 +123,44 @@ def test_lo_que_alguien_escribe_llega_a_un_trabajo_y_un_verbo(texto, esperado):
 
 def test_lo_que_no_se_parece_a_nada_no_se_inventa():
     assert descubrir.entender("comprar un coche", G) is None
+
+
+def test_el_piloto_que_se_ensena_es_el_de_la_receta_que_responde_al_verbo():
+    assert RES["T02-prepara"]["piloto"]["id"] == "P1" and RES["T02-interpreta"]["piloto"]["id"] == "A2"
+    assert RES["T13-cuestiona"]["piloto"]["id"] == "A1" and RES["T13-anticipa"]["piloto"]["id"] == "A4"
+    assert RES["T01-cuestiona"]["piloto"]["id"] == "A5"   # la cadena espera a la receta que sigue en piloto, no a la última
+    assert RES["T28-traduce"]["piloto"] is None           # una receta propuesta no tiene piloto que enseñar
+    for r in RES.values():  # lo que aumenta nunca enseña un piloto medido en horas
+        if r["tipo"] == "aumenta" and r["piloto"]:
+            assert r["piloto"]["id"].startswith("A"), r["id"]
+
+
+def test_el_piloto_de_cada_carpeta_coincide_con_los_datos():
+    carpeta = {r["id"]: r for r in RECETAS}
+    for r in G["recetas"]:
+        assert carpeta[r["id"]]["piloto"] == r["piloto"]
+    for p in G["pilotos_aumento"]:
+        assert p["receta"] is None or carpeta[p["receta"]]["piloto"] == p["id"]
+    assert {r["estado"] for r in RECETAS} == {"publicada", "en piloto", "propuesta"}
+    assert all(r["piloto"] is None for r in RECETAS if r["estado"] == "propuesta")
+
+
+def test_la_pagina_y_el_codigo_desempatan_igual():
+    """La página recorre los trabajos en el orden en que los recibe y se queda con el primero de los empatados.
+    El código hace lo mismo con los trabajos ordenados por número. Si el índice de la página va en ese orden, coinciden."""
+    import json
+    import re
+    html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
+    indice = json.loads(re.search(r"window\.DESC=(\{.*?\});</script>", html, flags=re.S).group(1))
+    numeros = [int(t["id"][1:]) for t in indice["tareas"]]
+    assert numeros == sorted(numeros) and len(numeros) == len(G["tareas"])
+    assert [v["v"] for v in indice["verbos"]] == [v["verbo"] for v in descubrir.leer_verbos()]
+    assert descubrir.entender("estudio", G)[0] == next(t["id"] for t in indice["tareas"] if "estudi" in t["r"])
+
+
+def test_el_relleno_prefiere_una_receta_afin_al_trabajo():
+    assert [p["id"] for p in RES["T01-cuestiona"]["cadena"]][1] == "R11"   # presupuesto, no la de propuestas de nuevo negocio
+    assert [p["id"] for p in RES["T29-cuestiona"]["cadena"]][0] == "R15"
 
 
 def test_la_pagina_lleva_las_mismas_raices_que_usa_el_codigo():

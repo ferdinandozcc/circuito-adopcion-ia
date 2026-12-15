@@ -25,6 +25,7 @@ Casi todo lo que se publica sobre adopción de IA cuenta horas ahorradas. Eso mi
 | Qué es | Automatizar. El trabajo sale hecho y la persona lo revisa | Aumentar. El trabajo lo hace la persona y sale mejor |
 | Para qué trabajo | El que se repite y termina en un documento | El que termina en una recomendación, una decisión o una idea |
 | Ejemplo | El informe semanal de retorno por canal | Cuestionar una recomendación antes de presentarla |
+| Quién responde | Quien firma el documento | Quien toma la decisión. La receta no decide |
 | Cómo se mide | Tiempo ahorrado y veces que se corrige | Comparación a ciegas y vueltas de revisión. Nunca horas |
 | Qué pide el listón | Un 30% menos de tiempo, como mucho un 15% corregido, diez mediciones | Diez comparaciones de entregas seguidas, que dos personas coincidan, que la preferencia no sea azar, que no vuelva más veces del cliente y que no cueste más de un 25% de tiempo añadido |
 
@@ -42,14 +43,14 @@ Una valoración a ojo no sirve, porque quien valora sabe qué versión usó la r
 
 En los datos de la demo hay nueve pilotos de este tipo. Cuatro se escalan. Uno se arregla porque mejora el trabajo y cuesta demasiado tiempo, y otro porque quienes comparan no coinciden. Uno sigue midiendo, uno se para tras 21 comparaciones sin distinguirse y uno espera porque sus trabajos se eligieron a mano. En los que se escalan se prefirió la versión con receta en 47 de 56 comparaciones y la persona cambió su trabajo el 51,8% de las veces.
 
-**Lo que esta medida no resuelve.** Quien compara sigue siendo una persona con su criterio. La comparación a ciegas quita el sesgo de saber cuál es cuál, no el de sus gustos. Las vueltas del cliente dependen también del cliente. Catorce comparaciones son pocas y no son del todo independientes si las hace el mismo equipo. La medida sirve para decidir si se escala una receta, no para ponerle precio. Por eso lo que aumenta no lleva euros en ninguna pantalla.
+**Lo que esta medida no resuelve.** Quien compara sigue siendo una persona con su criterio. Las comparaciones que repite la segunda persona tienen que ser seguidas o al azar, porque si se eligen las fáciles el acuerdo sale inflado. La comparación a ciegas quita el sesgo de saber cuál es cuál, no el de sus gustos. Las vueltas del cliente dependen también del cliente. Catorce comparaciones son pocas y no son del todo independientes si las hace el mismo equipo. La medida sirve para decidir si se escala una receta, no para ponerle precio. Por eso lo que aumenta no lleva euros en ninguna pantalla.
 
 ### Las dos cuentas
 
 | | ↻ Lo hace por ti | ↗ Lo haces mejor |
 |---|---|---|
 | Qué se cuenta | Horas ahorradas, a la mitad, menos el coste de cada uso y el mantenimiento | Preferencia a ciegas, veces que la persona cambió su trabajo, vueltas del cliente y coste por entrega |
-| En la demo | 125,1 horas al mes son 4.752 € brutos y 2.108 € netos | 47 de 56, el 51,8%, 66,4 vueltas menos al mes |
+| En la demo | 88,9 horas al mes a 38 € son 3.378 € brutos y 1.428 € netos | 47 de 56, el 51,8%, 48,4 vueltas menos al mes |
 | Por qué | Una hora ahorrada no es una hora facturada | Un trabajo mejor no se multiplica por un precio hora |
 
 ## Si tienes cinco minutos
@@ -70,9 +71,9 @@ El recorrido completo añade la búsqueda con tus palabras, la guía de verbos y
 
 Esta parte es cómo arrancaría yo un trabajo así. No es un plan cerrado, es una estructura para decidir cada semana con datos.
 
-**Cinco hipótesis, cada una con lo que la desmentiría.** Con los datos de la demo cuatro se sostienen y una queda en duda. La que queda en duda es que la formación ya no sea el freno, porque solo dos de los seis equipos están casi del todo formados y usan poco la herramienta.
+**Cinco hipótesis, cada una con lo que la desmentiría.** La regla que da por buena cada hipótesis comprueba justo lo que el texto dice que la desmentiría. Con los datos de la demo cuatro se sostienen y una queda en duda. La que queda en duda es que el freno sea no encontrar un caso propio, porque los equipos que más encuentran no son los que más la usan. Eso cambia por dónde empezaría a mirar. Con seis equipos, la relación entre dos medidas es una pista y no una prueba.
 
-**Un árbol de cinco preguntas, equipo por equipo.** La primera pregunta que un equipo no pasa dice dónde está y qué hacer.
+**Un árbol de decisión, equipo por equipo.** No a todos se les pregunta lo mismo. A un equipo que usa poco se le mira si busca y si encuentra. A uno que ya la usa cada semana, si repite, si le falta oferta y si aporta. La primera pregunta de su camino que no pasa dice dónde está y qué hacer.
 
 | Lo que se ve en el equipo | Dónde está | Qué haría |
 |---|---|---|
@@ -82,6 +83,7 @@ Esta parte es cómo arrancaría yo un trabajo así. No es un plan cerrado, es un
 | La usa y no repite | Prueba y lo deja | Sentarse con quien la dejó y arreglar el atasco |
 | Repite y le falta oferta | Usa lo que hay y pide más | Darle la cola y que pilote lo primero |
 | Repite, encuentra y no aporta | Usa y no devuelve | Pedirle una corrección concreta |
+| Repite, encuentra y aporta | Sostenido | Que enseñe cómo lo hace a un equipo que no ha empezado |
 
 Cada rama dice también qué medida se mira cada semana y cuándo se cambia de plan. Los umbrales están en `datos/grupo.json` y son supuestos.
 
@@ -139,7 +141,7 @@ La receta de retorno por canal tiene tres versiones que se pueden ejecutar. La p
 |---|---|---|
 | Turnos del modelo | 24 | 3 |
 | Herramientas que carga | 44 | 2 |
-| Texto que lee, en tokens estimados | 279.098 | 1.307 |
+| Texto que lee, en tokens estimados | 279.098 | 1.306 |
 | Filas que pasan por el modelo | 330 | 3 |
 | Quién hace la suma | El modelo | El programa |
 
@@ -147,6 +149,8 @@ La receta de retorno por canal tiene tres versiones que se pueden ejecutar. La p
 
 - Aquí no se llama a ningún modelo. Se mide el texto que un modelo tendría que leer y escribir en cada modo.
 - Los tokens se estiman a cuatro caracteres por token. Es una aproximación.
+- El modo una a una supone una herramienta por turno, sin llamadas en paralelo. Es el caso más lento, y un modelo que agrupe llamadas quedaría en medio.
+- El tiempo del programa cuenta cada espera a una fuente, y un bloque en paralelo como una sola.
 - Los precios y los tiempos son supuestos declarados en `SUPUESTOS`, en el mismo fichero.
 - La diferencia se debe sobre todo a que el modo una a una relee el contexto en cada turno. Con caché de contexto el coste se acerca. Los turnos y el tiempo no.
 - El programa de ejemplo está escrito a mano y hace de lo que escribiría el agente.
@@ -173,7 +177,7 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta docs/index.html y docs/hechos.json
-python -m pytest -q            # 110 pruebas
+python -m pytest -q            # 127 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```
@@ -198,7 +202,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 
 ## Reglas que el código hace cumplir
 
-- **Los números los calcula el código.** La página del comité falla si cita una cifra que no está en los hechos.
+- **Los números los calcula el código.** La página del comité falla si cita una cifra que no está en los hechos. La comprobación detecta cifras sin respaldo. No detecta una cifra buena puesta en la frase equivocada.
 - **Ninguna cifra por persona.** Todo se mide por equipo, las búsquedas no guardan quién buscó y dos pruebas lo vigilan.
 - **El listón no se toca después.** La decisión de cada piloto sale de una función con sus casos de prueba, una por tipo.
 - **Una receta que aumenta no suma horas ni lleva euros.** Dos pruebas.
@@ -206,7 +210,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 - **Una cadena corre con el dato más delicado que toca.** Otra prueba.
 - **En una cadena, cada receta tiene lo que necesita antes de empezar.** Otra prueba.
 - **Un dato personal de cliente no corre en el portal del grupo,** aunque haya receta.
-- **El programa solo ve las fuentes.** No puede importar módulos ni abrir ficheros.
+- **El programa de la receta corre sin `import` y sin `open`.** Eso impide los descuidos, no los ataques. Un programa escrito por un agente tendría que correr en un contenedor o en un entorno aislado.
 
 ## Summary in English
 
@@ -238,6 +242,7 @@ Ideas que encajan y no están hechas.
 - No se conecta a ninguna plataforma publicitaria ni a ningún portal de IA.
 - No hay modelo en ninguna parte. La comparación mide texto, no calidad de respuesta.
 - La encuesta de barreras admite una sola respuesta por persona. Una real pediría ordenar varias.
+- Las cifras de los pilotos están puestas para que se vean todos los casos, incluidos los que salen mal. No son resultados de nadie.
 - Los trabajos de cada equipo son verosímiles, no reales. En una empresa de verdad saldrían de una semana sentado con cada equipo.
 - Descubrir un caso solo conoce los trabajos y las palabras que tiene escritos. Lo que no se parece a nada se registra y no se contesta.
 - El ahorro de tiempo de un piloto no se contrasta con un grupo que no lo usa. Con pocas mediciones puede ser ruido, y por eso hay un mínimo.

@@ -78,9 +78,19 @@ def test_una_receta_que_aumenta_no_suma_horas():
     assert r["usos_fuera_mes"] == sum(a["usos_recibidos"] for a in r["aportacion"])
 
 
-def test_el_valor_neto_descuenta_las_horas_que_no_se_convierten_y_el_mantenimiento():
+def test_la_cuenta_del_valor_se_puede_repetir_a_mano_con_las_cifras_que_se_ensenan():
     p = calculo.pilotos(G)
+    assert p["valor_bruto_mes_escalar_eur"] == round(p["horas_mes_escalar"] * p["coste_hora_eur"])
+    neto = p["valor_bruto_mes_escalar_eur"] * S["realizacion"] - p["coste_usos_mes_escalar_eur"] - p["mantenimiento_mes_eur"]
+    assert p["valor_mes_escalar_eur"] == round(neto)
     assert p["valor_mes_escalar_eur"] < p["valor_bruto_mes_escalar_eur"] * S["realizacion"]
-    escalar = [f for f in p["pilotos"] if f["decision"] == "Escalar"]
-    esperado = sum(f["valor_mes_eur"] for f in escalar) - p["mantenimiento_mes_eur"]
-    assert p["valor_mes_escalar_eur"] == esperado
+
+
+def test_el_comite_no_pone_euros_a_lo_que_aumenta():
+    from circuito import comite
+    punto = dict(comite.redactar(comite.hechos(G)))["Escalar, porque el trabajo sale mejor"]
+    assert "euro" not in punto and "€" not in punto
+
+
+def test_sin_comparaciones_el_criterio_avisa_y_no_falla():
+    assert calculo.criterio(0, 0, S)[0] == "Aviso"

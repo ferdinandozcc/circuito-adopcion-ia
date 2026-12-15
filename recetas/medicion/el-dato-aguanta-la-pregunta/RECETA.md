@@ -2,12 +2,13 @@
 id: R13
 nombre: El dato aguanta la pregunta
 tipo: aumenta
-estado: en piloto
+estado: propuesta
 mantiene: Datos y medición
 verbos: comprueba
 palabras: datos, sirven, medir, fundamento, modelo, medición
 recibe: datos_de_campaña
 entrega: lectura_de_datos
+piloto: ninguno
 toca: cliente
 firma: Quien propone la medición
 paso: comprueba si estos datos pueden contestar la pregunta antes de medir nada

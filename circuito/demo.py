@@ -29,7 +29,7 @@ ENCUESTA = {  # respuestas por equipo, en el orden de BARRERAS
 PILOTOS = [  # id, equipo, tarea, media antes, media después, n después, corregidas, coste €, ejecuciones al mes, revisor, dato permitido
     ("P1", "Datos y medición", "Informe semanal de retorno por canal", 95, 31, 14, 1, 0.42, 36, True, True),
     ("P2", "Medios", "Primer borrador de un plan de medios", 180, 108, 12, 2, 0.95, 22, True, True),
-    ("P3", "Cuentas", "Acta y acciones de una reunión con cliente", 35, 9, 20, 1, 0.08, 140, True, True),
+    ("P3", "Cuentas", "Acta y acciones de una reunión con cliente", 35, 14, 20, 1, 0.08, 70, True, True),
     ("P4", "Creatividad", "Versiones de una pieza para cinco formatos", 120, 101, 13, 1, 1.60, 30, True, True),
     ("P5", "Estrategia", "Resumen de investigación para un briefing", 150, 72, 6, 0, 0.55, 12, True, True),
     ("P6", "Salud", "Borrador de material para profesional sanitario", 200, 92, 11, 1, 0.70, 16, False, True),
@@ -40,7 +40,7 @@ PILOTOS = [  # id, equipo, tarea, media antes, media después, n después, corre
 RECETAS = [  # id, nombre, tipo, equipo dueño, piloto de origen, minutos ahorrados por uso, usos al mes por equipo, revisadas, corregidas
     ("R1", "Retorno por canal", "automatiza", "Datos y medición", "P1", None, {"Datos y medición": 36, "Medios": 24, "Cuentas": 11}, 71, 4),
     ("R2", "Acta y acciones de reunión", "automatiza", "Cuentas", "P3", None,
-     {"Cuentas": 140, "Medios": 85, "Estrategia": 30, "Creatividad": 22, "Datos y medición": 18}, 120, 6),
+     {"Cuentas": 70, "Medios": 44, "Estrategia": 18, "Creatividad": 12, "Datos y medición": 10}, 120, 6),
     ("R3", "Control de calidad del plan", "automatiza", "Medios", "P8", None, {"Medios": 60, "Cuentas": 14}, 60, 3),
     ("R4", "Resumen de competencia", "automatiza", "Estrategia", None, 55, {"Estrategia": 14, "Creatividad": 9, "Cuentas": 12}, 30, 4),
     ("R5", "Glosario del cliente", "automatiza", "Cuentas", None, 12, {"Cuentas": 40, "Medios": 31, "Creatividad": 17, "Datos y medición": 9}, 40, 1),
@@ -61,9 +61,9 @@ PILOTOS_AUMENTO = [
     ("A1", "Estrategia", "Cuestionar una recomendación antes de presentarla", "R7", 14, 11, True, 6, 5, "del cliente", 2.4, 1.6, 1.2, 1.5, 150, 165, 5, 14, True, 0.60),
     ("A2", "Datos y medición", "Leer un resultado de medición con quien decide", "R8", 12, 10, True, 5, 4, "del cliente", 1.9, 1.3, 1.0, 1.0, 90, 95, 4, 10, True, 0.35),
     ("A3", "Creatividad", "Abrir territorios antes de elegir una idea", "R9", 15, 13, True, 6, 5, "del cliente", 2.8, 2.0, 1.5, 1.3, 180, 170, 9, 14, True, 0.50),
-    ("A4", "Cuentas", "Anticipar las preguntas del cliente antes de la reunión", "R10", 16, 13, True, 6, 5, "del cliente", 2.1, 1.5, 0.6, 0.7, 40, 70, 7, 12, True, 0.30),
+    ("A4", "Cuentas", "Anticipar las preguntas del cliente antes de la reunión", "R10", 16, 13, True, 6, 5, "del cliente", 2.1, 1.5, 0.6, 0.7, 40, 55, 7, 12, True, 0.30),
     ("A5", "Medios", "Comparar tres repartos de presupuesto", "R11", 8, 6, True, 3, 3, "del cliente", 2.2, 1.7, 1.1, 1.2, 240, 260, 3, 6, True, 0.80),
-    ("A6", "Salud", "Comprobar afirmaciones antes de la revisión médico-legal", "R12", 15, 13, True, 6, 6, "de la revisión médico-legal", 3.1, 1.2, 1.0, 0.8, 60, 50, 11, 20, True, 0.45),
+    ("A6", "Salud", "Comprobar afirmaciones antes de la revisión médico-legal", "R12", 15, 13, True, 6, 6, "de la revisión médico-legal", 3.1, 2.1, 1.0, 0.8, 60, 50, 11, 20, True, 0.45),
     ("A7", "Datos y medición", "Elegir el método para medir una campaña", None, 21, 11, True, 8, 6, "del cliente", 1.4, 1.4, 0.9, 0.9, 180, 200, 2, 4, True, 0.40),
     ("A8", "Creatividad", "Elegir entre dos conceptos con criterios de marca", None, 14, 11, True, 6, 3, "del cliente", 2.0, 1.6, 1.4, 1.4, 90, 95, 6, 8, True, 0.35),
     ("A9", "Cuentas", "Preparar el argumentario de una renovación", None, 12, 12, False, 5, 5, "del cliente", 1.8, 1.0, 0.8, 0.8, 120, 110, 0, 5, True, 0.40),
@@ -136,7 +136,7 @@ TAREAS = [
      ["prepara"], "resumen investigación briefing estudios", "P5", "escribir un briefing con base"),
     ("T18", "Estrategia", "Informe de marca con datos de panel", "decisión", "cliente", True, 6, 170, ["resultado"],
      ["interpreta"], "informe marca panel resultado", "A2", "decidir dónde invertir en marca"),
-    ("T19", "Cuentas", "Acta y acciones de una reunión", "documento", "interno", True, 140, 35, ["notas_de_reunion"],
+    ("T19", "Cuentas", "Acta y acciones de una reunión", "documento", "interno", True, 70, 35, ["notas_de_reunion"],
      ["prepara"], "acta acciones reunión notas", "P3", "que cada uno sepa qué le toca"),
     ("T20", "Cuentas", "Preparar una reunión difícil con el cliente", "decisión", "interno", True, 12, 40, ["material_de_la_reunion"],
      ["anticipa"], "preparar reunión difícil cliente preguntas", "A4", "llegar con las respuestas pensadas"),
@@ -149,8 +149,10 @@ TAREAS = [
      "que la revisión no devuelva el material"),
     ("T24", "Salud", "Borrador de material para profesional sanitario", "documento", "interno", True, 16, 200, ["referencias_aprobadas"],
      ["prepara"], "borrador material profesional sanitario", "P6", "tener un primer borrador"),
-    ("T25", "Salud", "Respuesta a encuestas de pacientes", "documento", "cliente_personal", False, 10, 180, ["respuestas_de_encuesta"],
-     ["prepara"], "respuesta encuestas pacientes", None, "entender qué dicen los pacientes"),
+    ("T25", "Salud", "Analizar las respuestas de una encuesta a pacientes", "documento", "cliente_personal", False, 10, 180, ["respuestas_de_encuesta"],
+     ["prepara"], "analizar respuestas encuesta pacientes", None, "entender qué dicen los pacientes"),
+    ("T26", "Salud", "Explicar un estudio a un equipo no médico", "decisión", "interno", True, 6, 90, ["resultado"],
+     ["explica"], "explicar estudio equipo médico resultado", "A2", "que el equipo entienda el estudio"),
     ("T27", "Datos y medición", "Decidir si los datos de un cliente sirven para medir", "decisión", "cliente", True, 5, 120, ["datos_de_campaña"],
      ["comprueba"], "datos sirven medir cliente fundamento modelo", None, "no prometer una medición que los datos no aguantan"),
     ("T28", "Medios", "Convertir un resultado de medición en cambios del plan", "decisión", "cliente", True, 6, 120, ["datos_de_campaña"],
@@ -158,8 +160,6 @@ TAREAS = [
     ("T29", "Cuentas", "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio", "decisión", "cliente", True, 4, 180,
      ["briefing_del_concurso"], ["compara", "cuestiona"], "capacidades propuesta nuevo negocio concurso alcance", None,
      "proponer al cliente solo lo que se puede cumplir"),
-    ("T26", "Salud", "Explicar un estudio a un equipo no médico", "decisión", "publico", True, 6, 90, ["resultado"],
-     ["explica"], "explicar estudio equipo médico resultado", "A2", "que el equipo entienda el estudio"),
 ]
 
 VERSIONES_R1 = [
@@ -170,16 +170,16 @@ VERSIONES_R1 = [
      "cambio": "Deja fuera la semana en curso. El cliente todavía no ha cerrado sus cifras y cambiaban de un día a otro."},
 ]
 
-CASOS = [  # caso, equipo, clase de dato, el contrato permite el portal del grupo, horas al mes en juego
-    ("Informe de retorno por canal", "Datos y medición", "cliente", True, 38),
-    ("Acta y acciones de reunión", "Cuentas", "interno", True, 61),
-    ("Control de calidad del plan", "Medios", "cliente", True, 26),
-    ("Resumen de competencia", "Estrategia", "publico", True, 12),
+CASOS = [  # caso, equipo, clase de dato, el contrato permite el portal del grupo, horas de trabajo al mes que ocupa hoy
+    ("Informe de retorno por canal", "Datos y medición", "cliente", True, 57),
+    ("Acta y acciones de reunión", "Cuentas", "interno", True, 41),
+    ("Control de calidad del plan", "Medios", "cliente", True, 45),
+    ("Resumen de competencia", "Estrategia", "publico", True, 13),
     ("Cruce de ventas en tienda con inversión", "Datos y medición", "cliente", False, 44),
     ("Segmentos a partir del CRM del cliente", "Datos y medición", "cliente_personal", False, 52),
-    ("Respuesta a encuestas de pacientes", "Salud", "cliente_personal", False, 30),
-    ("Plan de medios con precios negociados", "Medios", "cliente", False, 35),
-    ("Versiones de una pieza", "Creatividad", "interno", True, 9),
+    ("Análisis de encuestas a pacientes", "Salud", "cliente_personal", False, 30),
+    ("Plan de medios con precios negociados", "Medios", "cliente", False, 36),
+    ("Versiones de una pieza", "Creatividad", "interno", True, 60),
     ("Informe de marca con datos de panel", "Estrategia", "cliente", True, 17),
 ]
 
@@ -248,7 +248,7 @@ def generar() -> dict:
                       "minimo_mediciones": 10, "entorno_cliente_disponible": False,
                       "aumento_minimo_pares": 10, "aumento_azar_maximo": 0.05, "aumento_tope_pares": 20, "aumento_tiempo_maximo": 0.25,
                       "aumento_minimo_dobles": 5, "aumento_acuerdo_minimo": 0.70, "criterio_bajo": 0.10, "criterio_alto": 0.80,
-                      "realizacion": 0.5, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
+                      "realizacion": 0.5, "correlacion_clara": 0.6, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
                       "arbol": {"busquedas_por_persona": 0.8, "pct_listo": 45.0, "pct_semanal": 40.0, "repite_de_semanal": 60.0,
                                 "pct_aportan": 10.0}},
     }

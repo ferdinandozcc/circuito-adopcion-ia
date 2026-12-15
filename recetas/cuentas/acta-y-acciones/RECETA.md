@@ -8,6 +8,7 @@ verbos: prepara
 palabras: acta, reunión, acciones, notas
 recibe: notas_de_reunion
 entrega: acta
+piloto: P3
 toca: interno
 firma: Quien convocó la reunión
 paso: prepara el acta con las acciones y quién las lleva

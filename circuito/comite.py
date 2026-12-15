@@ -88,7 +88,7 @@ def _numeros(x: object) -> set[str]:
 
 def comprobar(texto: str, h: dict) -> list[str]:
     """Las cifras del texto que no están en los hechos. Lista vacía si todo cuadra."""
-    permitidas = _numeros(h)
+    permitidas = _numeros({k: v for k, v in h.items() if k != "fecha"})
     return sorted({n for n in NUMERO.findall(texto) if n not in permitidas})
 
 
@@ -108,7 +108,7 @@ def bloques(h: dict) -> dict:
     if h["avisos_criterio"]:
         riesgos.append(f"En {es(h['avisos_criterio'])} pilotos de aumento la persona casi nunca cambia nada o lo cambia casi todo. Hay que mirar si la receta ayuda al criterio o lo sustituye.")
     if h["aumento_arreglar"]:
-        riesgos.append(f"Pilotos que gustan y todavía no se pueden escalar: {_lista(h['aumento_arreglar'])}.")
+        riesgos.append(f"Hay pilotos que gustan y todavía no se pueden escalar. Son {_lista(h['aumento_arreglar'])}.")
     pendientes = [f"Asignar quien revise «{t}»." for t in h["en_espera"]]
     pendientes += [f"Repetir «{t}» con entregas seguidas en vez de elegidas." for t in h["aumento_en_espera"]]
     pendientes += [f"Decidir quién arregla «{t}» y para cuándo." for t in h["arreglar"]]

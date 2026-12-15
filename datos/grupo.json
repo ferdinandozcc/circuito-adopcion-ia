@@ -304,30 +304,30 @@
     36
    ],
    "despues": [
-    10,
-    7,
-    10,
-    10,
-    9,
-    9,
-    8,
-    9,
-    8,
-    9,
-    10,
-    10,
-    8,
-    9,
+    16,
     11,
-    9,
-    9,
-    10,
-    10,
-    5
+    15,
+    16,
+    14,
+    14,
+    12,
+    13,
+    13,
+    13,
+    16,
+    15,
+    13,
+    14,
+    17,
+    13,
+    14,
+    16,
+    16,
+    9
    ],
    "corregidas": 1,
    "coste_eur": 0.08,
-   "usos_mes": 140,
+   "usos_mes": 70,
    "revisor": true,
    "dato_permitido": true
   },
@@ -563,11 +563,11 @@
    "piloto": "P3",
    "minutos_ahorrados": null,
    "usos_mes": {
-    "Cuentas": 140,
-    "Medios": 85,
-    "Estrategia": 30,
-    "Creatividad": 22,
-    "Datos y medición": 18
+    "Cuentas": 70,
+    "Medios": 44,
+    "Estrategia": 18,
+    "Creatividad": 12,
+    "Datos y medición": 10
    },
    "revisadas": 120,
    "corregidas": 6,
@@ -748,28 +748,28 @@
    "equipo": "Datos y medición",
    "dato": "cliente",
    "contrato_permite_portal": true,
-   "horas_mes": 38
+   "horas_mes": 57
   },
   {
    "caso": "Acta y acciones de reunión",
    "equipo": "Cuentas",
    "dato": "interno",
    "contrato_permite_portal": true,
-   "horas_mes": 61
+   "horas_mes": 41
   },
   {
    "caso": "Control de calidad del plan",
    "equipo": "Medios",
    "dato": "cliente",
    "contrato_permite_portal": true,
-   "horas_mes": 26
+   "horas_mes": 45
   },
   {
    "caso": "Resumen de competencia",
    "equipo": "Estrategia",
    "dato": "publico",
    "contrato_permite_portal": true,
-   "horas_mes": 12
+   "horas_mes": 13
   },
   {
    "caso": "Cruce de ventas en tienda con inversión",
@@ -786,7 +786,7 @@
    "horas_mes": 52
   },
   {
-   "caso": "Respuesta a encuestas de pacientes",
+   "caso": "Análisis de encuestas a pacientes",
    "equipo": "Salud",
    "dato": "cliente_personal",
    "contrato_permite_portal": false,
@@ -797,14 +797,14 @@
    "equipo": "Medios",
    "dato": "cliente",
    "contrato_permite_portal": false,
-   "horas_mes": 35
+   "horas_mes": 36
   },
   {
    "caso": "Versiones de una pieza",
    "equipo": "Creatividad",
    "dato": "interno",
    "contrato_permite_portal": true,
-   "horas_mes": 9
+   "horas_mes": 60
   },
   {
    "caso": "Informe de marca con datos de panel",
@@ -897,7 +897,7 @@
    "internas_antes": 0.6,
    "internas_despues": 0.7,
    "min_antes": 40,
-   "min_despues": 70,
+   "min_despues": 55,
    "cambio": 7,
    "usos_mes": 12,
    "revisor": true,
@@ -937,7 +937,7 @@
    "acuerdos": 6,
    "vueltas_de": "de la revisión médico-legal",
    "vueltas_antes": 3.1,
-   "vueltas_despues": 1.2,
+   "vueltas_despues": 2.1,
    "internas_antes": 1.0,
    "internas_despues": 0.8,
    "min_antes": 60,
@@ -1470,7 +1470,7 @@
    "termina": "documento",
    "dato": "interno",
    "contrato_permite_portal": true,
-   "veces_mes": 140,
+   "veces_mes": 70,
    "minutos": 35,
    "tiene": [
     "notas_de_reunion"
@@ -1581,7 +1581,7 @@
   {
    "id": "T25",
    "equipo": "Salud",
-   "trabajo": "Respuesta a encuestas de pacientes",
+   "trabajo": "Analizar las respuestas de una encuesta a pacientes",
    "termina": "documento",
    "dato": "cliente_personal",
    "contrato_permite_portal": false,
@@ -1593,9 +1593,28 @@
    "verbos": [
     "prepara"
    ],
-   "palabras": "respuesta encuestas pacientes",
+   "palabras": "analizar respuestas encuesta pacientes",
    "piloto": null,
    "sirve_para": "entender qué dicen los pacientes"
+  },
+  {
+   "id": "T26",
+   "equipo": "Salud",
+   "trabajo": "Explicar un estudio a un equipo no médico",
+   "termina": "decisión",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 6,
+   "minutos": 90,
+   "tiene": [
+    "resultado"
+   ],
+   "verbos": [
+    "explica"
+   ],
+   "palabras": "explicar estudio equipo médico resultado",
+   "piloto": "A2",
+   "sirve_para": "que el equipo entienda el estudio"
   },
   {
    "id": "T27",
@@ -1654,25 +1673,6 @@
    "palabras": "capacidades propuesta nuevo negocio concurso alcance",
    "piloto": null,
    "sirve_para": "proponer al cliente solo lo que se puede cumplir"
-  },
-  {
-   "id": "T26",
-   "equipo": "Salud",
-   "trabajo": "Explicar un estudio a un equipo no médico",
-   "termina": "decisión",
-   "dato": "publico",
-   "contrato_permite_portal": true,
-   "veces_mes": 6,
-   "minutos": 90,
-   "tiene": [
-    "resultado"
-   ],
-   "verbos": [
-    "explica"
-   ],
-   "palabras": "explicar estudio equipo médico resultado",
-   "piloto": "A2",
-   "sirve_para": "que el equipo entienda el estudio"
   }
  ],
  "sesiones": [
@@ -1822,28 +1822,28 @@
    "sesiones": 5
   },
   {
+   "tarea": "T26",
+   "verbo": "explica",
+   "sesiones": 9
+  },
+  {
    "tarea": "T27",
    "verbo": "comprueba",
-   "sesiones": 9
+   "sesiones": 12
   },
   {
    "tarea": "T28",
    "verbo": "traduce",
-   "sesiones": 12
-  },
-  {
-   "tarea": "T29",
-   "verbo": "compara",
    "sesiones": 7
   },
   {
    "tarea": "T29",
-   "verbo": "cuestiona",
+   "verbo": "compara",
    "sesiones": 11
   },
   {
-   "tarea": "T26",
-   "verbo": "explica",
+   "tarea": "T29",
+   "verbo": "cuestiona",
    "sesiones": 6
   }
  ],
@@ -1912,6 +1912,7 @@
   "criterio_bajo": 0.1,
   "criterio_alto": 0.8,
   "realizacion": 0.5,
+  "correlacion_clara": 0.6,
   "mantenimiento_horas_mes": 2.0,
   "activacion_entregas": 3,
   "arbol": {

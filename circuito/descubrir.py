@@ -46,7 +46,7 @@ def leer_recetas(carpeta: Path | None = None) -> list[dict]:
         salida.append({"id": c["id"], "nombre": c["nombre"], "tipo": c["tipo"], "estado": c["estado"], "mantiene": c["mantiene"],
                        "verbos": _lista(c["verbos"]), "palabras": _lista(c["palabras"]),
                        "recibe": [[a.strip() for a in grupo.split("|")] for grupo in _lista(c["recibe"])],
-                       "entrega": c["entrega"], "paso": c["paso"], "toca": c["toca"], "firma": c["firma"], "ruta": str(ruta.parent.relative_to(RAIZ)),
+                       "entrega": c["entrega"], "paso": c["paso"], "piloto": None if c["piloto"] == "ninguno" else c["piloto"], "toca": c["toca"], "firma": c["firma"], "ruta": str(ruta.parent.relative_to(RAIZ)),
                        "llamada": "/" + ruta.parent.name, "cuando": secciones["Cuándo usarla"], "hace": secciones["Qué hace"],
                        "tuyo": secciones["Lo que sigue siendo tuyo"]})
     return sorted(salida, key=lambda r: int(r["id"][1:]))
@@ -77,7 +77,9 @@ def componer(tarea: dict, verbo: str, recetas: list[dict]) -> dict:
             if not previas or fondo == 0:
                 falta.append(grupo[0])
                 continue
-            previa = max(previas, key=lambda r: (_afin(tarea, r), -int(r["id"][1:])))
+            # Antes una receta afín al trabajo y que se pueda alimentar con lo que ya hay. El número de receta solo desempata.
+            previa = max(previas, key=lambda r: (_afin(tarea, r) > 0, all(tiene & set(gr) for gr in r["recibe"]),
+                                                 _afin(tarea, r), -int(r["id"][1:])))
             cadena.insert(cadena.index(receta), previa)
             tiene.add(previa["entrega"])
             preparar(previa, fondo - 1)
@@ -94,8 +96,8 @@ def frase(tarea: dict, cadena: list[dict]) -> str:
     else:
         marcas = [orden[0]] + [orden[1]] * (len(cadena) - 2) + [orden[2]]
         pasos = " ".join(f"{m}, con {r['llamada']}, {r['paso']}." for m, r in zip(marcas, cadena, strict=True))
-    return (f"Trabajo: {tarea['trabajo'].lower()}. {pasos} Es para {tarea['sirve_para']}. "
-            f"Lo que decido yo: {cadena[-1]['tuyo'][0].lower()}{cadena[-1]['tuyo'][1:]}")
+    return (f"Tengo que {tarea['trabajo'][0].lower()}{tarea['trabajo'][1:]}. {pasos} Es para {tarea['sirve_para']}. "
+            f"Lo que queda en mis manos es {cadena[-1]['tuyo'][0].lower()}{cadena[-1]['tuyo'][1:]}")
 
 
 def _piloto(g: dict, ident: str | None) -> dict | None:
@@ -111,7 +113,10 @@ def resultado(g: dict, tarea: dict, verbo: str, recetas: list[dict]) -> dict:
     # Una cadena corre con el dato más delicado que toque, sea el del trabajo o el de cualquiera de sus recetas.
     dato = max([tarea["dato"]] + [r["toca"] for r in c["cadena"]], key=calculo.ORDEN_DATO.index)
     donde, parado = calculo.entorno(dato, tarea["contrato_permite_portal"], g["supuestos"]["entorno_cliente_disponible"])
-    piloto = _piloto(g, tarea["piloto"])
+    # El piloto que se enseña es el de la primera receta de la cadena que aún no está publicada, que es la que decide si se
+    # puede usar. Si todas lo están, el de la receta que responde al verbo. El del trabajo solo vale cuando no hay receta.
+    sin_publicar = [r for r in c["cadena"] if r["estado"] != "publicada"]
+    piloto = _piloto(g, (sin_publicar[0] if sin_publicar else c["meta"])["piloto"] if c["meta"] else tarea["piloto"])
     horas = round(tarea["veces_mes"] * tarea["minutos"] / 60, 1)
     # Sin receta, lo que termina en un documento que se repite se automatiza y lo que termina en un juicio se aumenta.
     sin_receta = "automatiza" if tarea["termina"] == "documento" else "aumenta"
@@ -130,6 +135,8 @@ def resultado(g: dict, tarea: dict, verbo: str, recetas: list[dict]) -> dict:
         paso, motivo = "Trae lo que falta", "Hay receta, pero necesita algo que no tienes a mano."
     elif all(r["estado"] == "publicada" for r in c["cadena"]):
         paso, motivo = "Puedes usarla hoy", "Todas las recetas de la cadena están publicadas."
+    elif any(r["estado"] == "propuesta" for r in c["cadena"]):
+        paso, motivo = "Proponlo como piloto", "La receta está escrita y todavía no se ha medido con ningún equipo."
     else:
         paso, motivo = "Súmate al piloto", "Alguna receta de la cadena está todavía en piloto."
     return {"id": f"{tarea['id']}-{verbo}", "tarea": tarea["id"], "equipo": tarea["equipo"], "trabajo": tarea["trabajo"], "verbo": verbo,
@@ -154,13 +161,13 @@ def resultados(g: dict) -> list[dict]:
     return [resultado(g, t, v, recetas) for t in g["tareas"] for v in t["verbos"]]
 
 
-def entender(texto: str, g: dict, equipo: str | None = None) -> tuple[str, str, list[str]] | None:
+def entender(texto: str, g: dict) -> tuple[str, str, list[str]] | None:
     """Lo que alguien escribe con sus palabras, llevado a un trabajo y un verbo. Devuelve también las raíces que casaron.
     Es coincidencia de palabras. No entiende nada, y por eso se enseña lo que ha entendido antes de contestar."""
     dichas = raices(texto)
     verbo = max(leer_verbos(), key=lambda v: len(dichas & raices(" ".join(v["palabras"]))))
     verbo = verbo["verbo"] if dichas & raices(" ".join(verbo["palabras"])) else None
-    tareas = [t for t in g["tareas"] if equipo in (None, t["equipo"])]
+    tareas = sorted(g["tareas"], key=lambda t: int(t["id"][1:]))  # busca en todos los equipos, igual que la página
 
     def casan(t: dict) -> set[str]:
         return dichas & raices(t["trabajo"] + " " + t["palabras"])

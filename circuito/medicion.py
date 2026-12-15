@@ -72,9 +72,12 @@ class Fuentes:
 
     def __init__(self) -> None:
         self.llamadas: list[tuple] = []
+        self.esperas = 0  # veces que el programa se queda esperando. Un bloque en paralelo cuenta como una
+        self._dentro = False
 
     def listar_campanas(self, plataforma: str) -> list[dict]:
         self.llamadas.append(("listar_campanas", plataforma))
+        self.esperas += 0 if self._dentro else 1
         nombres = ["Marca", "Genérica", "Catálogo", "Novedades", "Recuperación", "Ofertas de otoño"]
         return [{"id": f"{plataforma[:3]}-{i + 1:02d}", "nombre": f"Lumbre · {n}", "objetivo": "ventas", "estado": "activa",
                  "presupuesto_diario_eur": 150 + 35 * i, "inicio": "2026-09-14", "fin": "2026-12-13",
@@ -83,6 +86,7 @@ class Fuentes:
 
     def gasto_semanal_campana(self, plataforma: str, campana_id: str) -> list[dict]:
         self.llamadas.append(("gasto_semanal_campana", plataforma, campana_id))
+        self.esperas += 0 if self._dentro else 1
         rng = random.Random(f"gasto-{campana_id}")
         base = _OBJETIVO[plataforma][0] / 6
         filas = []
@@ -104,15 +108,22 @@ class Fuentes:
 
     def ventas_semanales_por_canal(self) -> list[dict]:
         self.llamadas.append(("ventas_semanales_por_canal",))
+        self.esperas += 0 if self._dentro else 1
         return [{"semana": s, "canal": c, "ventas_eur": v, "moneda": "EUR", "pedidos": round(v / 61), "cerrada": s != SEMANAS[-1]}
                 for s, c, v, _ in self._ventas()]
 
     def devoluciones_semanales_por_canal(self) -> list[dict]:
         self.llamadas.append(("devoluciones_semanales_por_canal",))
+        self.esperas += 0 if self._dentro else 1
         return [{"semana": s, "canal": c, "devoluciones_eur": d, "moneda": "EUR"} for s, c, _, d in self._ventas()]
 
     def en_paralelo(self, peticiones: list[tuple]) -> list:
-        return [getattr(self, nombre)(*args) for nombre, *args in peticiones]
+        self.esperas += 1
+        self._dentro = True
+        try:
+            return [getattr(self, nombre)(*args) for nombre, *args in peticiones]
+        finally:
+            self._dentro = False
 
 
 def programa(version: int = 3) -> str:
@@ -120,7 +131,9 @@ def programa(version: int = 3) -> str:
 
 
 def ejecutar(codigo: str) -> tuple[list[dict], Fuentes]:
-    """Ejecuta el programa con acceso solo a las fuentes. Devuelve lo que deja en `resultado`."""
+    """Ejecuta el programa sin `import`, sin `open` y con las fuentes como única cosa a mano. Devuelve lo que deja en `resultado`.
+    Esto impide los descuidos, no los ataques. Quitar funciones a `exec` no es un aislamiento de verdad, y un programa
+    escrito por un agente tendría que correr en un contenedor o en un entorno aislado."""
     fuentes = Fuentes()
     permitido = {"sum": sum, "round": round, "sorted": sorted, "len": len, "min": min, "max": max, "set": set, "dict": dict, "list": list}
     espacio: dict = {"__builtins__": permitido, "fuentes": fuentes}
@@ -143,17 +156,17 @@ def _respuesta(tabla: list[dict]) -> str:
             + " Queda fuera la semana en curso, que el cliente no ha cerrado.")
 
 
-def _resumen(nombre: str, turnos: list[dict], llamadas_modelo: int, llamadas_fuentes: int, herramientas: int, defs: int) -> dict:
+def _resumen(nombre: str, turnos: list[dict], llamadas_modelo: int, llamadas_fuentes: int, herramientas: int, defs: int,
+             esperas: int) -> dict:
     entrada = sum(t["lee"] for t in turnos)
     salida = sum(t["escribe"] for t in turnos)
     s = SUPUESTOS
     coste = _tokens(entrada) * s["eur_millon_entrada"] / 1e6 + _tokens(salida) * s["eur_millon_salida"] / 1e6
-    en_serie = nombre == "Una a una"
-    segundos = len(turnos) * s["segundos_por_turno"] + (llamadas_fuentes if en_serie else 1) * s["segundos_por_llamada"]
+    segundos = len(turnos) * s["segundos_por_turno"] + esperas * s["segundos_por_llamada"]
     return {"modo": nombre, "turnos": len(turnos), "llamadas_del_modelo": llamadas_modelo, "llamadas_a_fuentes": llamadas_fuentes,
             "herramientas_cargadas": herramientas, "tokens_definiciones": _tokens(defs), "tokens_leidos": _tokens(entrada),
             "tokens_escritos": _tokens(salida), "mayor_contexto_tokens": _tokens(max(t["lee"] for t in turnos)),
-            "coste_eur": round(coste, 2), "coste_exacto_eur": coste, "segundos": round(segundos, 1), "detalle": turnos}
+            "coste_eur": round(coste, 2), "coste_exacto_eur": coste, "segundos": round(segundos, 1), "esperas": esperas, "detalle": turnos}
 
 
 def una_a_una() -> dict:
@@ -177,7 +190,7 @@ def una_a_una() -> dict:
         contexto += len(llamada) + len(_j(resultado))
     tabla, _ = ejecutar(programa())
     turnos.append({"que": "Suma las filas que ha leído y redacta la respuesta", "lee": contexto, "escribe": len(_respuesta(tabla))})
-    r = _resumen("Una a una", turnos, len(pasos), len(fuentes.llamadas), len(defs), len(_j(defs)))
+    r = _resumen("Una a una", turnos, len(pasos), len(fuentes.llamadas), len(defs), len(_j(defs)), fuentes.esperas)
     r["quien_suma"] = "El modelo, leyendo las filas"
     r["filas_leidas"] = sum(len(res) for _, _, res in pasos)
     return r
@@ -204,7 +217,7 @@ def un_programa() -> dict:
     turnos.append({"que": "Escribe el programa y lo manda a ejecutar", "lee": contexto, "escribe": len(ejecuta)})
     contexto += len(ejecuta) + len(_j(tabla))
     turnos.append({"que": "Lee la tabla final y redacta la respuesta", "lee": contexto, "escribe": len(_respuesta(tabla))})
-    r = _resumen("Un programa", turnos, 2, len(fuentes.llamadas), len(defs), len(_j(defs)))
+    r = _resumen("Un programa", turnos, 2, len(fuentes.llamadas), len(defs), len(_j(defs)), fuentes.esperas)
     r["quien_suma"] = "El programa, que queda registrado"
     r["filas_leidas"] = len(tabla)
     return r
