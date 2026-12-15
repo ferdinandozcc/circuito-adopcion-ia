@@ -1,5 +1,6 @@
 # Receta R1, versión 3. Deja fuera la semana en curso. Corrección aportada por Cuentas.
-abiertas = {f["semana"] for f in fuentes.ventas_semanales_por_canal() if not f["cerrada"]}
+semanales = fuentes.ventas_semanales_por_canal()
+abiertas = {f["semana"] for f in semanales if not f["cerrada"]}
 
 gasto = {}
 for plataforma in ("buscador", "social", "retail"):
@@ -8,7 +9,7 @@ for plataforma in ("buscador", "social", "retail"):
     gasto[plataforma] = sum(f["gasto_eur"] for bloque in bloques for f in bloque if f["semana"] not in abiertas)
 
 ventas = {}
-for f in fuentes.ventas_semanales_por_canal():
+for f in semanales:
     if f["semana"] not in abiertas:
         ventas[f["canal"]] = ventas.get(f["canal"], 0) + f["ventas_eur"]
 for f in fuentes.devoluciones_semanales_por_canal():

@@ -143,7 +143,7 @@
     5
    ],
    "repiten": 2,
-   "aportan": 0,
+   "aportan": 2,
    "responsables": 2,
    "responsables_activos": 0
   }
@@ -304,30 +304,30 @@
     36
    ],
    "despues": [
-    10,
-    7,
-    10,
-    10,
-    9,
-    9,
-    8,
-    9,
-    8,
-    9,
-    10,
-    10,
-    8,
-    9,
+    16,
     11,
-    9,
-    9,
-    10,
-    10,
-    5
+    15,
+    16,
+    14,
+    14,
+    12,
+    13,
+    13,
+    13,
+    16,
+    15,
+    13,
+    14,
+    17,
+    13,
+    14,
+    16,
+    16,
+    9
    ],
    "corregidas": 1,
    "coste_eur": 0.08,
-   "usos_mes": 140,
+   "usos_mes": 70,
    "revisor": true,
    "dato_permitido": true
   },
@@ -523,6 +523,7 @@
   {
    "id": "R1",
    "nombre": "Retorno por canal",
+   "tipo": "automatiza",
    "dueno": "Datos y medición",
    "piloto": "P1",
    "minutos_ahorrados": null,
@@ -557,15 +558,16 @@
   {
    "id": "R2",
    "nombre": "Acta y acciones de reunión",
+   "tipo": "automatiza",
    "dueno": "Cuentas",
    "piloto": "P3",
    "minutos_ahorrados": null,
    "usos_mes": {
-    "Cuentas": 140,
-    "Medios": 85,
-    "Estrategia": 30,
-    "Creatividad": 22,
-    "Datos y medición": 18
+    "Cuentas": 70,
+    "Medios": 44,
+    "Estrategia": 18,
+    "Creatividad": 12,
+    "Datos y medición": 10
    },
    "revisadas": 120,
    "corregidas": 6,
@@ -581,6 +583,7 @@
   {
    "id": "R3",
    "nombre": "Control de calidad del plan",
+   "tipo": "automatiza",
    "dueno": "Medios",
    "piloto": "P8",
    "minutos_ahorrados": null,
@@ -602,6 +605,7 @@
   {
    "id": "R4",
    "nombre": "Resumen de competencia",
+   "tipo": "automatiza",
    "dueno": "Estrategia",
    "piloto": null,
    "minutos_ahorrados": 55,
@@ -624,6 +628,7 @@
   {
    "id": "R5",
    "nombre": "Glosario del cliente",
+   "tipo": "automatiza",
    "dueno": "Cuentas",
    "piloto": null,
    "minutos_ahorrados": 12,
@@ -643,6 +648,98 @@
      "aporta": "Cuentas"
     }
    ]
+  },
+  {
+   "id": "R7",
+   "nombre": "Abogado del diablo",
+   "tipo": "aumenta",
+   "dueno": "Estrategia",
+   "piloto": "A1",
+   "minutos_ahorrados": null,
+   "usos_mes": {
+    "Estrategia": 14,
+    "Medios": 9,
+    "Cuentas": 7,
+    "Creatividad": 4
+   },
+   "revisadas": 34,
+   "corregidas": 2,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-09-15",
+     "cambio": "Primera versión.",
+     "aporta": "Estrategia"
+    }
+   ]
+  },
+  {
+   "id": "R8",
+   "nombre": "Lectura de un resultado",
+   "tipo": "aumenta",
+   "dueno": "Datos y medición",
+   "piloto": "A2",
+   "minutos_ahorrados": null,
+   "usos_mes": {
+    "Datos y medición": 10,
+    "Medios": 12,
+    "Estrategia": 5,
+    "Cuentas": 6
+   },
+   "revisadas": 33,
+   "corregidas": 3,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-09-15",
+     "cambio": "Primera versión.",
+     "aporta": "Datos y medición"
+    }
+   ]
+  },
+  {
+   "id": "R9",
+   "nombre": "Territorios",
+   "tipo": "aumenta",
+   "dueno": "Creatividad",
+   "piloto": "A3",
+   "minutos_ahorrados": null,
+   "usos_mes": {
+    "Creatividad": 14,
+    "Estrategia": 6
+   },
+   "revisadas": 20,
+   "corregidas": 1,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-09-15",
+     "cambio": "Primera versión.",
+     "aporta": "Creatividad"
+    }
+   ]
+  },
+  {
+   "id": "R12",
+   "nombre": "Comprobación de afirmaciones",
+   "tipo": "aumenta",
+   "dueno": "Salud",
+   "piloto": "A6",
+   "minutos_ahorrados": null,
+   "usos_mes": {
+    "Salud": 20,
+    "Creatividad": 5
+   },
+   "revisadas": 25,
+   "corregidas": 2,
+   "versiones": [
+    {
+     "v": 1,
+     "fecha": "2026-09-15",
+     "cambio": "Primera versión.",
+     "aporta": "Salud"
+    }
+   ]
   }
  ],
  "casos": [
@@ -651,28 +748,28 @@
    "equipo": "Datos y medición",
    "dato": "cliente",
    "contrato_permite_portal": true,
-   "horas_mes": 38
+   "horas_mes": 57
   },
   {
    "caso": "Acta y acciones de reunión",
    "equipo": "Cuentas",
    "dato": "interno",
    "contrato_permite_portal": true,
-   "horas_mes": 61
+   "horas_mes": 41
   },
   {
    "caso": "Control de calidad del plan",
    "equipo": "Medios",
    "dato": "cliente",
    "contrato_permite_portal": true,
-   "horas_mes": 26
+   "horas_mes": 45
   },
   {
    "caso": "Resumen de competencia",
    "equipo": "Estrategia",
    "dato": "publico",
    "contrato_permite_portal": true,
-   "horas_mes": 12
+   "horas_mes": 13
   },
   {
    "caso": "Cruce de ventas en tienda con inversión",
@@ -689,7 +786,7 @@
    "horas_mes": 52
   },
   {
-   "caso": "Respuesta a encuestas de pacientes",
+   "caso": "Análisis de encuestas a pacientes",
    "equipo": "Salud",
    "dato": "cliente_personal",
    "contrato_permite_portal": false,
@@ -700,14 +797,14 @@
    "equipo": "Medios",
    "dato": "cliente",
    "contrato_permite_portal": false,
-   "horas_mes": 35
+   "horas_mes": 36
   },
   {
    "caso": "Versiones de una pieza",
    "equipo": "Creatividad",
    "dato": "interno",
    "contrato_permite_portal": true,
-   "horas_mes": 9
+   "horas_mes": 60
   },
   {
    "caso": "Informe de marca con datos de panel",
@@ -715,6 +812,2154 @@
    "dato": "cliente",
    "contrato_permite_portal": true,
    "horas_mes": 17
+  }
+ ],
+ "pilotos_aumento": [
+  {
+   "id": "A1",
+   "equipo": "Estrategia",
+   "tarea": "Cuestionar una recomendación antes de presentarla",
+   "receta": "R7",
+   "pares": 14,
+   "preferidas": 11,
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 5,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 2.4,
+   "vueltas_despues": 1.6,
+   "internas_antes": 1.2,
+   "internas_despues": 1.5,
+   "min_antes": 150,
+   "min_despues": 165,
+   "cambio": 5,
+   "usos_mes": 14,
+   "revisor": true,
+   "coste_eur": 0.6
+  },
+  {
+   "id": "A2",
+   "equipo": "Datos y medición",
+   "tarea": "Leer un resultado de medición con quien decide",
+   "receta": "R8",
+   "pares": 12,
+   "preferidas": 10,
+   "seguidas": true,
+   "dobles": 5,
+   "acuerdos": 4,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 1.9,
+   "vueltas_despues": 1.3,
+   "internas_antes": 1.0,
+   "internas_despues": 1.0,
+   "min_antes": 90,
+   "min_despues": 95,
+   "cambio": 4,
+   "usos_mes": 10,
+   "revisor": true,
+   "coste_eur": 0.35
+  },
+  {
+   "id": "A3",
+   "equipo": "Creatividad",
+   "tarea": "Abrir territorios antes de elegir una idea",
+   "receta": "R9",
+   "pares": 15,
+   "preferidas": 13,
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 5,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 2.8,
+   "vueltas_despues": 2.0,
+   "internas_antes": 1.5,
+   "internas_despues": 1.3,
+   "min_antes": 180,
+   "min_despues": 170,
+   "cambio": 9,
+   "usos_mes": 14,
+   "revisor": true,
+   "coste_eur": 0.5
+  },
+  {
+   "id": "A4",
+   "equipo": "Cuentas",
+   "tarea": "Anticipar las preguntas del cliente antes de la reunión",
+   "receta": "R10",
+   "pares": 16,
+   "preferidas": 13,
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 5,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 2.1,
+   "vueltas_despues": 1.5,
+   "internas_antes": 0.6,
+   "internas_despues": 0.7,
+   "min_antes": 40,
+   "min_despues": 55,
+   "cambio": 7,
+   "usos_mes": 12,
+   "revisor": true,
+   "coste_eur": 0.3
+  },
+  {
+   "id": "A5",
+   "equipo": "Medios",
+   "tarea": "Comparar tres repartos de presupuesto",
+   "receta": "R11",
+   "pares": 8,
+   "preferidas": 6,
+   "seguidas": true,
+   "dobles": 3,
+   "acuerdos": 3,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 2.2,
+   "vueltas_despues": 1.7,
+   "internas_antes": 1.1,
+   "internas_despues": 1.2,
+   "min_antes": 240,
+   "min_despues": 260,
+   "cambio": 3,
+   "usos_mes": 6,
+   "revisor": true,
+   "coste_eur": 0.8
+  },
+  {
+   "id": "A6",
+   "equipo": "Salud",
+   "tarea": "Comprobar afirmaciones antes de la revisión médico-legal",
+   "receta": "R12",
+   "pares": 15,
+   "preferidas": 13,
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 6,
+   "vueltas_de": "de la revisión médico-legal",
+   "vueltas_antes": 3.1,
+   "vueltas_despues": 2.1,
+   "internas_antes": 1.0,
+   "internas_despues": 0.8,
+   "min_antes": 60,
+   "min_despues": 50,
+   "cambio": 11,
+   "usos_mes": 20,
+   "revisor": true,
+   "coste_eur": 0.45
+  },
+  {
+   "id": "A7",
+   "equipo": "Datos y medición",
+   "tarea": "Elegir el método para medir una campaña",
+   "receta": null,
+   "pares": 21,
+   "preferidas": 11,
+   "seguidas": true,
+   "dobles": 8,
+   "acuerdos": 6,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 1.4,
+   "vueltas_despues": 1.4,
+   "internas_antes": 0.9,
+   "internas_despues": 0.9,
+   "min_antes": 180,
+   "min_despues": 200,
+   "cambio": 2,
+   "usos_mes": 4,
+   "revisor": true,
+   "coste_eur": 0.4
+  },
+  {
+   "id": "A8",
+   "equipo": "Creatividad",
+   "tarea": "Elegir entre dos conceptos con criterios de marca",
+   "receta": null,
+   "pares": 14,
+   "preferidas": 11,
+   "seguidas": true,
+   "dobles": 6,
+   "acuerdos": 3,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 2.0,
+   "vueltas_despues": 1.6,
+   "internas_antes": 1.4,
+   "internas_despues": 1.4,
+   "min_antes": 90,
+   "min_despues": 95,
+   "cambio": 6,
+   "usos_mes": 8,
+   "revisor": true,
+   "coste_eur": 0.35
+  },
+  {
+   "id": "A9",
+   "equipo": "Cuentas",
+   "tarea": "Preparar el argumentario de una renovación",
+   "receta": null,
+   "pares": 12,
+   "preferidas": 12,
+   "seguidas": false,
+   "dobles": 5,
+   "acuerdos": 5,
+   "vueltas_de": "del cliente",
+   "vueltas_antes": 1.8,
+   "vueltas_despues": 1.0,
+   "internas_antes": 0.8,
+   "internas_despues": 0.8,
+   "min_antes": 120,
+   "min_despues": 110,
+   "cambio": 0,
+   "usos_mes": 5,
+   "revisor": true,
+   "coste_eur": 0.4
+  }
+ ],
+ "ventanas": {
+  "Medios": [
+   0,
+   2,
+   5,
+   9,
+   8,
+   10
+  ],
+  "Datos y medición": [
+   4,
+   9,
+   12,
+   15,
+   14,
+   16
+  ],
+  "Creatividad": [
+   0,
+   1,
+   3,
+   2,
+   1,
+   4
+  ],
+  "Estrategia": [
+   1,
+   3,
+   6,
+   7,
+   5,
+   8
+  ],
+  "Cuentas": [
+   2,
+   6,
+   9,
+   11,
+   12,
+   10
+  ],
+  "Salud": [
+   0,
+   0,
+   1,
+   3,
+   2,
+   4
+  ]
+ },
+ "procesos": [
+  {
+   "id": "PR1",
+   "nombre": "De un resultado de medición a un plan de medios cambiado",
+   "ciclos_mes": 6,
+   "empieza": "Un cliente quiere saber qué funcionó",
+   "termina": "El cliente aprueba un plan distinto",
+   "hoy": [
+    {
+     "paso": "Pedir los datos de campaña al cliente y a las plataformas",
+     "quien": "Datos y medición",
+     "tipo": "espera",
+     "horas": 0.5,
+     "dias": 4,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Preparar y cuadrar los datos",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 6,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Analizar el retorno por canal",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 5,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Escribir el informe de resultados",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 4,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Esperar hueco en la reunión de la cuenta",
+     "quien": "Cuentas",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 3,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Presentar el resultado a Cuentas y Estrategia",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 1.5,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Decidir qué significa para el cliente",
+     "quien": "Estrategia",
+     "tipo": "decision",
+     "horas": 2,
+     "dias": 2,
+     "recetas": [],
+     "decide": "significado",
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Pedir a Medios un plan nuevo y esperar turno",
+     "quien": "Cuentas",
+     "tipo": "espera",
+     "horas": 0.5,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Rehacer el plan de medios",
+     "quien": "Medios",
+     "tipo": "trabajo",
+     "horas": 6,
+     "dias": 3,
+     "recetas": [],
+     "decide": "reparto",
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Revisar el plan antes de enviarlo",
+     "quien": "Medios",
+     "tipo": "revision",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.4,
+     "dias_vuelta": 2
+    },
+    {
+     "paso": "Presentar al cliente y esperar su respuesta",
+     "quien": "Cuentas",
+     "tipo": "decision",
+     "horas": 1.5,
+     "dias": 5,
+     "recetas": [],
+     "decide": "aprobacion_del_cliente",
+     "viene_de": [],
+     "vueltas": 1.9,
+     "dias_vuelta": 3
+    }
+   ],
+   "redisenado": [
+    {
+     "paso": "Comprobar que el dato aguanta la pregunta, con el dato que ya llega cada semana",
+     "quien": "Datos y medición",
+     "tipo": "revision",
+     "horas": 0.5,
+     "dias": 0.5,
+     "recetas": [
+      "R13"
+     ],
+     "decide": null,
+     "viene_de": [
+      1,
+      2
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Calcular el retorno por canal",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 0.5,
+     "dias": 0.5,
+     "recetas": [
+      "R1"
+     ],
+     "decide": null,
+     "viene_de": [
+      3
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Leer el resultado en una sola sesión con quien decide",
+     "quien": "Datos y medición",
+     "tipo": "decision",
+     "horas": 1.5,
+     "dias": 1,
+     "recetas": [
+      "R8"
+     ],
+     "decide": "significado",
+     "viene_de": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Traducir la lectura a cambios del plan, Medición y Medios juntos",
+     "quien": "Medios",
+     "tipo": "trabajo",
+     "horas": 1.5,
+     "dias": 1,
+     "recetas": [
+      "R14"
+     ],
+     "decide": null,
+     "viene_de": [
+      8
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Comparar tres repartos y elegir uno",
+     "quien": "Medios",
+     "tipo": "decision",
+     "horas": 2,
+     "dias": 1,
+     "recetas": [
+      "R11"
+     ],
+     "decide": "reparto",
+     "viene_de": [
+      9
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Cuestionar la propuesta antes de que lo haga el cliente",
+     "quien": "Estrategia",
+     "tipo": "revision",
+     "horas": 1,
+     "dias": 0.5,
+     "recetas": [
+      "R7"
+     ],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Control de calidad del plan",
+     "quien": "Medios",
+     "tipo": "revision",
+     "horas": 0.3,
+     "dias": 0.5,
+     "recetas": [
+      "R3"
+     ],
+     "decide": null,
+     "viene_de": [
+      10
+     ],
+     "vueltas": 0.1,
+     "dias_vuelta": 1
+    },
+    {
+     "paso": "Presentar al cliente con sus preguntas ya previstas",
+     "quien": "Cuentas",
+     "tipo": "decision",
+     "horas": 1.5,
+     "dias": 3,
+     "recetas": [
+      "R10"
+     ],
+     "decide": "aprobacion_del_cliente",
+     "viene_de": [
+      11
+     ],
+     "vueltas": 1.3,
+     "dias_vuelta": 2
+    }
+   ],
+   "nativo": [
+    {
+     "paso": "Cada lunes un agente calcula el retorno de todas las campañas, junto al dato",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 0,
+     "dias": 0,
+     "recetas": [
+      "R1"
+     ],
+     "decide": null,
+     "viene_de": [
+      1,
+      2,
+      3
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Solo si un canal se mueve más del umbral, prepara la lectura y tres repartos",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 0,
+     "dias": 0,
+     "recetas": [
+      "R8",
+      "R11"
+     ],
+     "decide": null,
+     "viene_de": [
+      4,
+      9
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Medición comprueba la lectura antes de que nadie la vea",
+     "quien": "Datos y medición",
+     "tipo": "revision",
+     "horas": 0.5,
+     "dias": 0.5,
+     "recetas": [
+      "R13"
+     ],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Sesión semanal de media hora donde se decide el cambio",
+     "quien": "Estrategia",
+     "tipo": "decision",
+     "horas": 1.5,
+     "dias": 0.5,
+     "recetas": [
+      "R14",
+      "R7"
+     ],
+     "decide": "significado",
+     "viene_de": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Medios elige el reparto en la misma sesión",
+     "quien": "Medios",
+     "tipo": "decision",
+     "horas": 0.5,
+     "dias": 0,
+     "recetas": [],
+     "decide": "reparto",
+     "viene_de": [
+      9,
+      10
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Cuentas lo lleva al cliente esa semana",
+     "quien": "Cuentas",
+     "tipo": "decision",
+     "horas": 1,
+     "dias": 2,
+     "recetas": [
+      "R10"
+     ],
+     "decide": "aprobacion_del_cliente",
+     "viene_de": [
+      11
+     ],
+     "vueltas": 0.5,
+     "dias_vuelta": 1
+    }
+   ],
+   "ciclos_mes_nativo": 24,
+   "nativo_porque": "Nadie puede medir todas las campañas todas las semanas a mano. El proceso deja de empezar cuando alguien pregunta y pasa a empezar cuando el dato cambia.",
+   "nativo_depende": "Que un agente pueda correr junto al dato del cliente, y que las recetas de lectura y de traducción al plan estén medidas.",
+   "papeles": {
+    "Datos y medición": [
+     "Cuadrar datos a mano y escribir un informe que se lee una vez.",
+     "Comprobar si el dato aguanta la pregunta y leer el resultado con quien decide.",
+     "Responder de que la cifra es correcta."
+    ],
+    "Estrategia": [
+     "Recibir un informe cerrado días después.",
+     "Decidir en la misma sesión en que se lee el resultado y cuestionar el plan.",
+     "Decidir qué significa para el cliente."
+    ],
+    "Medios": [
+     "Esperar turno para rehacer un plan a partir de un correo.",
+     "Sentarse con Medición a traducir la lectura y comparar tres repartos.",
+     "Elegir el reparto y responder de él."
+    ],
+    "Cuentas": [
+     "Hacer de mensajero entre equipos.",
+     "Llegar al cliente con sus preguntas previstas.",
+     "La relación con el cliente."
+    ]
+   },
+   "se_aprende": "Quien entra nuevo aprendía cuadrando datos. Ahora aprende revisando lo que marca la comprobación y explicando por qué un dato no sirve.",
+   "piloto": null
+  },
+  {
+   "id": "PR2",
+   "nombre": "De un briefing de concurso a una propuesta enviada",
+   "ciclos_mes": 4,
+   "empieza": "Llega un briefing de nuevo negocio",
+   "termina": "La dirección decide enviar la propuesta",
+   "hoy": [
+    {
+     "paso": "Recibir y repartir el briefing",
+     "quien": "Cuentas",
+     "tipo": "trabajo",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Esperar a poder juntar a todos",
+     "quien": "Cuentas",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Reunión de arranque",
+     "quien": "Cuentas",
+     "tipo": "trabajo",
+     "horas": 2,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Resumen de la competencia",
+     "quien": "Estrategia",
+     "tipo": "trabajo",
+     "horas": 4,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Resumen de la investigación",
+     "quien": "Estrategia",
+     "tipo": "trabajo",
+     "horas": 6,
+     "dias": 3,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Idea creativa",
+     "quien": "Creatividad",
+     "tipo": "trabajo",
+     "horas": 10,
+     "dias": 4,
+     "recetas": [],
+     "decide": "idea",
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Plan de medios",
+     "quien": "Medios",
+     "tipo": "trabajo",
+     "horas": 8,
+     "dias": 3,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Alcance de medición y de IA, que llega al final",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 3,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Juntar el documento",
+     "quien": "Cuentas",
+     "tipo": "trabajo",
+     "horas": 6,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Revisión de la dirección",
+     "quien": "Dirección",
+     "tipo": "revision",
+     "horas": 2,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 1.5,
+     "dias_vuelta": 2
+    },
+    {
+     "paso": "Decidir si se envía",
+     "quien": "Dirección",
+     "tipo": "decision",
+     "horas": 0.5,
+     "dias": 1,
+     "recetas": [],
+     "decide": "envio",
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    }
+   ],
+   "redisenado": [
+    {
+     "paso": "Briefing y alcance de datos e IA el primer día",
+     "quien": "Datos y medición",
+     "tipo": "trabajo",
+     "horas": 2,
+     "dias": 1,
+     "recetas": [
+      "R15",
+      "R13"
+     ],
+     "decide": null,
+     "viene_de": [
+      1,
+      2,
+      3,
+      8
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Competencia e investigación a la vez",
+     "quien": "Estrategia",
+     "tipo": "trabajo",
+     "horas": 2,
+     "dias": 1,
+     "recetas": [
+      "R4",
+      "R6"
+     ],
+     "decide": null,
+     "viene_de": [
+      4,
+      5
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Abrir territorios y elegir la idea",
+     "quien": "Creatividad",
+     "tipo": "decision",
+     "horas": 6,
+     "dias": 3,
+     "recetas": [
+      "R9"
+     ],
+     "decide": "idea",
+     "viene_de": [
+      6
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Plan de medios con tres repartos",
+     "quien": "Medios",
+     "tipo": "trabajo",
+     "horas": 4,
+     "dias": 2,
+     "recetas": [
+      "R11"
+     ],
+     "decide": null,
+     "viene_de": [
+      7
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Cuestionar la propuesta entera",
+     "quien": "Estrategia",
+     "tipo": "revision",
+     "horas": 1,
+     "dias": 0.5,
+     "recetas": [
+      "R7"
+     ],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Juntar el documento",
+     "quien": "Cuentas",
+     "tipo": "trabajo",
+     "horas": 3,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [
+      9
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Revisión de la dirección",
+     "quien": "Dirección",
+     "tipo": "revision",
+     "horas": 1.5,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [
+      10
+     ],
+     "vueltas": 0.8,
+     "dias_vuelta": 1
+    },
+    {
+     "paso": "Decidir si se envía",
+     "quien": "Dirección",
+     "tipo": "decision",
+     "horas": 0.5,
+     "dias": 1,
+     "recetas": [],
+     "decide": "envio",
+     "viene_de": [
+      11
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    }
+   ],
+   "nativo": [],
+   "ciclos_mes_nativo": 0,
+   "nativo_porque": "",
+   "nativo_depende": "",
+   "papeles": {
+    "Datos y medición": [
+     "Llegar al final a poner medición a una propuesta ya escrita.",
+     "Decir el primer día qué se puede prometer con los datos del cliente.",
+     "Responder de lo que se promete medir."
+    ],
+    "Estrategia": [
+     "Dos resúmenes largos, uno detrás de otro.",
+     "Cuestionar la propuesta entera antes de la dirección.",
+     "La recomendación."
+    ],
+    "Creatividad": [
+     "Defender la primera idea.",
+     "Abrir cinco caminos antes de elegir.",
+     "La idea es del equipo."
+    ],
+    "Cuentas": [
+     "Perseguir a cada equipo para juntar el documento.",
+     "Coordinar un arranque con todos el primer día.",
+     "Firmar la propuesta."
+    ]
+   },
+   "se_aprende": "Quien entra nuevo aprendía haciendo los resúmenes. Ahora aprende comprobando las fuentes de lo que resume la receta.",
+   "piloto": null
+  },
+  {
+   "id": "PR4",
+   "nombre": "De un briefing estratégico a los territorios aprobados",
+   "ciclos_mes": 9,
+   "empieza": "Estrategia tiene la investigación",
+   "termina": "La dirección creativa elige territorios",
+   "hoy": [
+    {
+     "paso": "Resumir la investigación y escribir el briefing",
+     "quien": "Estrategia",
+     "tipo": "trabajo",
+     "horas": 6,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Pasar el briefing a Creatividad",
+     "quien": "Estrategia",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Pensar territorios",
+     "quien": "Creatividad",
+     "tipo": "trabajo",
+     "horas": 6,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Revisión entre Estrategia y Creatividad",
+     "quien": "Estrategia",
+     "tipo": "revision",
+     "horas": 2,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.5,
+     "dias_vuelta": 1
+    },
+    {
+     "paso": "Esperar hueco de la dirección creativa",
+     "quien": "Dirección creativa",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 7,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Elegir los territorios",
+     "quien": "Dirección creativa",
+     "tipo": "decision",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": "territorios",
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    }
+   ],
+   "redisenado": [
+    {
+     "paso": "Resumir la investigación y escribir el briefing",
+     "quien": "Estrategia",
+     "tipo": "trabajo",
+     "horas": 3,
+     "dias": 1.5,
+     "recetas": [
+      "R6"
+     ],
+     "decide": null,
+     "viene_de": [
+      1
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Abrir territorios en una sesión conjunta",
+     "quien": "Creatividad",
+     "tipo": "trabajo",
+     "horas": 4,
+     "dias": 1.5,
+     "recetas": [
+      "R9"
+     ],
+     "decide": null,
+     "viene_de": [
+      2,
+      3,
+      4
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Esperar hueco de la dirección creativa",
+     "quien": "Dirección creativa",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 7,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [
+      5
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Elegir los territorios",
+     "quien": "Dirección creativa",
+     "tipo": "decision",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": "territorios",
+     "viene_de": [
+      6
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    }
+   ],
+   "nativo": [],
+   "ciclos_mes_nativo": 0,
+   "nativo_porque": "",
+   "nativo_depende": "",
+   "papeles": {
+    "Estrategia": [
+     "Pasar un briefing por correo y discutirlo después.",
+     "Abrir los territorios con Creatividad en la misma sesión.",
+     "El briefing."
+    ],
+    "Creatividad": [
+     "Trabajar varios días sobre un briefing que luego se discute.",
+     "Poner a prueba el briefing contra cinco caminos el primer día.",
+     "La idea."
+    ],
+    "Dirección creativa": [
+     "Nada. Su espera es la misma.",
+     "Nada todavía. Su agenda es el cuello de botella.",
+     "Elegir los territorios."
+    ]
+   },
+   "se_aprende": "Quien entra nuevo aprendía resumiendo estudios. Ahora aprende comprobando las fuentes de cada hallazgo que resume la receta.",
+   "piloto": {
+    "antes": [
+     15,
+     14,
+     16,
+     15,
+     14,
+     15
+    ],
+    "despues": [
+     14,
+     13,
+     15,
+     14,
+     13,
+     14
+    ],
+    "seguidos": true,
+    "pares": 10,
+    "preferidas": 7,
+    "vueltas_antes": 0.5,
+    "vueltas_despues": 0.3
+   }
+  },
+  {
+   "id": "PR3",
+   "nombre": "De un borrador de material de salud a la aprobación médico-legal",
+   "ciclos_mes": 20,
+   "empieza": "El cliente encarga un material",
+   "termina": "La revisión médico-legal lo aprueba y se entrega",
+   "hoy": [
+    {
+     "paso": "Recibir el encargo",
+     "quien": "Salud",
+     "tipo": "trabajo",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Reunir las referencias aprobadas",
+     "quien": "Salud",
+     "tipo": "trabajo",
+     "horas": 2,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Escribir el borrador",
+     "quien": "Salud",
+     "tipo": "trabajo",
+     "horas": 3.3,
+     "dias": 3,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Revisión interna",
+     "quien": "Salud",
+     "tipo": "revision",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Cola de la revisión médico-legal",
+     "quien": "Revisión médico-legal",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 4,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Revisión médico-legal",
+     "quien": "Revisión médico-legal",
+     "tipo": "decision",
+     "horas": 1.5,
+     "dias": 1,
+     "recetas": [],
+     "decide": "aprobacion_medico_legal",
+     "viene_de": [],
+     "vueltas": 2.1,
+     "dias_vuelta": 4
+    },
+    {
+     "paso": "Entregar al cliente",
+     "quien": "Salud",
+     "tipo": "trabajo",
+     "horas": 0.5,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    }
+   ],
+   "redisenado": [
+    {
+     "paso": "Recibir el encargo y las referencias a la vez",
+     "quien": "Salud",
+     "tipo": "trabajo",
+     "horas": 1.5,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [
+      1,
+      2
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Escribir el borrador con cada afirmación unida a su referencia",
+     "quien": "Salud",
+     "tipo": "trabajo",
+     "horas": 3,
+     "dias": 2,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [
+      3
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Comprobar cada afirmación antes de enviarlo",
+     "quien": "Salud",
+     "tipo": "revision",
+     "horas": 0.75,
+     "dias": 0.5,
+     "recetas": [
+      "R12"
+     ],
+     "decide": null,
+     "viene_de": [
+      4
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Cola de la revisión médico-legal",
+     "quien": "Revisión médico-legal",
+     "tipo": "espera",
+     "horas": 0,
+     "dias": 3,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [
+      5
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    },
+    {
+     "paso": "Revisión médico-legal",
+     "quien": "Revisión médico-legal",
+     "tipo": "decision",
+     "horas": 1,
+     "dias": 1,
+     "recetas": [],
+     "decide": "aprobacion_medico_legal",
+     "viene_de": [
+      6
+     ],
+     "vueltas": 1.1,
+     "dias_vuelta": 3
+    },
+    {
+     "paso": "Entregar al cliente",
+     "quien": "Salud",
+     "tipo": "trabajo",
+     "horas": 0.5,
+     "dias": 1,
+     "recetas": [],
+     "decide": null,
+     "viene_de": [
+      7
+     ],
+     "vueltas": 0.0,
+     "dias_vuelta": 0.0
+    }
+   ],
+   "nativo": [],
+   "ciclos_mes_nativo": 0,
+   "nativo_porque": "",
+   "nativo_depende": "",
+   "papeles": {
+    "Salud": [
+     "Enviar a revisión para descubrir qué falla.",
+     "Comprobar cada afirmación antes de enviar y entregar el borrador con sus referencias unidas.",
+     "Escribir el material y responder de él."
+    ],
+    "Revisión médico-legal": [
+     "Devolver materiales por afirmaciones sin referencia.",
+     "Revisar el fondo, con la referencia de cada afirmación delante.",
+     "Aprobar o no. Su revisión sigue siendo obligatoria."
+    ]
+   },
+   "se_aprende": "Quien entra nuevo aprendía con las devoluciones. Ahora aprende viendo qué afirmaciones marca la comprobación y por qué.",
+   "piloto": {
+    "antes": [
+     21,
+     19,
+     24,
+     20,
+     22,
+     23,
+     21
+    ],
+    "despues": [
+     13,
+     11,
+     12,
+     14,
+     11,
+     12
+    ],
+    "seguidos": true,
+    "pares": 12,
+    "preferidas": 9,
+    "vueltas_antes": 2.1,
+    "vueltas_despues": 1.1
+   }
+  }
+ ],
+ "global": [
+  {
+   "capacidad": "Portal del grupo con varios modelos",
+   "estado": "Adoptada",
+   "nota": "Todos los equipos tienen acceso."
+  },
+  {
+   "capacidad": "Formación común en IA",
+   "estado": "Adoptada",
+   "nota": "Hecha casi por completo. No se ha convertido en uso semanal."
+  },
+  {
+   "capacidad": "Biblioteca de recetas",
+   "estado": "Adaptada aquí",
+   "nota": "Con dueño por equipo, dos tipos de receta y registro de correcciones."
+  },
+  {
+   "capacidad": "Agentes dentro del portal",
+   "estado": "Pendiente",
+   "nota": "Este mercado los probará con los casos que hoy esperan al dato."
+  }
+ ],
+ "personas": {
+  "Medios": {
+   "hace": "Planifica y compra medios para varios clientes a la vez.",
+   "le_importa": "Que el plan salga sin fallos y poder defender cada euro.",
+   "le_frena": "Las semanas se le van en informes y revisiones."
+  },
+  "Datos y medición": {
+   "hace": "Mide qué funcionó y lo explica a quien decide.",
+   "le_importa": "Que el resultado se entienda y cambie una decisión.",
+   "le_frena": "Entrega cifras correctas que luego nadie usa."
+  },
+  "Creatividad": {
+   "hace": "Convierte un briefing en ideas y en piezas.",
+   "le_importa": "Que la idea sea suya y que sea buena.",
+   "le_frena": "Teme que la herramienta iguale todas las ideas."
+  },
+  "Estrategia": {
+   "hace": "Recomienda qué hacer y por qué.",
+   "le_importa": "Llegar al cliente con una recomendación que aguante las preguntas.",
+   "le_frena": "Tiene poco tiempo para poner a prueba lo que recomienda."
+  },
+  "Cuentas": {
+   "hace": "Lleva la relación con el cliente y coordina a los demás equipos.",
+   "le_importa": "No llegar nunca a una reunión sin preparar.",
+   "le_frena": "Vive entre reuniones, actas y peticiones urgentes."
+  },
+  "Salud": {
+   "hace": "Prepara materiales para profesionales sanitarios y pacientes.",
+   "le_importa": "Que cada afirmación esté respaldada antes de la revisión.",
+   "le_frena": "Trabaja con datos sensibles y con una revisión que devuelve muchos materiales."
+  }
+ },
+ "tareas": [
+  {
+   "id": "T01",
+   "equipo": "Medios",
+   "trabajo": "Recomendar el reparto de presupuesto del trimestre",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 6,
+   "minutos": 240,
+   "tiene": [
+    "datos_de_campaña"
+   ],
+   "verbos": [
+    "cuestiona",
+    "compara"
+   ],
+   "palabras": "presupuesto reparto trimestre recomendar canales",
+   "piloto": "A5",
+   "sirve_para": "decidir cuánto va a cada canal"
+  },
+  {
+   "id": "T02",
+   "equipo": "Medios",
+   "trabajo": "Informe semanal de resultados de campaña",
+   "termina": "documento",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 40,
+   "minutos": 60,
+   "tiene": [
+    "datos_de_campaña"
+   ],
+   "verbos": [
+    "prepara",
+    "interpreta"
+   ],
+   "palabras": "informe semanal resultados campaña retorno canal",
+   "piloto": "P1",
+   "sirve_para": "contar al cliente cómo va la campaña"
+  },
+  {
+   "id": "T03",
+   "equipo": "Medios",
+   "trabajo": "Revisar un plan antes de enviarlo",
+   "termina": "documento",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 60,
+   "minutos": 45,
+   "tiene": [
+    "plan"
+   ],
+   "verbos": [
+    "comprueba"
+   ],
+   "palabras": "revisar plan medios enviar calidad fallos",
+   "piloto": "P8",
+   "sirve_para": "enviar un plan sin fallos"
+  },
+  {
+   "id": "T04",
+   "equipo": "Medios",
+   "trabajo": "Plan de medios con precios negociados",
+   "termina": "documento",
+   "dato": "cliente",
+   "contrato_permite_portal": false,
+   "veces_mes": 12,
+   "minutos": 180,
+   "tiene": [
+    "plan"
+   ],
+   "verbos": [
+    "comprueba"
+   ],
+   "palabras": "plan medios precios negociados tarifas",
+   "piloto": null,
+   "sirve_para": "enviar un plan con los precios acordados"
+  },
+  {
+   "id": "T05",
+   "equipo": "Medios",
+   "trabajo": "Preparar la reunión de resultados con el cliente",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 8,
+   "minutos": 90,
+   "tiene": [
+    "datos_de_campaña"
+   ],
+   "verbos": [
+    "anticipa"
+   ],
+   "palabras": "reunión resultados cliente preparar preguntas",
+   "piloto": "A4",
+   "sirve_para": "defender los resultados ante el cliente"
+  },
+  {
+   "id": "T06",
+   "equipo": "Datos y medición",
+   "trabajo": "Informe de retorno por canal",
+   "termina": "documento",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 36,
+   "minutos": 95,
+   "tiene": [
+    "datos_de_campaña"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "informe retorno canal ventas inversión",
+   "piloto": "P1",
+   "sirve_para": "saber qué canal devuelve más por euro"
+  },
+  {
+   "id": "T07",
+   "equipo": "Datos y medición",
+   "trabajo": "Explicar un resultado de medición a quien decide",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 10,
+   "minutos": 90,
+   "tiene": [
+    "resultado"
+   ],
+   "verbos": [
+    "interpreta",
+    "explica"
+   ],
+   "palabras": "explicar resultado medición decisión estudio",
+   "piloto": "A2",
+   "sirve_para": "que el resultado cambie una decisión"
+  },
+  {
+   "id": "T08",
+   "equipo": "Datos y medición",
+   "trabajo": "Elegir el método para medir una campaña",
+   "termina": "decisión",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 4,
+   "minutos": 180,
+   "tiene": [],
+   "verbos": [
+    "compara"
+   ],
+   "palabras": "elegir método medir campaña medición",
+   "piloto": "A7",
+   "sirve_para": "decidir cómo se va a medir"
+  },
+  {
+   "id": "T09",
+   "equipo": "Datos y medición",
+   "trabajo": "Segmentos a partir del CRM del cliente",
+   "termina": "documento",
+   "dato": "cliente_personal",
+   "contrato_permite_portal": false,
+   "veces_mes": 8,
+   "minutos": 390,
+   "tiene": [
+    "datos_del_crm"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "segmentos crm cliente audiencias",
+   "piloto": null,
+   "sirve_para": "decidir a quién se dirige la campaña"
+  },
+  {
+   "id": "T10",
+   "equipo": "Datos y medición",
+   "trabajo": "Primer análisis de una encuesta",
+   "termina": "documento",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 6,
+   "minutos": 120,
+   "tiene": [
+    "respuestas_de_encuesta"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "análisis encuesta respuestas primer",
+   "piloto": null,
+   "sirve_para": "tener una primera lectura de la encuesta"
+  },
+  {
+   "id": "T11",
+   "equipo": "Creatividad",
+   "trabajo": "Abrir caminos a partir de un briefing",
+   "termina": "idea",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 14,
+   "minutos": 180,
+   "tiene": [
+    "briefing"
+   ],
+   "verbos": [
+    "explora"
+   ],
+   "palabras": "abrir caminos briefing ideas territorios concepto",
+   "piloto": "A3",
+   "sirve_para": "elegir por dónde va la idea"
+  },
+  {
+   "id": "T12",
+   "equipo": "Creatividad",
+   "trabajo": "Adaptar una pieza a cinco formatos",
+   "termina": "documento",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 30,
+   "minutos": 120,
+   "tiene": [
+    "pieza"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "adaptar pieza formatos versiones",
+   "piloto": "P4",
+   "sirve_para": "tener la pieza en todos los formatos"
+  },
+  {
+   "id": "T13",
+   "equipo": "Creatividad",
+   "trabajo": "Defender una idea ante el cliente",
+   "termina": "decisión",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 9,
+   "minutos": 120,
+   "tiene": [
+    "propuesta"
+   ],
+   "verbos": [
+    "cuestiona",
+    "anticipa"
+   ],
+   "palabras": "defender idea cliente presentación",
+   "piloto": "A1",
+   "sirve_para": "que la idea salga aprobada"
+  },
+  {
+   "id": "T14",
+   "equipo": "Creatividad",
+   "trabajo": "Comprobar una pieza contra la guía de marca",
+   "termina": "documento",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 25,
+   "minutos": 30,
+   "tiene": [
+    "pieza"
+   ],
+   "verbos": [
+    "comprueba"
+   ],
+   "palabras": "comprobar pieza guía marca",
+   "piloto": null,
+   "sirve_para": "que la pieza respete la marca"
+  },
+  {
+   "id": "T15",
+   "equipo": "Estrategia",
+   "trabajo": "Recomendación estratégica para un cliente",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 5,
+   "minutos": 300,
+   "tiene": [
+    "propuesta"
+   ],
+   "verbos": [
+    "cuestiona"
+   ],
+   "palabras": "recomendación estratégica cliente propuesta",
+   "piloto": "A1",
+   "sirve_para": "recomendar qué hacer y por qué"
+  },
+  {
+   "id": "T16",
+   "equipo": "Estrategia",
+   "trabajo": "Resumen de competencia",
+   "termina": "documento",
+   "dato": "publico",
+   "contrato_permite_portal": true,
+   "veces_mes": 14,
+   "minutos": 55,
+   "tiene": [
+    "fuentes_publicas"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "resumen competencia mercado marcas",
+   "piloto": null,
+   "sirve_para": "saber qué hace la competencia"
+  },
+  {
+   "id": "T17",
+   "equipo": "Estrategia",
+   "trabajo": "Resumen de investigación para un briefing",
+   "termina": "documento",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 12,
+   "minutos": 150,
+   "tiene": [
+    "estudios"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "resumen investigación briefing estudios",
+   "piloto": "P5",
+   "sirve_para": "escribir un briefing con base"
+  },
+  {
+   "id": "T18",
+   "equipo": "Estrategia",
+   "trabajo": "Informe de marca con datos de panel",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 6,
+   "minutos": 170,
+   "tiene": [
+    "resultado"
+   ],
+   "verbos": [
+    "interpreta"
+   ],
+   "palabras": "informe marca panel resultado",
+   "piloto": "A2",
+   "sirve_para": "decidir dónde invertir en marca"
+  },
+  {
+   "id": "T19",
+   "equipo": "Cuentas",
+   "trabajo": "Acta y acciones de una reunión",
+   "termina": "documento",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 70,
+   "minutos": 35,
+   "tiene": [
+    "notas_de_reunion"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "acta acciones reunión notas",
+   "piloto": "P3",
+   "sirve_para": "que cada uno sepa qué le toca"
+  },
+  {
+   "id": "T20",
+   "equipo": "Cuentas",
+   "trabajo": "Preparar una reunión difícil con el cliente",
+   "termina": "decisión",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 12,
+   "minutos": 40,
+   "tiene": [
+    "material_de_la_reunion"
+   ],
+   "verbos": [
+    "anticipa"
+   ],
+   "palabras": "preparar reunión difícil cliente preguntas",
+   "piloto": "A4",
+   "sirve_para": "llegar con las respuestas pensadas"
+  },
+  {
+   "id": "T21",
+   "equipo": "Cuentas",
+   "trabajo": "Responder a una petición de propuesta",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 9,
+   "minutos": 240,
+   "tiene": [
+    "propuesta"
+   ],
+   "verbos": [
+    "cuestiona"
+   ],
+   "palabras": "responder petición propuesta concurso",
+   "piloto": "A1",
+   "sirve_para": "ganar el concurso"
+  },
+  {
+   "id": "T22",
+   "equipo": "Cuentas",
+   "trabajo": "Resumen diario de menciones de marca",
+   "termina": "documento",
+   "dato": "publico",
+   "contrato_permite_portal": true,
+   "veces_mes": 22,
+   "minutos": 25,
+   "tiene": [
+    "menciones"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "resumen diario menciones marca",
+   "piloto": null,
+   "sirve_para": "enterarse a tiempo de lo que se dice"
+  },
+  {
+   "id": "T23",
+   "equipo": "Salud",
+   "trabajo": "Revisar un material antes de la revisión médico-legal",
+   "termina": "documento",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 20,
+   "minutos": 60,
+   "tiene": [
+    "borrador",
+    "referencias_aprobadas"
+   ],
+   "verbos": [
+    "comprueba"
+   ],
+   "palabras": "revisar material revisión médico legal afirmaciones referencias",
+   "piloto": "A6",
+   "sirve_para": "que la revisión no devuelva el material"
+  },
+  {
+   "id": "T24",
+   "equipo": "Salud",
+   "trabajo": "Borrador de material para profesional sanitario",
+   "termina": "documento",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 16,
+   "minutos": 200,
+   "tiene": [
+    "referencias_aprobadas"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "borrador material profesional sanitario",
+   "piloto": "P6",
+   "sirve_para": "tener un primer borrador"
+  },
+  {
+   "id": "T25",
+   "equipo": "Salud",
+   "trabajo": "Analizar las respuestas de una encuesta a pacientes",
+   "termina": "documento",
+   "dato": "cliente_personal",
+   "contrato_permite_portal": false,
+   "veces_mes": 10,
+   "minutos": 180,
+   "tiene": [
+    "respuestas_de_encuesta"
+   ],
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": "analizar respuestas encuesta pacientes",
+   "piloto": null,
+   "sirve_para": "entender qué dicen los pacientes"
+  },
+  {
+   "id": "T26",
+   "equipo": "Salud",
+   "trabajo": "Explicar un estudio a un equipo no médico",
+   "termina": "decisión",
+   "dato": "interno",
+   "contrato_permite_portal": true,
+   "veces_mes": 6,
+   "minutos": 90,
+   "tiene": [
+    "resultado"
+   ],
+   "verbos": [
+    "explica"
+   ],
+   "palabras": "explicar estudio equipo médico resultado",
+   "piloto": "A2",
+   "sirve_para": "que el equipo entienda el estudio"
+  },
+  {
+   "id": "T27",
+   "equipo": "Datos y medición",
+   "trabajo": "Decidir si los datos de un cliente sirven para medir",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 5,
+   "minutos": 120,
+   "tiene": [
+    "datos_de_campaña"
+   ],
+   "verbos": [
+    "comprueba"
+   ],
+   "palabras": "datos sirven medir cliente fundamento modelo",
+   "piloto": null,
+   "sirve_para": "no prometer una medición que los datos no aguantan"
+  },
+  {
+   "id": "T28",
+   "equipo": "Medios",
+   "trabajo": "Convertir un resultado de medición en cambios del plan",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 6,
+   "minutos": 120,
+   "tiene": [
+    "datos_de_campaña"
+   ],
+   "verbos": [
+    "traduce"
+   ],
+   "palabras": "convertir resultado medición cambios plan ajustes",
+   "piloto": null,
+   "sirve_para": "cambiar el plan con lo que dice la medición"
+  },
+  {
+   "id": "T29",
+   "equipo": "Cuentas",
+   "trabajo": "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio",
+   "termina": "decisión",
+   "dato": "cliente",
+   "contrato_permite_portal": true,
+   "veces_mes": 4,
+   "minutos": 180,
+   "tiene": [
+    "briefing_del_concurso"
+   ],
+   "verbos": [
+    "compara",
+    "cuestiona"
+   ],
+   "palabras": "capacidades propuesta nuevo negocio concurso alcance",
+   "piloto": null,
+   "sirve_para": "proponer al cliente solo lo que se puede cumplir"
+  }
+ ],
+ "sesiones": [
+  {
+   "tarea": "T01",
+   "verbo": "cuestiona",
+   "sesiones": 7
+  },
+  {
+   "tarea": "T01",
+   "verbo": "compara",
+   "sesiones": 13
+  },
+  {
+   "tarea": "T02",
+   "verbo": "prepara",
+   "sesiones": 5
+  },
+  {
+   "tarea": "T02",
+   "verbo": "interpreta",
+   "sesiones": 9
+  },
+  {
+   "tarea": "T03",
+   "verbo": "comprueba",
+   "sesiones": 9
+  },
+  {
+   "tarea": "T04",
+   "verbo": "comprueba",
+   "sesiones": 4
+  },
+  {
+   "tarea": "T05",
+   "verbo": "anticipa",
+   "sesiones": 10
+  },
+  {
+   "tarea": "T06",
+   "verbo": "prepara",
+   "sesiones": 2
+  },
+  {
+   "tarea": "T07",
+   "verbo": "interpreta",
+   "sesiones": 6
+  },
+  {
+   "tarea": "T07",
+   "verbo": "explica",
+   "sesiones": 13
+  },
+  {
+   "tarea": "T08",
+   "verbo": "compara",
+   "sesiones": 10
+  },
+  {
+   "tarea": "T09",
+   "verbo": "prepara",
+   "sesiones": 8
+  },
+  {
+   "tarea": "T10",
+   "verbo": "prepara",
+   "sesiones": 7
+  },
+  {
+   "tarea": "T11",
+   "verbo": "explora",
+   "sesiones": 6
+  },
+  {
+   "tarea": "T12",
+   "verbo": "prepara",
+   "sesiones": 8
+  },
+  {
+   "tarea": "T13",
+   "verbo": "cuestiona",
+   "sesiones": 12
+  },
+  {
+   "tarea": "T13",
+   "verbo": "anticipa",
+   "sesiones": 8
+  },
+  {
+   "tarea": "T14",
+   "verbo": "comprueba",
+   "sesiones": 7
+  },
+  {
+   "tarea": "T15",
+   "verbo": "cuestiona",
+   "sesiones": 8
+  },
+  {
+   "tarea": "T16",
+   "verbo": "prepara",
+   "sesiones": 4
+  },
+  {
+   "tarea": "T17",
+   "verbo": "prepara",
+   "sesiones": 9
+  },
+  {
+   "tarea": "T18",
+   "verbo": "interpreta",
+   "sesiones": 13
+  },
+  {
+   "tarea": "T19",
+   "verbo": "prepara",
+   "sesiones": 5
+  },
+  {
+   "tarea": "T20",
+   "verbo": "anticipa",
+   "sesiones": 12
+  },
+  {
+   "tarea": "T21",
+   "verbo": "cuestiona",
+   "sesiones": 6
+  },
+  {
+   "tarea": "T22",
+   "verbo": "prepara",
+   "sesiones": 3
+  },
+  {
+   "tarea": "T23",
+   "verbo": "comprueba",
+   "sesiones": 3
+  },
+  {
+   "tarea": "T24",
+   "verbo": "prepara",
+   "sesiones": 9
+  },
+  {
+   "tarea": "T25",
+   "verbo": "prepara",
+   "sesiones": 5
+  },
+  {
+   "tarea": "T26",
+   "verbo": "explica",
+   "sesiones": 9
+  },
+  {
+   "tarea": "T27",
+   "verbo": "comprueba",
+   "sesiones": 12
+  },
+  {
+   "tarea": "T28",
+   "verbo": "traduce",
+   "sesiones": 7
+  },
+  {
+   "tarea": "T29",
+   "verbo": "compara",
+   "sesiones": 11
+  },
+  {
+   "tarea": "T29",
+   "verbo": "cuestiona",
+   "sesiones": 6
   }
  ],
  "propuestas": [
@@ -772,6 +3017,32 @@
   "liston_reduccion": 0.3,
   "liston_correcciones": 0.15,
   "minimo_mediciones": 10,
-  "entorno_cliente_disponible": false
+  "entorno_cliente_disponible": false,
+  "aumento_minimo_pares": 10,
+  "aumento_azar_maximo": 0.05,
+  "aumento_tope_pares": 20,
+  "aumento_tiempo_maximo": 0.25,
+  "aumento_minimo_dobles": 5,
+  "aumento_acuerdo_minimo": 0.7,
+  "criterio_bajo": 0.1,
+  "criterio_alto": 0.8,
+  "realizacion": 0.5,
+  "proceso_minimo_ciclos": 6,
+  "proceso_reduccion": 0.2,
+  "proceso_trabajo_sin_ciclo": 0.3,
+  "horas_por_dia": 8,
+  "proceso_cobertura": 0.5,
+  "proceso_espera": 0.4,
+  "correlacion_clara": 0.6,
+  "correlacion_minima": 0.3,
+  "mantenimiento_horas_mes": 2.0,
+  "activacion_entregas": 3,
+  "arbol": {
+   "busquedas_por_persona": 0.8,
+   "pct_listo": 45.0,
+   "pct_semanal": 40.0,
+   "repite_de_semanal": 60.0,
+   "pct_aportan": 10.0
+  }
  }
 }

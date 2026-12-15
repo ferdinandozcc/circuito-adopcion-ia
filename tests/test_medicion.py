@@ -45,3 +45,14 @@ def test_las_fuentes_dan_siempre_las_mismas_filas():
     a, b = medicion.Fuentes(), medicion.Fuentes()
     assert a.gasto_semanal_campana("social", "soc-03") == b.gasto_semanal_campana("social", "soc-03")
     assert a.ventas_semanales_por_canal() == b.ventas_semanales_por_canal()
+
+
+def test_el_tiempo_del_programa_cuenta_cada_espera_y_un_bloque_en_paralelo_como_una():
+    _, fuentes = medicion.ejecutar(medicion.programa())
+    assert fuentes.esperas == 8 and len(fuentes.llamadas) == 23
+    assert C["un_programa"]["esperas"] == 8 and C["una_a_una"]["esperas"] == C["una_a_una"]["llamadas_a_fuentes"]
+
+
+def test_el_programa_no_pide_dos_veces_lo_mismo():
+    _, fuentes = medicion.ejecutar(medicion.programa())
+    assert len(fuentes.llamadas) == len(set(fuentes.llamadas))
