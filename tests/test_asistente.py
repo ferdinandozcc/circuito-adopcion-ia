@@ -280,6 +280,19 @@ def test_un_paso_no_cambia_el_estado_que_recibe():
     assert r["estado"]["slots"]["dolor"] == "tarda" and estado["slots"]["dolor"] is None
 
 
+def test_la_portada_lleva_al_asistente_con_la_frase_ya_escrita():
+    portada = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
+    assert portada.index('class="entrada"') < portada.index("Dos entradas")   # es lo primero que se ve
+    assert '<form class="libre" action="equipo.html#asistente" method="get">' in portada and 'name="di"' in portada
+    assert portada.count('href="equipo.html?di=') == len(asistente.EJEMPLOS) and "location.search" in JS
+
+
+@con_node
+def test_los_ejemplos_de_la_pagina_no_acaban_en_un_no_te_entiendo():
+    for frase in asistente.EJEMPLOS:
+        assert conversar({"texto": frase})[0][0]["tipo"] in ("final", "pregunta"), frase
+
+
 def test_la_pagina_no_llama_a_nadie_y_dice_que_no_hay_modelo():
     for prohibido in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML=r.texto", "eval("):
         assert prohibido not in JS

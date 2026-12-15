@@ -10,6 +10,8 @@ El reto de verdad es convertir esa adopción en nuevas formas de trabajar, en pr
 
 Una empresa puede formar a casi toda su plantilla, dar acceso a todos y tener a menos de la mitad usando la IA cada semana. Este repositorio trata de lo que pasa después de la formación.
 
+Lo primero que encuentras en la demo es el prototipo de un asistente de adopción de IA. Hace la primera conversación con cada equipo, la que hoy pide hueco en la agenda de las personas expertas. Le dice a quien escribe en qué trabajo suyo le sirve la IA y cómo pedirlo, y deja escrito para el programa lo que ese equipo necesita.
+
 Tiene dos entradas, porque la adopción tiene dos lados. Cada una es una página, y la portada lleva a las dos.
 
 | | Para tu equipo | Para quien dirige el programa |
@@ -138,7 +140,7 @@ La pestaña de procesos enseña cuatro procesos de principio a fin, como son hoy
 
 ## Si tienes cinco minutos
 
-Abre la demo y sigue las ocho paradas de la portada, en orden. Cada una abre la página que toca y señala dónde mirar. El botón de recorrido completo enseña ocho más.
+Abre la demo. Lo primero que ves es el asistente, con una caja para escribir tu trabajo o tu queja. Debajo está el recorrido, dieciséis paradas en orden. Cada una abre la página que toca y señala dónde mirar, y las ocho primeras son estas.
 
 | Paso | Qué vas a ver | Qué demuestra |
 |---|---|---|
@@ -264,7 +266,7 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta las tres páginas de docs/, asistente.md y hechos.json
-python -m pytest -q            # 263 pruebas
+python -m pytest -q            # 265 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```

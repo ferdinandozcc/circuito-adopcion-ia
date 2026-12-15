@@ -27,6 +27,8 @@ GENERICAS = ["antes", "esto", "todo", "toda", "mucho", "siempre", "nunca", "nada
              "antes", "ante", "desde", "donde", "unas", "unos", "esos", "esas", "ellos", "nuestro", "nuestra", "cada", "tras", "segun", "tipo", "parte", "partir", "nuevo", "nueva",
              "como", "cuando", "quien", "este", "esta", "sobre", "entre", "desde", "hasta", "porque", "puede", "puedan", "saben", "hago", "tengo",
              "quiero", "necesito", "trabajo", "trabajos", "ayuda", "estoy", "estamos", "lleva", "llevo", "llevan", "semana", "lunes", "mañana", "horas", "varias", "cual", "otro", "mismo", "mismas", "paso", "pasa", "encima", "aquí"]
+EJEMPLOS = ["Quiero que me cuestionen el reparto de presupuesto antes de enseñarlo", "El informe semanal de resultados de campaña",
+            "Entrego el análisis y luego nadie cambia nada", "Soy de Cuentas y monto cada semana un parte interno de incidencias de facturación"]
 ACRONIMOS = ["crm", "mmm", "mlr", "kpi", "rfp"]   # siglas de tres letras que la regla de las cuatro letras dejaría fuera
 RITMO = ("Una persona del equipo experto revisa las fichas cada viernes durante media hora, agrupa lo que se repite más de tres veces al mes "
          "y decide qué entra en piloto y qué receta se corrige.")
