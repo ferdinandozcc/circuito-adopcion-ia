@@ -1,0 +1,1405 @@
+{
+ "embudo": {
+  "equipos": [
+   {
+    "equipo": "Medios",
+    "personas": 64,
+    "n": {
+     "acceso": 64,
+     "formadas": 58,
+     "semanal": 27,
+     "repiten": 15,
+     "aportan": 6
+    },
+    "pct": {
+     "acceso": 100.0,
+     "formadas": 90.6,
+     "semanal": 42.2,
+     "repiten": 23.4,
+     "aportan": 9.4
+    },
+    "serie": [
+     12,
+     13,
+     15,
+     16,
+     18,
+     19,
+     21,
+     22,
+     22,
+     24,
+     25,
+     27
+    ],
+    "mayor_caida": "Uso semanal",
+    "puntos_caida": 48.4,
+    "responsables": 6,
+    "responsables_activos": 3,
+    "pct_responsables": 50.0
+   },
+   {
+    "equipo": "Datos y medición",
+    "personas": 28,
+    "n": {
+     "acceso": 28,
+     "formadas": 27,
+     "semanal": 21,
+     "repiten": 17,
+     "aportan": 9
+    },
+    "pct": {
+     "acceso": 100.0,
+     "formadas": 96.4,
+     "semanal": 75.0,
+     "repiten": 60.7,
+     "aportan": 32.1
+    },
+    "serie": [
+     9,
+     11,
+     13,
+     13,
+     14,
+     16,
+     16,
+     18,
+     17,
+     18,
+     21,
+     21
+    ],
+    "mayor_caida": "Aportan",
+    "puntos_caida": 28.6,
+    "responsables": 3,
+    "responsables_activos": 3,
+    "pct_responsables": 100.0
+   },
+   {
+    "equipo": "Creatividad",
+    "personas": 41,
+    "n": {
+     "acceso": 41,
+     "formadas": 33,
+     "semanal": 11,
+     "repiten": 5,
+     "aportan": 1
+    },
+    "pct": {
+     "acceso": 100.0,
+     "formadas": 80.5,
+     "semanal": 26.8,
+     "repiten": 12.2,
+     "aportan": 2.4
+    },
+    "serie": [
+     5,
+     4,
+     4,
+     7,
+     6,
+     6,
+     8,
+     9,
+     8,
+     9,
+     10,
+     11
+    ],
+    "mayor_caida": "Uso semanal",
+    "puntos_caida": 53.7,
+    "responsables": 4,
+    "responsables_activos": 1,
+    "pct_responsables": 25.0
+   },
+   {
+    "equipo": "Estrategia",
+    "personas": 19,
+    "n": {
+     "acceso": 19,
+     "formadas": 18,
+     "semanal": 10,
+     "repiten": 6,
+     "aportan": 2
+    },
+    "pct": {
+     "acceso": 100.0,
+     "formadas": 94.7,
+     "semanal": 52.6,
+     "repiten": 31.6,
+     "aportan": 10.5
+    },
+    "serie": [
+     4,
+     5,
+     5,
+     6,
+     7,
+     6,
+     7,
+     7,
+     7,
+     8,
+     9,
+     10
+    ],
+    "mayor_caida": "Uso semanal",
+    "puntos_caida": 42.1,
+    "responsables": 2,
+    "responsables_activos": 1,
+    "pct_responsables": 50.0
+   },
+   {
+    "equipo": "Cuentas",
+    "personas": 37,
+    "n": {
+     "acceso": 37,
+     "formadas": 35,
+     "semanal": 22,
+     "repiten": 14,
+     "aportan": 5
+    },
+    "pct": {
+     "acceso": 100.0,
+     "formadas": 94.6,
+     "semanal": 59.5,
+     "repiten": 37.8,
+     "aportan": 13.5
+    },
+    "serie": [
+     10,
+     9,
+     11,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     22
+    ],
+    "mayor_caida": "Uso semanal",
+    "puntos_caida": 35.1,
+    "responsables": 4,
+    "responsables_activos": 3,
+    "pct_responsables": 75.0
+   },
+   {
+    "equipo": "Salud",
+    "personas": 22,
+    "n": {
+     "acceso": 22,
+     "formadas": 21,
+     "semanal": 5,
+     "repiten": 2,
+     "aportan": 0
+    },
+    "pct": {
+     "acceso": 100.0,
+     "formadas": 95.5,
+     "semanal": 22.7,
+     "repiten": 9.1,
+     "aportan": 0.0
+    },
+    "serie": [
+     3,
+     2,
+     4,
+     3,
+     4,
+     5,
+     4,
+     4,
+     5,
+     6,
+     5,
+     5
+    ],
+    "mayor_caida": "Uso semanal",
+    "puntos_caida": 72.8,
+    "responsables": 2,
+    "responsables_activos": 0,
+    "pct_responsables": 0.0
+   }
+  ],
+  "personas": 211,
+  "total": {
+   "acceso": 211,
+   "formadas": 192,
+   "semanal": 96,
+   "repiten": 59,
+   "aportan": 23
+  },
+  "pct_total": {
+   "acceso": 100.0,
+   "formadas": 91.0,
+   "semanal": 45.5,
+   "repiten": 28.0,
+   "aportan": 10.9
+  },
+  "semanas": 12,
+  "serie_total": [
+   43,
+   44,
+   52,
+   58,
+   63,
+   67,
+   72,
+   77,
+   77,
+   84,
+   90,
+   96
+  ]
+ },
+ "barreras": {
+  "equipos": [
+   {
+    "equipo": "Medios",
+    "respuestas": 49,
+    "barreras": [
+     {
+      "barrera": "No sé en qué tarea me sirve",
+      "n": 14,
+      "pct": 28.6
+     },
+     {
+      "barrera": "No tengo tiempo para probar",
+      "n": 11,
+      "pct": 22.4
+     },
+     {
+      "barrera": "No sé si puedo usar datos de cliente",
+      "n": 9,
+      "pct": 18.4
+     },
+     {
+      "barrera": "No me fío del resultado",
+      "n": 6,
+      "pct": 12.2
+     },
+     {
+      "barrera": "Mi responsable no lo pide",
+      "n": 5,
+      "pct": 10.2
+     },
+     {
+      "barrera": "Ya tengo mi forma de hacerlo",
+      "n": 4,
+      "pct": 8.2
+     }
+    ],
+    "principal": "No sé en qué tarea me sirve",
+    "accion": "Una hora con dos tareas del propio equipo y una receta ya publicada."
+   },
+   {
+    "equipo": "Datos y medición",
+    "respuestas": 18,
+    "barreras": [
+     {
+      "barrera": "No sé si puedo usar datos de cliente",
+      "n": 6,
+      "pct": 33.3
+     },
+     {
+      "barrera": "No me fío del resultado",
+      "n": 5,
+      "pct": 27.8
+     },
+     {
+      "barrera": "No tengo tiempo para probar",
+      "n": 3,
+      "pct": 16.7
+     },
+     {
+      "barrera": "Ya tengo mi forma de hacerlo",
+      "n": 2,
+      "pct": 11.1
+     },
+     {
+      "barrera": "No sé en qué tarea me sirve",
+      "n": 2,
+      "pct": 11.1
+     },
+     {
+      "barrera": "Mi responsable no lo pide",
+      "n": 0,
+      "pct": 0.0
+     }
+    ],
+    "principal": "No sé si puedo usar datos de cliente",
+    "accion": "Ficha de qué dato puede ir a qué entorno, con un caso que corre donde está el dato."
+   },
+   {
+    "equipo": "Creatividad",
+    "respuestas": 42,
+    "barreras": [
+     {
+      "barrera": "No me fío del resultado",
+      "n": 12,
+      "pct": 28.6
+     },
+     {
+      "barrera": "No sé en qué tarea me sirve",
+      "n": 9,
+      "pct": 21.4
+     },
+     {
+      "barrera": "Ya tengo mi forma de hacerlo",
+      "n": 8,
+      "pct": 19.0
+     },
+     {
+      "barrera": "No tengo tiempo para probar",
+      "n": 6,
+      "pct": 14.3
+     },
+     {
+      "barrera": "Mi responsable no lo pide",
+      "n": 5,
+      "pct": 11.9
+     },
+     {
+      "barrera": "No sé si puedo usar datos de cliente",
+      "n": 2,
+      "pct": 4.8
+     }
+    ],
+    "principal": "No me fío del resultado",
+    "accion": "Enseñar el registro de revisión de una receta y cuántas veces se corrigió."
+   },
+   {
+    "equipo": "Estrategia",
+    "respuestas": 17,
+    "barreras": [
+     {
+      "barrera": "No tengo tiempo para probar",
+      "n": 5,
+      "pct": 29.4
+     },
+     {
+      "barrera": "No me fío del resultado",
+      "n": 4,
+      "pct": 23.5
+     },
+     {
+      "barrera": "No sé en qué tarea me sirve",
+      "n": 3,
+      "pct": 17.6
+     },
+     {
+      "barrera": "Ya tengo mi forma de hacerlo",
+      "n": 2,
+      "pct": 11.8
+     },
+     {
+      "barrera": "Mi responsable no lo pide",
+      "n": 2,
+      "pct": 11.8
+     },
+     {
+      "barrera": "No sé si puedo usar datos de cliente",
+      "n": 1,
+      "pct": 5.9
+     }
+    ],
+    "principal": "No tengo tiempo para probar",
+    "accion": "Piloto de dos semanas dentro de una tarea que ya hacen, sin trabajo añadido."
+   },
+   {
+    "equipo": "Cuentas",
+    "respuestas": 32,
+    "barreras": [
+     {
+      "barrera": "No sé si puedo usar datos de cliente",
+      "n": 10,
+      "pct": 31.2
+     },
+     {
+      "barrera": "No tengo tiempo para probar",
+      "n": 8,
+      "pct": 25.0
+     },
+     {
+      "barrera": "No sé en qué tarea me sirve",
+      "n": 5,
+      "pct": 15.6
+     },
+     {
+      "barrera": "No me fío del resultado",
+      "n": 4,
+      "pct": 12.5
+     },
+     {
+      "barrera": "Ya tengo mi forma de hacerlo",
+      "n": 3,
+      "pct": 9.4
+     },
+     {
+      "barrera": "Mi responsable no lo pide",
+      "n": 2,
+      "pct": 6.2
+     }
+    ],
+    "principal": "No sé si puedo usar datos de cliente",
+    "accion": "Ficha de qué dato puede ir a qué entorno, con un caso que corre donde está el dato."
+   },
+   {
+    "equipo": "Salud",
+    "respuestas": 23,
+    "barreras": [
+     {
+      "barrera": "No sé si puedo usar datos de cliente",
+      "n": 9,
+      "pct": 39.1
+     },
+     {
+      "barrera": "No me fío del resultado",
+      "n": 4,
+      "pct": 17.4
+     },
+     {
+      "barrera": "Mi responsable no lo pide",
+      "n": 4,
+      "pct": 17.4
+     },
+     {
+      "barrera": "No sé en qué tarea me sirve",
+      "n": 3,
+      "pct": 13.0
+     },
+     {
+      "barrera": "No tengo tiempo para probar",
+      "n": 2,
+      "pct": 8.7
+     },
+     {
+      "barrera": "Ya tengo mi forma de hacerlo",
+      "n": 1,
+      "pct": 4.3
+     }
+    ],
+    "principal": "No sé si puedo usar datos de cliente",
+    "accion": "Ficha de qué dato puede ir a qué entorno, con un caso que corre donde está el dato."
+   }
+  ],
+  "grupo": [
+   {
+    "barrera": "No sé si puedo usar datos de cliente",
+    "n": 37,
+    "pct": 20.4
+   },
+   {
+    "barrera": "No sé en qué tarea me sirve",
+    "n": 36,
+    "pct": 19.9
+   },
+   {
+    "barrera": "No me fío del resultado",
+    "n": 35,
+    "pct": 19.3
+   },
+   {
+    "barrera": "No tengo tiempo para probar",
+    "n": 35,
+    "pct": 19.3
+   },
+   {
+    "barrera": "Ya tengo mi forma de hacerlo",
+    "n": 20,
+    "pct": 11.0
+   },
+   {
+    "barrera": "Mi responsable no lo pide",
+    "n": 18,
+    "pct": 9.9
+   }
+  ],
+  "respuestas": 181
+ },
+ "pilotos": {
+  "pilotos": [
+   {
+    "id": "P1",
+    "equipo": "Datos y medición",
+    "tarea": "Informe semanal de retorno por canal",
+    "antes_min": 95,
+    "despues_min": 31,
+    "n": 14,
+    "reduccion_pct": 67.4,
+    "correcciones_pct": 7.1,
+    "corregidas": 1,
+    "decision": "Escalar",
+    "motivo": "Pasa el listón de tiempo y el de calidad.",
+    "usos_mes": 36,
+    "horas_mes": 38.4,
+    "coste_mes_eur": 15.12,
+    "valor_mes_eur": 1444,
+    "coste_por_hora_ahorrada_eur": 0.39,
+    "revisor": true,
+    "dato_permitido": true
+   },
+   {
+    "id": "P2",
+    "equipo": "Medios",
+    "tarea": "Primer borrador de un plan de medios",
+    "antes_min": 180,
+    "despues_min": 108,
+    "n": 12,
+    "reduccion_pct": 40.0,
+    "correcciones_pct": 16.7,
+    "corregidas": 2,
+    "decision": "Arreglar",
+    "motivo": "Ahorra tiempo, pero se corrige demasiado. No se escala así.",
+    "usos_mes": 22,
+    "horas_mes": 26.4,
+    "coste_mes_eur": 20.9,
+    "valor_mes_eur": 982,
+    "coste_por_hora_ahorrada_eur": 0.79,
+    "revisor": true,
+    "dato_permitido": true
+   },
+   {
+    "id": "P3",
+    "equipo": "Cuentas",
+    "tarea": "Acta y acciones de una reunión con cliente",
+    "antes_min": 35,
+    "despues_min": 9,
+    "n": 20,
+    "reduccion_pct": 74.3,
+    "correcciones_pct": 5.0,
+    "corregidas": 1,
+    "decision": "Escalar",
+    "motivo": "Pasa el listón de tiempo y el de calidad.",
+    "usos_mes": 140,
+    "horas_mes": 60.7,
+    "coste_mes_eur": 11.2,
+    "valor_mes_eur": 2294,
+    "coste_por_hora_ahorrada_eur": 0.18,
+    "revisor": true,
+    "dato_permitido": true
+   },
+   {
+    "id": "P4",
+    "equipo": "Creatividad",
+    "tarea": "Versiones de una pieza para cinco formatos",
+    "antes_min": 120,
+    "despues_min": 101,
+    "n": 13,
+    "reduccion_pct": 15.8,
+    "correcciones_pct": 7.7,
+    "corregidas": 1,
+    "decision": "Parar",
+    "motivo": "No llega al listón de tiempo acordado.",
+    "usos_mes": 30,
+    "horas_mes": 9.5,
+    "coste_mes_eur": 48.0,
+    "valor_mes_eur": 313,
+    "coste_por_hora_ahorrada_eur": 5.05,
+    "revisor": true,
+    "dato_permitido": true
+   },
+   {
+    "id": "P5",
+    "equipo": "Estrategia",
+    "tarea": "Resumen de investigación para un briefing",
+    "antes_min": 150,
+    "despues_min": 72,
+    "n": 6,
+    "reduccion_pct": 52.0,
+    "correcciones_pct": 0.0,
+    "corregidas": 0,
+    "decision": "Seguir midiendo",
+    "motivo": "Hay 6 mediciones y hacen falta 10.",
+    "usos_mes": 12,
+    "horas_mes": 15.6,
+    "coste_mes_eur": 6.6,
+    "valor_mes_eur": 586,
+    "coste_por_hora_ahorrada_eur": 0.42,
+    "revisor": true,
+    "dato_permitido": true
+   },
+   {
+    "id": "P6",
+    "equipo": "Salud",
+    "tarea": "Borrador de material para profesional sanitario",
+    "antes_min": 200,
+    "despues_min": 92,
+    "n": 11,
+    "reduccion_pct": 54.0,
+    "correcciones_pct": 9.1,
+    "corregidas": 1,
+    "decision": "En espera",
+    "motivo": "Falta un control. No se decide hasta que esté.",
+    "usos_mes": 16,
+    "horas_mes": 28.8,
+    "coste_mes_eur": 11.2,
+    "valor_mes_eur": 1083,
+    "coste_por_hora_ahorrada_eur": 0.39,
+    "revisor": false,
+    "dato_permitido": true
+   },
+   {
+    "id": "P7",
+    "equipo": "Cuentas",
+    "tarea": "Respuesta a una petición de propuesta",
+    "antes_min": 240,
+    "despues_min": 118.8,
+    "n": 12,
+    "reduccion_pct": 50.5,
+    "correcciones_pct": 41.7,
+    "corregidas": 5,
+    "decision": "Arreglar",
+    "motivo": "Ahorra tiempo, pero se corrige demasiado. No se escala así.",
+    "usos_mes": 9,
+    "horas_mes": 18.2,
+    "coste_mes_eur": 9.9,
+    "valor_mes_eur": 681,
+    "coste_por_hora_ahorrada_eur": 0.54,
+    "revisor": true,
+    "dato_permitido": true
+   },
+   {
+    "id": "P8",
+    "equipo": "Medios",
+    "tarea": "Control de calidad de un plan antes de enviarlo",
+    "antes_min": 45,
+    "despues_min": 19,
+    "n": 15,
+    "reduccion_pct": 57.8,
+    "correcciones_pct": 6.7,
+    "corregidas": 1,
+    "decision": "Escalar",
+    "motivo": "Pasa el listón de tiempo y el de calidad.",
+    "usos_mes": 60,
+    "horas_mes": 26.0,
+    "coste_mes_eur": 12.6,
+    "valor_mes_eur": 975,
+    "coste_por_hora_ahorrada_eur": 0.48,
+    "revisor": true,
+    "dato_permitido": true
+   }
+  ],
+  "cuenta": {
+   "Escalar": 3,
+   "Arreglar": 2,
+   "Parar": 1,
+   "Seguir midiendo": 1,
+   "En espera": 1
+  },
+  "liston_reduccion_pct": 30,
+  "liston_correcciones_pct": 15,
+  "minimo": 10,
+  "coste_hora_eur": 38.0,
+  "horas_mes_escalar": 125.1,
+  "valor_mes_escalar_eur": 4713
+ },
+ "recetas": {
+  "recetas": [
+   {
+    "id": "R2",
+    "nombre": "Acta y acciones de reunión",
+    "dueno": "Cuentas",
+    "version": 1,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Cuentas"
+     }
+    ],
+    "usos_mes": 295,
+    "reutilizan": [
+     "Creatividad",
+     "Datos y medición",
+     "Estrategia",
+     "Medios"
+    ],
+    "minutos": 26,
+    "horas_mes": 127.8,
+    "horas_fuera_mes": 67.1,
+    "revisadas": 120,
+    "correcciones_pct": 5.0
+   },
+   {
+    "id": "R1",
+    "nombre": "Retorno por canal",
+    "dueno": "Datos y medición",
+    "version": 3,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-10-06",
+      "cambio": "Primera versión del piloto.",
+      "aporta": "Datos y medición"
+     },
+     {
+      "v": 2,
+      "fecha": "2026-10-20",
+      "aporta": "Medios",
+      "cambio": "Resta las devoluciones de las ventas. La primera versión sumaba ventas brutas y favorecía a retail media."
+     },
+     {
+      "v": 3,
+      "fecha": "2026-11-10",
+      "aporta": "Cuentas",
+      "cambio": "Deja fuera la semana en curso. El cliente todavía no ha cerrado sus cifras y cambiaban de un día a otro."
+     }
+    ],
+    "usos_mes": 71,
+    "reutilizan": [
+     "Cuentas",
+     "Medios"
+    ],
+    "minutos": 64,
+    "horas_mes": 75.7,
+    "horas_fuera_mes": 37.3,
+    "revisadas": 71,
+    "correcciones_pct": 5.6
+   },
+   {
+    "id": "R4",
+    "nombre": "Resumen de competencia",
+    "dueno": "Estrategia",
+    "version": 1,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Estrategia"
+     }
+    ],
+    "usos_mes": 35,
+    "reutilizan": [
+     "Creatividad",
+     "Cuentas"
+    ],
+    "minutos": 55,
+    "horas_mes": 32.0,
+    "horas_fuera_mes": 19.2,
+    "revisadas": 30,
+    "correcciones_pct": 13.3
+   },
+   {
+    "id": "R5",
+    "nombre": "Glosario del cliente",
+    "dueno": "Cuentas",
+    "version": 1,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Cuentas"
+     }
+    ],
+    "usos_mes": 97,
+    "reutilizan": [
+     "Creatividad",
+     "Datos y medición",
+     "Medios"
+    ],
+    "minutos": 12,
+    "horas_mes": 19.4,
+    "horas_fuera_mes": 11.4,
+    "revisadas": 40,
+    "correcciones_pct": 2.5
+   },
+   {
+    "id": "R3",
+    "nombre": "Control de calidad del plan",
+    "dueno": "Medios",
+    "version": 1,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Medios"
+     }
+    ],
+    "usos_mes": 74,
+    "reutilizan": [
+     "Cuentas"
+    ],
+    "minutos": 26,
+    "horas_mes": 32.1,
+    "horas_fuera_mes": 6.1,
+    "revisadas": 60,
+    "correcciones_pct": 5.0
+   }
+  ],
+  "aportacion": [
+   {
+    "equipo": "Medios",
+    "recetas": 1,
+    "correcciones": 1,
+    "horas_recibidas": 68.6
+   },
+   {
+    "equipo": "Datos y medición",
+    "recetas": 1,
+    "correcciones": 0,
+    "horas_recibidas": 9.6
+   },
+   {
+    "equipo": "Creatividad",
+    "recetas": 0,
+    "correcciones": 0,
+    "horas_recibidas": 21.1
+   },
+   {
+    "equipo": "Estrategia",
+    "recetas": 1,
+    "correcciones": 0,
+    "horas_recibidas": 13.0
+   },
+   {
+    "equipo": "Cuentas",
+    "recetas": 2,
+    "correcciones": 1,
+    "horas_recibidas": 28.8
+   },
+   {
+    "equipo": "Salud",
+    "recetas": 0,
+    "correcciones": 0,
+    "horas_recibidas": 0.0
+   }
+  ],
+  "horas_mes": 287.0,
+  "horas_fuera_mes": 141.1,
+  "reutilizadas": 5
+ },
+ "donde": {
+  "casos": [
+   {
+    "caso": "Informe de retorno por canal",
+    "equipo": "Datos y medición",
+    "dato": "cliente",
+    "contrato_permite_portal": true,
+    "horas_mes": 38,
+    "dato_txt": "De cliente",
+    "entorno": "Portal del grupo",
+    "bloqueado": false,
+    "motivo": "Puede correr hoy."
+   },
+   {
+    "caso": "Acta y acciones de reunión",
+    "equipo": "Cuentas",
+    "dato": "interno",
+    "contrato_permite_portal": true,
+    "horas_mes": 61,
+    "dato_txt": "Interno",
+    "entorno": "Portal del grupo",
+    "bloqueado": false,
+    "motivo": "Puede correr hoy."
+   },
+   {
+    "caso": "Control de calidad del plan",
+    "equipo": "Medios",
+    "dato": "cliente",
+    "contrato_permite_portal": true,
+    "horas_mes": 26,
+    "dato_txt": "De cliente",
+    "entorno": "Portal del grupo",
+    "bloqueado": false,
+    "motivo": "Puede correr hoy."
+   },
+   {
+    "caso": "Resumen de competencia",
+    "equipo": "Estrategia",
+    "dato": "publico",
+    "contrato_permite_portal": true,
+    "horas_mes": 12,
+    "dato_txt": "Público",
+    "entorno": "Portal del grupo",
+    "bloqueado": false,
+    "motivo": "Puede correr hoy."
+   },
+   {
+    "caso": "Cruce de ventas en tienda con inversión",
+    "equipo": "Datos y medición",
+    "dato": "cliente",
+    "contrato_permite_portal": false,
+    "horas_mes": 44,
+    "dato_txt": "De cliente",
+    "entorno": "Entorno del cliente",
+    "bloqueado": true,
+    "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí."
+   },
+   {
+    "caso": "Segmentos a partir del CRM del cliente",
+    "equipo": "Datos y medición",
+    "dato": "cliente_personal",
+    "contrato_permite_portal": false,
+    "horas_mes": 52,
+    "dato_txt": "De cliente, con datos personales",
+    "entorno": "Entorno del cliente",
+    "bloqueado": true,
+    "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí."
+   },
+   {
+    "caso": "Respuesta a encuestas de pacientes",
+    "equipo": "Salud",
+    "dato": "cliente_personal",
+    "contrato_permite_portal": false,
+    "horas_mes": 30,
+    "dato_txt": "De cliente, con datos personales",
+    "entorno": "Entorno del cliente",
+    "bloqueado": true,
+    "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí."
+   },
+   {
+    "caso": "Plan de medios con precios negociados",
+    "equipo": "Medios",
+    "dato": "cliente",
+    "contrato_permite_portal": false,
+    "horas_mes": 35,
+    "dato_txt": "De cliente",
+    "entorno": "Entorno del cliente",
+    "bloqueado": true,
+    "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí."
+   },
+   {
+    "caso": "Versiones de una pieza",
+    "equipo": "Creatividad",
+    "dato": "interno",
+    "contrato_permite_portal": true,
+    "horas_mes": 9,
+    "dato_txt": "Interno",
+    "entorno": "Portal del grupo",
+    "bloqueado": false,
+    "motivo": "Puede correr hoy."
+   },
+   {
+    "caso": "Informe de marca con datos de panel",
+    "equipo": "Estrategia",
+    "dato": "cliente",
+    "contrato_permite_portal": true,
+    "horas_mes": 17,
+    "dato_txt": "De cliente",
+    "entorno": "Portal del grupo",
+    "bloqueado": false,
+    "motivo": "Puede correr hoy."
+   }
+  ],
+  "bloqueados": 4,
+  "horas_bloqueadas_mes": 161,
+  "horas_abiertas_mes": 163,
+  "por_equipo": [
+   [
+    "Datos y medición",
+    96
+   ],
+   [
+    "Medios",
+    35
+   ],
+   [
+    "Salud",
+    30
+   ]
+  ],
+  "entorno_cliente_disponible": false
+ },
+ "propuestas": [
+  {
+   "tarea": "Resumen diario de menciones de marca",
+   "equipo": "Cuentas",
+   "veces_mes": 22,
+   "minutos": 25,
+   "dato": "publico",
+   "parecida": null,
+   "horas_mes": 9.2,
+   "ruta": "Piloto",
+   "motivo": "Se repite más de tres veces al mes y no hay receta parecida.",
+   "dato_txt": "Público"
+  },
+  {
+   "tarea": "Acta de la reunión interna de planificación",
+   "equipo": "Medios",
+   "veces_mes": 8,
+   "minutos": 30,
+   "dato": "interno",
+   "parecida": "R2",
+   "horas_mes": 4.0,
+   "ruta": "Reutilizar",
+   "motivo": "Ya existe la receta R2. Se adapta, no se empieza otra.",
+   "dato_txt": "Interno"
+  },
+  {
+   "tarea": "Informe anual para un cliente",
+   "equipo": "Estrategia",
+   "veces_mes": 1,
+   "minutos": 600,
+   "dato": "cliente",
+   "parecida": null,
+   "horas_mes": 10.0,
+   "ruta": "No ahora",
+   "motivo": "Se hace tres veces al mes o menos. No compensa el piloto.",
+   "dato_txt": "De cliente"
+  },
+  {
+   "tarea": "Comprobar nomenclatura de campañas",
+   "equipo": "Medios",
+   "veces_mes": 40,
+   "minutos": 12,
+   "dato": "interno",
+   "parecida": null,
+   "horas_mes": 8.0,
+   "ruta": "Piloto",
+   "motivo": "Se repite más de tres veces al mes y no hay receta parecida.",
+   "dato_txt": "Interno"
+  },
+  {
+   "tarea": "Traducir un informe al portugués",
+   "equipo": "Cuentas",
+   "veces_mes": 2,
+   "minutos": 90,
+   "dato": "cliente",
+   "parecida": null,
+   "horas_mes": 3.0,
+   "ruta": "No ahora",
+   "motivo": "Se hace tres veces al mes o menos. No compensa el piloto.",
+   "dato_txt": "De cliente"
+  },
+  {
+   "tarea": "Primer análisis de una encuesta",
+   "equipo": "Datos y medición",
+   "veces_mes": 6,
+   "minutos": 120,
+   "dato": "cliente",
+   "parecida": null,
+   "horas_mes": 12.0,
+   "ruta": "Piloto",
+   "motivo": "Se repite más de tres veces al mes y no hay receta parecida.",
+   "dato_txt": "De cliente"
+  }
+ ],
+ "medicion": {
+  "pregunta": "¿Qué canal devolvió más ventas por euro invertido en la campaña de otoño de Lumbre, y qué tabla le enseñarías al cliente?",
+  "una_a_una": {
+   "modo": "Una a una",
+   "turnos": 24,
+   "llamadas_del_modelo": 23,
+   "llamadas_a_fuentes": 23,
+   "herramientas_cargadas": 44,
+   "tokens_definiciones": 5906,
+   "tokens_leidos": 279098,
+   "tokens_escritos": 928,
+   "mayor_contexto_tokens": 18294,
+   "coste_eur": 0.85,
+   "coste_exacto_eur": 0.851214,
+   "segundos": 114.4,
+   "detalle": [
+    {
+     "que": "Llama a buscador_listar_campanas",
+     "lee": 23927,
+     "escribe": 91
+    },
+    {
+     "que": "Llama a buscador_gasto_semanal_campana",
+     "lee": 25552,
+     "escribe": 163
+    },
+    {
+     "que": "Llama a buscador_gasto_semanal_campana",
+     "lee": 27560,
+     "escribe": 163
+    },
+    {
+     "que": "Llama a buscador_gasto_semanal_campana",
+     "lee": 29568,
+     "escribe": 163
+    },
+    {
+     "que": "Llama a buscador_gasto_semanal_campana",
+     "lee": 31577,
+     "escribe": 163
+    },
+    {
+     "que": "Llama a buscador_gasto_semanal_campana",
+     "lee": 33584,
+     "escribe": 163
+    },
+    {
+     "que": "Llama a buscador_gasto_semanal_campana",
+     "lee": 35591,
+     "escribe": 163
+    },
+    {
+     "que": "Llama a social_listar_campanas",
+     "lee": 37599,
+     "escribe": 87
+    },
+    {
+     "que": "Llama a social_gasto_semanal_campana",
+     "lee": 39220,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a social_gasto_semanal_campana",
+     "lee": 41222,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a social_gasto_semanal_campana",
+     "lee": 43226,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a social_gasto_semanal_campana",
+     "lee": 45229,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a social_gasto_semanal_campana",
+     "lee": 47234,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a social_gasto_semanal_campana",
+     "lee": 49238,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a retail_listar_campanas",
+     "lee": 51242,
+     "escribe": 87
+    },
+    {
+     "que": "Llama a retail_gasto_semanal_campana",
+     "lee": 52863,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a retail_gasto_semanal_campana",
+     "lee": 54868,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a retail_gasto_semanal_campana",
+     "lee": 56870,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a retail_gasto_semanal_campana",
+     "lee": 58872,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a retail_gasto_semanal_campana",
+     "lee": 60869,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a retail_gasto_semanal_campana",
+     "lee": 62868,
+     "escribe": 159
+    },
+    {
+     "que": "Llama a ventas_semanales_por_canal",
+     "lee": 64871,
+     "escribe": 103
+    },
+    {
+     "que": "Llama a ventas_devoluciones_semanales_por_canal",
+     "lee": 69565,
+     "escribe": 116
+    },
+    {
+     "que": "Suma las filas que ha leído y redacta la respuesta",
+     "lee": 73175,
+     "escribe": 341
+    }
+   ],
+   "quien_suma": "El modelo, leyendo las filas",
+   "filas_leidas": 330
+  },
+  "un_programa": {
+   "modo": "Un programa",
+   "turnos": 3,
+   "llamadas_del_modelo": 2,
+   "llamadas_a_fuentes": 24,
+   "herramientas_cargadas": 2,
+   "tokens_definiciones": 153,
+   "tokens_leidos": 1307,
+   "tokens_escritos": 404,
+   "mayor_contexto_tokens": 718,
+   "coste_eur": 0.01,
+   "coste_exacto_eur": 0.009981,
+   "segundos": 12.8,
+   "detalle": [
+    {
+     "que": "Busca las funciones que necesita",
+     "lee": 912,
+     "escribe": 115
+    },
+    {
+     "que": "Escribe el programa y lo manda a ejecutar",
+     "lee": 1444,
+     "escribe": 1161
+    },
+    {
+     "que": "Lee la tabla final y redacta la respuesta",
+     "lee": 2873,
+     "escribe": 341
+    }
+   ],
+   "quien_suma": "El programa, que queda registrado",
+   "filas_leidas": 3
+  },
+  "tabla": [
+   {
+    "canal": "buscador",
+    "gasto_eur": 166717,
+    "ventas_eur": 535927,
+    "ventas_por_euro": 3.21
+   },
+   {
+    "canal": "retail",
+    "gasto_eur": 88153,
+    "ventas_eur": 261593,
+    "ventas_por_euro": 2.97
+   },
+   {
+    "canal": "social",
+    "gasto_eur": 132327,
+    "ventas_eur": 348108,
+    "ventas_por_euro": 2.63
+   }
+  ],
+  "respuesta": "El canal con más ventas netas por euro es buscador, con 3.21 euros por euro invertido. buscador: 166717 de gasto, 535927 de ventas netas, 3.21 por euro. retail: 88153 de gasto, 261593 de ventas netas, 2.97 por euro. social: 132327 de gasto, 348108 de ventas netas, 2.63 por euro. Queda fuera la semana en curso, que el cliente no ha cerrado.",
+  "programa": "# Receta R1, versión 3. Deja fuera la semana en curso. Corrección aportada por Cuentas.\nabiertas = {f[\"semana\"] for f in fuentes.ventas_semanales_por_canal() if not f[\"cerrada\"]}\n\ngasto = {}\nfor plataforma in (\"buscador\", \"social\", \"retail\"):\n    campanas = fuentes.listar_campanas(plataforma)\n    bloques = fuentes.en_paralelo([(\"gasto_semanal_campana\", plataforma, c[\"id\"]) for c in campanas])\n    gasto[plataforma] = sum(f[\"gasto_eur\"] for bloque in bloques for f in bloque if f[\"semana\"] not in abiertas)\n\nventas = {}\nfor f in fuentes.ventas_semanales_por_canal():\n    if f[\"semana\"] not in abiertas:\n        ventas[f[\"canal\"]] = ventas.get(f[\"canal\"], 0) + f[\"ventas_eur\"]\nfor f in fuentes.devoluciones_semanales_por_canal():\n    if f[\"semana\"] not in abiertas:\n        ventas[f[\"canal\"]] -= f[\"devoluciones_eur\"]\n\nresultado = sorted(\n    ({\"canal\": c, \"gasto_eur\": round(gasto[c]), \"ventas_eur\": round(ventas[c]),\n      \"ventas_por_euro\": round(ventas[c] / gasto[c], 2)} for c in gasto),\n    key=lambda fila: -fila[\"ventas_por_euro\"])\n",
+  "versiones": [
+   {
+    "v": 1,
+    "tabla": [
+     {
+      "canal": "retail",
+      "gasto_eur": 96013,
+      "ventas_eur": 361447,
+      "ventas_por_euro": 3.76
+     },
+     {
+      "canal": "buscador",
+      "gasto_eur": 181772,
+      "ventas_eur": 610573,
+      "ventas_por_euro": 3.36
+     },
+     {
+      "canal": "social",
+      "gasto_eur": 143181,
+      "ventas_eur": 429678,
+      "ventas_por_euro": 3.0
+     }
+    ],
+    "primero": "retail"
+   },
+   {
+    "v": 2,
+    "tabla": [
+     {
+      "canal": "buscador",
+      "gasto_eur": 181772,
+      "ventas_eur": 575223,
+      "ventas_por_euro": 3.16
+     },
+     {
+      "canal": "retail",
+      "gasto_eur": 96013,
+      "ventas_eur": 282321,
+      "ventas_por_euro": 2.94
+     },
+     {
+      "canal": "social",
+      "gasto_eur": 143181,
+      "ventas_eur": 390589,
+      "ventas_por_euro": 2.73
+     }
+    ],
+    "primero": "buscador"
+   },
+   {
+    "v": 3,
+    "tabla": [
+     {
+      "canal": "buscador",
+      "gasto_eur": 166717,
+      "ventas_eur": 535927,
+      "ventas_por_euro": 3.21
+     },
+     {
+      "canal": "retail",
+      "gasto_eur": 88153,
+      "ventas_eur": 261593,
+      "ventas_por_euro": 2.97
+     },
+     {
+      "canal": "social",
+      "gasto_eur": 132327,
+      "ventas_eur": 348108,
+      "ventas_por_euro": 2.63
+     }
+    ],
+    "primero": "buscador"
+   }
+  ],
+  "supuestos": {
+   "caracteres_por_token": 4,
+   "eur_millon_entrada": 3.0,
+   "eur_millon_salida": 15.0,
+   "segundos_por_turno": 4.0,
+   "segundos_por_llamada": 0.8
+  },
+  "veces_menos_lectura": 213.5,
+  "veces_menos_coste": 85.3,
+  "herramientas_totales": 44
+ },
+ "comite": {
+  "fecha": "2026-12-15",
+  "personas": 211,
+  "pct_formadas": 91.0,
+  "pct_semanal": 45.5,
+  "pct_repiten": 28.0,
+  "pct_aportan": 10.9,
+  "equipo_menor_uso": "Salud",
+  "pct_menor_uso": 22.7,
+  "barrera_principal": "No sé si puedo usar datos de cliente",
+  "pct_barrera_principal": 20.4,
+  "pilotos": 8,
+  "escalar": [
+   "Informe semanal de retorno por canal",
+   "Acta y acciones de una reunión con cliente",
+   "Control de calidad de un plan antes de enviarlo"
+  ],
+  "arreglar": [
+   "Primer borrador de un plan de medios",
+   "Respuesta a una petición de propuesta"
+  ],
+  "parar": [
+   "Versiones de una pieza para cinco formatos"
+  ],
+  "en_espera": [
+   "Borrador de material para profesional sanitario"
+  ],
+  "n_escalar": 3,
+  "horas_mes_escalar": 125.1,
+  "valor_mes_escalar_eur": 4713,
+  "recetas": 5,
+  "recetas_reutilizadas": 5,
+  "horas_fuera_mes": 141.1,
+  "casos_bloqueados": 4,
+  "horas_bloqueadas_mes": 161,
+  "turnos_una_a_una": 24,
+  "turnos_un_programa": 3,
+  "coste_una_a_una_eur": 0.85,
+  "coste_un_programa_eur": 0.01
+ }
+}
