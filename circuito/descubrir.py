@@ -96,7 +96,8 @@ def frase(tarea: dict, cadena: list[dict]) -> str:
     else:
         marcas = [orden[0]] + [orden[1]] * (len(cadena) - 2) + [orden[2]]
         pasos = " ".join(f"{m}, con {r['llamada']}, {r['paso']}." for m, r in zip(marcas, cadena, strict=True))
-    return (f"Tengo que {tarea['trabajo'][0].lower()}{tarea['trabajo'][1:]}. {pasos} Es para {tarea['sirve_para']}. "
+    # El trabajo va tal cual, como primera frase. Unos se llaman con un verbo y otros con un nombre, y así valen los dos.
+    return (f"{tarea['trabajo']}. {pasos} Es para {tarea['sirve_para']}. "
             f"Lo que queda en mis manos es {cadena[-1]['tuyo'][0].lower()}{cadena[-1]['tuyo'][1:]}")
 
 
@@ -218,7 +219,8 @@ def demanda(g: dict) -> dict:
                            "pct_aumenta": calculo.pct(sum(f["sesiones"] for f in suyas if f["tipo"] == "aumenta"), n),
                            "pct_listo": calculo.pct(sum(f["sesiones"] for f in suyas if f["paso"] == "Puedes usarla hoy"), n),
                            "mas_pedido": top["trabajo"], "mas_pedido_tipo": top["tipo"]})
-    huecos = sorted((f for f in filas if f["sin_receta"] or f["parado"]), key=lambda f: -f["sesiones"])
+    # Lo que todavía no se puede usar. Sin receta, parado por el dato, o con una receta escrita que nadie ha medido.
+    huecos = sorted((f for f in filas if f["sin_receta"] or f["parado"] or f["paso"] == "Proponlo como piloto"), key=lambda f: -f["sesiones"])
     salidas: dict[str, int] = {}
     for f in filas:
         salidas[f["paso"]] = salidas.get(f["paso"], 0) + f["sesiones"]

@@ -86,3 +86,8 @@ def test_cada_hipotesis_se_comprueba_con_lo_que_dice_que_la_desmentiria():
     for e in g["equipos"]:  # si formarse y usarla fueran de la mano, la primera hipótesis cae
         e["formadas"] = e["uso_semanal"][-1]
     assert not arranque.hipotesis(g)[0]["se_sostiene"]
+
+
+def test_una_relacion_que_es_puro_ruido_no_sostiene_la_hipotesis_de_la_oferta():
+    assert G["supuestos"]["correlacion_minima"] > 0
+    assert not arranque.hipotesis(G)[2]["se_sostiene"]

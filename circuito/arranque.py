@@ -140,7 +140,7 @@ def hipotesis(g: dict) -> list[dict]:
          "Que los equipos que más encuentran no fueran los que más la usan.",
          f"El {es(d['pct_sin_salida'])}% de las búsquedas no encontró algo que usar. "
          f"La relación entre encontrar y usar, equipo a equipo, es de {es(oferta_uso, 2)} en la misma escala.",
-         d["pct_sin_salida"] >= 20 and oferta_uso > 0),
+         d["pct_sin_salida"] >= 20 and oferta_uso >= s["correlacion_minima"]),
         ("Una receta vale más cuando la usa otro equipo", "Una parte grande de los usos ocurre fuera del equipo que la mantiene.",
          "Que menos de una cuarta parte de los usos saliera del equipo que la creó.",
          f"El {es(r['permeabilidad_pct'])}% de los usos ocurre fuera del equipo que mantiene la receta.", r["permeabilidad_pct"] >= 25),

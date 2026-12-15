@@ -61,7 +61,7 @@ def redactar(h: dict) -> list[tuple[str, str]]:
         ("Escalar, porque el trabajo sale mejor", f"{_lista(h['aumento_escalar'])}. En {es(h['aumento_preferidas'])} de {es(h['aumento_pares'])} comparaciones a ciegas "
                                                   f"se prefirió el trabajo hecho con la receta, hay {es(h['aumento_vueltas_mes'])} vueltas de revisión menos al mes y la persona cambió su trabajo el {es(h['aumento_cambio_pct'])}% de las veces."),
         ("Escalar, porque ahorra tiempo", f"{_lista(h['escalar'])}. Entre los {es(h['n_escalar'])} ahorran {es(h['horas_mes_escalar'])} horas al mes, "
-                                f"unos {es(h['valor_mes_escalar_eur'])} euros netos al mes contando solo el {es(h['realizacion_pct'])}% de esas horas y restando el mantenimiento."),
+                                f"unos {es(h['valor_mes_escalar_eur'])} euros netos al mes contando solo el {es(h['realizacion_pct'])}% de esas horas y restando el coste de uso y el mantenimiento."),
         ("Arreglar antes de escalar", f"{_lista(h['arreglar'])}. Ahorran tiempo, pero se corrigen más de lo acordado."),
         ("Parar", f"{_lista(h['parar'])}. No llegó al listón fijado antes de empezar."),
         ("Asignar un revisor", f"{_lista(h['en_espera'])}. No se decide hasta que tenga quien lo revise."),

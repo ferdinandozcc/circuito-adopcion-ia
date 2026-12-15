@@ -64,6 +64,7 @@ def test_la_frase_nombra_cada_receta_de_la_cadena_y_lo_que_decide_la_persona():
         if r["cadena"]:
             assert all(p["llamada"] in r["frase"] for p in r["cadena"])
             assert "Lo que queda en mis manos" in r["frase"] and ":" not in r["frase"]
+            assert r["frase"].startswith(r["trabajo"] + ". ") and "Tengo que" not in r["frase"]
 
 
 @pytest.mark.parametrize(("ident", "paso"), [
@@ -181,7 +182,11 @@ def test_la_demanda_cuadra_con_las_busquedas():
     d = descubrir.demanda(G)
     assert d["sesiones"] == sum(s["sesiones"] for s in G["sesiones"]) == sum(f["sesiones"] for f in d["por_equipo"])
     assert d["sesiones"] == sum(n for _, n in d["salidas"])
-    assert all(f["paso"] != "Puedes usarla hoy" for f in d["huecos"])
+    assert all(f["paso"] not in ("Puedes usarla hoy", "Súmate al piloto") for f in d["huecos"])
+    salidas = dict(d["salidas"])
+    for paso in ("Proponlo como piloto", "Espera al entorno del cliente", "Se probó y se paró"):  # las dos cajas de la pestaña cuadran
+        assert sum(f["sesiones"] for f in d["huecos"] if f["paso"] == paso) == salidas.get(paso, 0), paso
+    assert d["sesiones_sin_salida"] == sum(f["sesiones"] for f in d["huecos"])
 
 
 def test_las_busquedas_no_guardan_a_nadie():

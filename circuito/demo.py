@@ -248,7 +248,7 @@ def generar() -> dict:
                       "minimo_mediciones": 10, "entorno_cliente_disponible": False,
                       "aumento_minimo_pares": 10, "aumento_azar_maximo": 0.05, "aumento_tope_pares": 20, "aumento_tiempo_maximo": 0.25,
                       "aumento_minimo_dobles": 5, "aumento_acuerdo_minimo": 0.70, "criterio_bajo": 0.10, "criterio_alto": 0.80,
-                      "realizacion": 0.5, "correlacion_clara": 0.6, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
+                      "realizacion": 0.5, "correlacion_clara": 0.6, "correlacion_minima": 0.3, "mantenimiento_horas_mes": 2.0, "activacion_entregas": 3,
                       "arbol": {"busquedas_por_persona": 0.8, "pct_listo": 45.0, "pct_semanal": 40.0, "repite_de_semanal": 60.0,
                                 "pct_aportan": 10.0}},
     }

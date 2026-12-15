@@ -1913,6 +1913,7 @@
   "criterio_alto": 0.8,
   "realizacion": 0.5,
   "correlacion_clara": 0.6,
+  "correlacion_minima": 0.3,
   "mantenimiento_horas_mes": 2.0,
   "activacion_entregas": 3,
   "arbol": {

@@ -1091,7 +1091,7 @@
     "Estrategia"
    ],
    "falta": [],
-   "frase": "Tengo que recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Después, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para decidir cuánto va a cada canal. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "frase": "Recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Después, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para decidir cuánto va a cada canal. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -1171,7 +1171,7 @@
     "Datos y medición"
    ],
    "falta": [],
-   "frase": "Tengo que recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Es para decidir cuánto va a cada canal. Lo que queda en mis manos es elegir el reparto y defenderlo.",
+   "frase": "Recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Es para decidir cuánto va a cada canal. Lo que queda en mis manos es elegir el reparto y defenderlo.",
    "tuyo": "Elegir el reparto y defenderlo.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -1237,7 +1237,7 @@
     "Datos y medición"
    ],
    "falta": [],
-   "frase": "Tengo que informe semanal de resultados de campaña. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para contar al cliente cómo va la campaña. Lo que queda en mis manos es decidir qué significa la tabla y qué se le cuenta al cliente.",
+   "frase": "Informe semanal de resultados de campaña. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para contar al cliente cómo va la campaña. Lo que queda en mis manos es decidir qué significa la tabla y qué se le cuenta al cliente.",
    "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente.",
    "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
    "piloto": {
@@ -1317,7 +1317,7 @@
     "Datos y medición"
    ],
    "falta": [],
-   "frase": "Tengo que informe semanal de resultados de campaña. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para contar al cliente cómo va la campaña. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "frase": "Informe semanal de resultados de campaña. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para contar al cliente cómo va la campaña. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -1381,7 +1381,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que revisar un plan antes de enviarlo. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan sin fallos. Lo que queda en mis manos es decidir qué fallos importan y corregirlos.",
+   "frase": "Revisar un plan antes de enviarlo. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan sin fallos. Lo que queda en mis manos es decidir qué fallos importan y corregirlos.",
    "tuyo": "Decidir qué fallos importan y corregirlos.",
    "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
    "piloto": {
@@ -1445,7 +1445,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que plan de medios con precios negociados. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan con los precios acordados. Lo que queda en mis manos es decidir qué fallos importan y corregirlos.",
+   "frase": "Plan de medios con precios negociados. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan con los precios acordados. Lo que queda en mis manos es decidir qué fallos importan y corregirlos.",
    "tuyo": "Decidir qué fallos importan y corregirlos.",
    "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
    "piloto": {
@@ -1526,7 +1526,7 @@
     "Datos y medición"
    ],
    "falta": [],
-   "frase": "Tengo que preparar la reunión de resultados con el cliente. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para defender los resultados ante el cliente. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
+   "frase": "Preparar la reunión de resultados con el cliente. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para defender los resultados ante el cliente. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
    "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -1590,7 +1590,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que informe de retorno por canal. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para saber qué canal devuelve más por euro. Lo que queda en mis manos es decidir qué significa la tabla y qué se le cuenta al cliente.",
+   "frase": "Informe de retorno por canal. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para saber qué canal devuelve más por euro. Lo que queda en mis manos es decidir qué significa la tabla y qué se le cuenta al cliente.",
    "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente.",
    "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
    "piloto": {
@@ -1654,7 +1654,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "frase": "Explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -1718,7 +1718,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "frase": "Explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -1921,7 +1921,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que abrir caminos a partir de un briefing. Con /territorios, explora cinco territorios distintos a partir del briefing. Es para elegir por dónde va la idea. Lo que queda en mis manos es elegir, mezclar y descartar. La idea sigue siendo del equipo.",
+   "frase": "Abrir caminos a partir de un briefing. Con /territorios, explora cinco territorios distintos a partir del briefing. Es para elegir por dónde va la idea. Lo que queda en mis manos es elegir, mezclar y descartar. La idea sigue siendo del equipo.",
    "tuyo": "Elegir, mezclar y descartar. La idea sigue siendo del equipo.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2036,7 +2036,7 @@
     "Estrategia"
    ],
    "falta": [],
-   "frase": "Tengo que defender una idea ante el cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para que la idea salga aprobada. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "frase": "Defender una idea ante el cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para que la idea salga aprobada. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2102,7 +2102,7 @@
     "Cuentas"
    ],
    "falta": [],
-   "frase": "Tengo que defender una idea ante el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para que la idea salga aprobada. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
+   "frase": "Defender una idea ante el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para que la idea salga aprobada. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
    "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2211,7 +2211,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que recomendación estratégica para un cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para recomendar qué hacer y por qué. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "frase": "Recomendación estratégica para un cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para recomendar qué hacer y por qué. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2275,7 +2275,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que resumen de competencia. Con /resumen-de-competencia, prepara el resumen de lo que ha hecho la competencia. Es para saber qué hace la competencia. Lo que queda en mis manos es juzgar qué movimiento importa para tu cliente.",
+   "frase": "Resumen de competencia. Con /resumen-de-competencia, prepara el resumen de lo que ha hecho la competencia. Es para saber qué hace la competencia. Lo que queda en mis manos es juzgar qué movimiento importa para tu cliente.",
    "tuyo": "Juzgar qué movimiento importa para tu cliente.",
    "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
    "piloto": null,
@@ -2335,7 +2335,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que resumen de investigación para un briefing. Con /resumen-de-investigacion, prepara el resumen de la investigación para el briefing. Es para escribir un briefing con base. Lo que queda en mis manos es elegir qué hallazgo sostiene el briefing.",
+   "frase": "Resumen de investigación para un briefing. Con /resumen-de-investigacion, prepara el resumen de la investigación para el briefing. Es para escribir un briefing con base. Lo que queda en mis manos es elegir qué hallazgo sostiene el briefing.",
    "tuyo": "Elegir qué hallazgo sostiene el briefing.",
    "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
    "piloto": {
@@ -2401,7 +2401,7 @@
     "Datos y medición"
    ],
    "falta": [],
-   "frase": "Tengo que informe de marca con datos de panel. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para decidir dónde invertir en marca. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "frase": "Informe de marca con datos de panel. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para decidir dónde invertir en marca. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2465,7 +2465,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que acta y acciones de una reunión. Con /acta-y-acciones, prepara el acta con las acciones y quién las lleva. Es para que cada uno sepa qué le toca. Lo que queda en mis manos es confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
+   "frase": "Acta y acciones de una reunión. Con /acta-y-acciones, prepara el acta con las acciones y quién las lleva. Es para que cada uno sepa qué le toca. Lo que queda en mis manos es confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
    "tuyo": "Confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
    "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
    "piloto": {
@@ -2529,7 +2529,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que preparar una reunión difícil con el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para llegar con las respuestas pensadas. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
+   "frase": "Preparar una reunión difícil con el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para llegar con las respuestas pensadas. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
    "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2595,7 +2595,7 @@
     "Estrategia"
    ],
    "falta": [],
-   "frase": "Tengo que responder a una petición de propuesta. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para ganar el concurso. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "frase": "Responder a una petición de propuesta. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para ganar el concurso. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2704,7 +2704,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que revisar un material antes de la revisión médico-legal. Con /comprobacion-de-afirmaciones, comprueba cada afirmación contra las referencias aprobadas. Es para que la revisión no devuelva el material. Lo que queda en mis manos es decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
+   "frase": "Revisar un material antes de la revisión médico-legal. Con /comprobacion-de-afirmaciones, comprueba cada afirmación contra las referencias aprobadas. Es para que la revisión no devuelva el material. Lo que queda en mis manos es decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
    "tuyo": "Decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2864,7 +2864,7 @@
     "Datos y medición"
    ],
    "falta": [],
-   "frase": "Tengo que explicar un estudio a un equipo no médico. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el equipo entienda el estudio. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "frase": "Explicar un estudio a un equipo no médico. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el equipo entienda el estudio. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": {
@@ -2928,7 +2928,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que decidir si los datos de un cliente sirven para medir. Con /el-dato-aguanta-la-pregunta, comprueba si estos datos pueden contestar la pregunta antes de medir nada. Es para no prometer una medición que los datos no aguantan. Lo que queda en mis manos es decidir si se mide, si se mide otra cosa o si se pide más dato.",
+   "frase": "Decidir si los datos de un cliente sirven para medir. Con /el-dato-aguanta-la-pregunta, comprueba si estos datos pueden contestar la pregunta antes de medir nada. Es para no prometer una medición que los datos no aguantan. Lo que queda en mis manos es decidir si se mide, si se mide otra cosa o si se pide más dato.",
    "tuyo": "Decidir si se mide, si se mide otra cosa o si se pide más dato.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": null,
@@ -3004,7 +3004,7 @@
     "Datos y medición"
    ],
    "falta": [],
-   "frase": "Tengo que convertir un resultado de medición en cambios del plan. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /de-la-medicion-al-plan, traduce el resultado a cambios concretos del plan, sin jerga. Es para cambiar el plan con lo que dice la medición. Lo que queda en mis manos es decidir qué cambio se hace. Medición explica, Medios decide.",
+   "frase": "Convertir un resultado de medición en cambios del plan. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /de-la-medicion-al-plan, traduce el resultado a cambios concretos del plan, sin jerga. Es para cambiar el plan con lo que dice la medición. Lo que queda en mis manos es decidir qué cambio se hace. Medición explica, Medios decide.",
    "tuyo": "Decidir qué cambio se hace. Medición explica, Medios decide.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": null,
@@ -3064,7 +3064,7 @@
    "mezcla": false,
    "otros_equipos": [],
    "falta": [],
-   "frase": "Tengo que decidir qué capacidades de IA entran en una propuesta de nuevo negocio. Con /ia-en-una-propuesta, compara dos o tres alcances de IA que se pueden cumplir de verdad. Es para proponer al cliente solo lo que se puede cumplir. Lo que queda en mis manos es elegir el alcance y responder de él ante el cliente.",
+   "frase": "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio. Con /ia-en-una-propuesta, compara dos o tres alcances de IA que se pueden cumplir de verdad. Es para proponer al cliente solo lo que se puede cumplir. Lo que queda en mis manos es elegir el alcance y responder de él ante el cliente.",
    "tuyo": "Elegir el alcance y responder de él ante el cliente.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": null,
@@ -3140,7 +3140,7 @@
     "Estrategia"
    ],
    "falta": [],
-   "frase": "Tengo que decidir qué capacidades de IA entran en una propuesta de nuevo negocio. Primero, con /ia-en-una-propuesta, compara dos o tres alcances de IA que se pueden cumplir de verdad. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para proponer al cliente solo lo que se puede cumplir. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "frase": "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio. Primero, con /ia-en-una-propuesta, compara dos o tres alcances de IA que se pueden cumplir de verdad. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para proponer al cliente solo lo que se puede cumplir. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
    "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
    "piloto": null,
@@ -3220,7 +3220,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que revisar un plan antes de enviarlo. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan sin fallos. Lo que queda en mis manos es decidir qué fallos importan y corregirlos.",
+     "frase": "Revisar un plan antes de enviarlo. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan sin fallos. Lo que queda en mis manos es decidir qué fallos importan y corregirlos.",
      "tuyo": "Decidir qué fallos importan y corregirlos.",
      "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
      "piloto": {
@@ -3286,7 +3286,7 @@
       "Datos y medición"
      ],
      "falta": [],
-     "frase": "Tengo que informe semanal de resultados de campaña. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para contar al cliente cómo va la campaña. Lo que queda en mis manos es decidir qué significa la tabla y qué se le cuenta al cliente.",
+     "frase": "Informe semanal de resultados de campaña. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para contar al cliente cómo va la campaña. Lo que queda en mis manos es decidir qué significa la tabla y qué se le cuenta al cliente.",
      "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente.",
      "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
      "piloto": {
@@ -3350,7 +3350,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que plan de medios con precios negociados. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan con los precios acordados. Lo que queda en mis manos es decidir qué fallos importan y corregirlos.",
+     "frase": "Plan de medios con precios negociados. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan con los precios acordados. Lo que queda en mis manos es decidir qué fallos importan y corregirlos.",
      "tuyo": "Decidir qué fallos importan y corregirlos.",
      "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
      "piloto": {
@@ -3432,7 +3432,7 @@
       "Datos y medición"
      ],
      "falta": [],
-     "frase": "Tengo que informe semanal de resultados de campaña. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para contar al cliente cómo va la campaña. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "frase": "Informe semanal de resultados de campaña. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para contar al cliente cómo va la campaña. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -3513,7 +3513,7 @@
       "Datos y medición"
      ],
      "falta": [],
-     "frase": "Tengo que preparar la reunión de resultados con el cliente. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para defender los resultados ante el cliente. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
+     "frase": "Preparar la reunión de resultados con el cliente. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para defender los resultados ante el cliente. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
      "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -3608,7 +3608,7 @@
       "Estrategia"
      ],
      "falta": [],
-     "frase": "Tengo que recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Después, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para decidir cuánto va a cada canal. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "frase": "Recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Después, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para decidir cuánto va a cada canal. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -3688,7 +3688,7 @@
       "Datos y medición"
      ],
      "falta": [],
-     "frase": "Tengo que recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Es para decidir cuánto va a cada canal. Lo que queda en mis manos es elegir el reparto y defenderlo.",
+     "frase": "Recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Es para decidir cuánto va a cada canal. Lo que queda en mis manos es elegir el reparto y defenderlo.",
      "tuyo": "Elegir el reparto y defenderlo.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -3768,7 +3768,7 @@
       "Datos y medición"
      ],
      "falta": [],
-     "frase": "Tengo que convertir un resultado de medición en cambios del plan. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /de-la-medicion-al-plan, traduce el resultado a cambios concretos del plan, sin jerga. Es para cambiar el plan con lo que dice la medición. Lo que queda en mis manos es decidir qué cambio se hace. Medición explica, Medios decide.",
+     "frase": "Convertir un resultado de medición en cambios del plan. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /de-la-medicion-al-plan, traduce el resultado a cambios concretos del plan, sin jerga. Es para cambiar el plan con lo que dice la medición. Lo que queda en mis manos es decidir qué cambio se hace. Medición explica, Medios decide.",
      "tuyo": "Decidir qué cambio se hace. Medición explica, Medios decide.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": null,
@@ -3854,7 +3854,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que informe de retorno por canal. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para saber qué canal devuelve más por euro. Lo que queda en mis manos es decidir qué significa la tabla y qué se le cuenta al cliente.",
+     "frase": "Informe de retorno por canal. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para saber qué canal devuelve más por euro. Lo que queda en mis manos es decidir qué significa la tabla y qué se le cuenta al cliente.",
      "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente.",
      "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
      "piloto": {
@@ -4010,7 +4010,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "frase": "Explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -4074,7 +4074,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "frase": "Explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -4138,7 +4138,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que decidir si los datos de un cliente sirven para medir. Con /el-dato-aguanta-la-pregunta, comprueba si estos datos pueden contestar la pregunta antes de medir nada. Es para no prometer una medición que los datos no aguantan. Lo que queda en mis manos es decidir si se mide, si se mide otra cosa o si se pide más dato.",
+     "frase": "Decidir si los datos de un cliente sirven para medir. Con /el-dato-aguanta-la-pregunta, comprueba si estos datos pueden contestar la pregunta antes de medir nada. Es para no prometer una medición que los datos no aguantan. Lo que queda en mis manos es decidir si se mide, si se mide otra cosa o si se pide más dato.",
      "tuyo": "Decidir si se mide, si se mide otra cosa o si se pide más dato.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": null,
@@ -4369,7 +4369,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que abrir caminos a partir de un briefing. Con /territorios, explora cinco territorios distintos a partir del briefing. Es para elegir por dónde va la idea. Lo que queda en mis manos es elegir, mezclar y descartar. La idea sigue siendo del equipo.",
+     "frase": "Abrir caminos a partir de un briefing. Con /territorios, explora cinco territorios distintos a partir del briefing. Es para elegir por dónde va la idea. Lo que queda en mis manos es elegir, mezclar y descartar. La idea sigue siendo del equipo.",
      "tuyo": "Elegir, mezclar y descartar. La idea sigue siendo del equipo.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -4435,7 +4435,7 @@
       "Estrategia"
      ],
      "falta": [],
-     "frase": "Tengo que defender una idea ante el cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para que la idea salga aprobada. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "frase": "Defender una idea ante el cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para que la idea salga aprobada. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -4501,7 +4501,7 @@
       "Cuentas"
      ],
      "falta": [],
-     "frase": "Tengo que defender una idea ante el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para que la idea salga aprobada. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
+     "frase": "Defender una idea ante el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para que la idea salga aprobada. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
      "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -4591,7 +4591,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que resumen de investigación para un briefing. Con /resumen-de-investigacion, prepara el resumen de la investigación para el briefing. Es para escribir un briefing con base. Lo que queda en mis manos es elegir qué hallazgo sostiene el briefing.",
+     "frase": "Resumen de investigación para un briefing. Con /resumen-de-investigacion, prepara el resumen de la investigación para el briefing. Es para escribir un briefing con base. Lo que queda en mis manos es elegir qué hallazgo sostiene el briefing.",
      "tuyo": "Elegir qué hallazgo sostiene el briefing.",
      "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
      "piloto": {
@@ -4655,7 +4655,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que resumen de competencia. Con /resumen-de-competencia, prepara el resumen de lo que ha hecho la competencia. Es para saber qué hace la competencia. Lo que queda en mis manos es juzgar qué movimiento importa para tu cliente.",
+     "frase": "Resumen de competencia. Con /resumen-de-competencia, prepara el resumen de lo que ha hecho la competencia. Es para saber qué hace la competencia. Lo que queda en mis manos es juzgar qué movimiento importa para tu cliente.",
      "tuyo": "Juzgar qué movimiento importa para tu cliente.",
      "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
      "piloto": null,
@@ -4719,7 +4719,7 @@
       "Datos y medición"
      ],
      "falta": [],
-     "frase": "Tengo que informe de marca con datos de panel. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para decidir dónde invertir en marca. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "frase": "Informe de marca con datos de panel. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para decidir dónde invertir en marca. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -4783,7 +4783,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que recomendación estratégica para un cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para recomendar qué hacer y por qué. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "frase": "Recomendación estratégica para un cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para recomendar qué hacer y por qué. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -4873,7 +4873,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que acta y acciones de una reunión. Con /acta-y-acciones, prepara el acta con las acciones y quién las lleva. Es para que cada uno sepa qué le toca. Lo que queda en mis manos es confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
+     "frase": "Acta y acciones de una reunión. Con /acta-y-acciones, prepara el acta con las acciones y quién las lleva. Es para que cada uno sepa qué le toca. Lo que queda en mis manos es confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
      "tuyo": "Confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
      "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
      "piloto": {
@@ -4984,7 +4984,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que preparar una reunión difícil con el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para llegar con las respuestas pensadas. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
+     "frase": "Preparar una reunión difícil con el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para llegar con las respuestas pensadas. Lo que queda en mis manos es preparar las respuestas. La receta pregunta, no contesta.",
      "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -5050,7 +5050,7 @@
       "Estrategia"
      ],
      "falta": [],
-     "frase": "Tengo que responder a una petición de propuesta. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para ganar el concurso. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "frase": "Responder a una petición de propuesta. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para ganar el concurso. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -5114,7 +5114,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que decidir qué capacidades de IA entran en una propuesta de nuevo negocio. Con /ia-en-una-propuesta, compara dos o tres alcances de IA que se pueden cumplir de verdad. Es para proponer al cliente solo lo que se puede cumplir. Lo que queda en mis manos es elegir el alcance y responder de él ante el cliente.",
+     "frase": "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio. Con /ia-en-una-propuesta, compara dos o tres alcances de IA que se pueden cumplir de verdad. Es para proponer al cliente solo lo que se puede cumplir. Lo que queda en mis manos es elegir el alcance y responder de él ante el cliente.",
      "tuyo": "Elegir el alcance y responder de él ante el cliente.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": null,
@@ -5190,7 +5190,7 @@
       "Estrategia"
      ],
      "falta": [],
-     "frase": "Tengo que decidir qué capacidades de IA entran en una propuesta de nuevo negocio. Primero, con /ia-en-una-propuesta, compara dos o tres alcances de IA que se pueden cumplir de verdad. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para proponer al cliente solo lo que se puede cumplir. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "frase": "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio. Primero, con /ia-en-una-propuesta, compara dos o tres alcances de IA que se pueden cumplir de verdad. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para proponer al cliente solo lo que se puede cumplir. Lo que queda en mis manos es decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": null,
@@ -5372,7 +5372,7 @@
      "mezcla": false,
      "otros_equipos": [],
      "falta": [],
-     "frase": "Tengo que revisar un material antes de la revisión médico-legal. Con /comprobacion-de-afirmaciones, comprueba cada afirmación contra las referencias aprobadas. Es para que la revisión no devuelva el material. Lo que queda en mis manos es decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
+     "frase": "Revisar un material antes de la revisión médico-legal. Con /comprobacion-de-afirmaciones, comprueba cada afirmación contra las referencias aprobadas. Es para que la revisión no devuelva el material. Lo que queda en mis manos es decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
      "tuyo": "Decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -5438,7 +5438,7 @@
       "Datos y medición"
      ],
      "falta": [],
-     "frase": "Tengo que explicar un estudio a un equipo no médico. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el equipo entienda el estudio. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "frase": "Explicar un estudio a un equipo no médico. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el equipo entienda el estudio. Lo que queda en mis manos es la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
      "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
      "piloto": {
@@ -5544,6 +5544,26 @@
   ],
   "huecos": [
    {
+    "trabajo": "Decidir si los datos de un cliente sirven para medir",
+    "equipo": "Datos y medición",
+    "verbo": "comprueba",
+    "tipo": "aumenta",
+    "sesiones": 12,
+    "paso": "Proponlo como piloto",
+    "motivo": "La receta está escrita y todavía no se ha medido con ningún equipo.",
+    "horas_mes": 10.0
+   },
+   {
+    "trabajo": "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio",
+    "equipo": "Cuentas",
+    "verbo": "compara",
+    "tipo": "aumenta",
+    "sesiones": 11,
+    "paso": "Proponlo como piloto",
+    "motivo": "La receta está escrita y todavía no se ha medido con ningún equipo.",
+    "horas_mes": 12.0
+   },
+   {
     "trabajo": "Elegir el método para medir una campaña",
     "equipo": "Datos y medición",
     "verbo": "compara",
@@ -5604,6 +5624,26 @@
     "horas_mes": 12.5
    },
    {
+    "trabajo": "Convertir un resultado de medición en cambios del plan",
+    "equipo": "Medios",
+    "verbo": "traduce",
+    "tipo": "aumenta",
+    "sesiones": 7,
+    "paso": "Proponlo como piloto",
+    "motivo": "La receta está escrita y todavía no se ha medido con ningún equipo.",
+    "horas_mes": 12.0
+   },
+   {
+    "trabajo": "Decidir qué capacidades de IA entran en una propuesta de nuevo negocio",
+    "equipo": "Cuentas",
+    "verbo": "cuestiona",
+    "tipo": "aumenta",
+    "sesiones": 6,
+    "paso": "Proponlo como piloto",
+    "motivo": "La receta está escrita y todavía no se ha medido con ningún equipo.",
+    "horas_mes": 12.0
+   },
+   {
     "trabajo": "Analizar las respuestas de una encuesta a pacientes",
     "equipo": "Salud",
     "verbo": "prepara",
@@ -5634,8 +5674,8 @@
     "horas_mes": 9.2
    }
   ],
-  "sesiones_sin_salida": 61,
-  "pct_sin_salida": 22.9,
+  "sesiones_sin_salida": 97,
+  "pct_sin_salida": 36.5,
   "salidas": [
    [
     "Puedes usarla hoy",
@@ -7074,8 +7114,8 @@
   "busquedas": 266,
   "semanas": 12,
   "pct_busquedas_aumenta": 68.0,
-  "pct_busquedas_sin_salida": 22.9,
-  "mas_buscado_sin_salida": "Elegir el método para medir una campaña",
+  "pct_busquedas_sin_salida": 36.5,
+  "mas_buscado_sin_salida": "Decidir si los datos de un cliente sirven para medir",
   "permeabilidad_pct": 48.8,
   "pct_usos_aumenta": 20.6,
   "aumento_cambio_pct": 51.8,
@@ -7395,7 +7435,7 @@
     "hipotesis": "Lo que frena es no encontrar un caso propio que se pueda usar hoy",
     "veriamos": "Muchas búsquedas sin nada que usar, y más uso en los equipos que más encuentran.",
     "desmiente": "Que los equipos que más encuentran no fueran los que más la usan.",
-    "hoy": "El 22,9% de las búsquedas no encontró algo que usar. La relación entre encontrar y usar, equipo a equipo, es de -0,43 en la misma escala.",
+    "hoy": "El 36,5% de las búsquedas no encontró algo que usar. La relación entre encontrar y usar, equipo a equipo, es de -0,43 en la misma escala.",
     "se_sostiene": false
    },
    {

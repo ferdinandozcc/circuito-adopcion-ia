@@ -33,6 +33,9 @@ def _texto_visible(html: str) -> str:
 
 def test_la_prosa_no_usa_rayas_ni_dos_puntos_a_mitad_de_frase():
     textos = {"panel": _texto_visible((RAIZ / "docs" / "index.html").read_text(encoding="utf-8"))}
+    leeme = (RAIZ / "README.md").read_text(encoding="utf-8")
+    leeme = re.sub(r"```.*?```|`[^`]*`|\]\([^)]*\)", " ", leeme, flags=re.S)
+    textos["README"] = leeme.split("## Summary in English")[0] + leeme.split("## Supuestos")[1]
     for ruta in sorted((RAIZ / "recetas").glob("*/*/RECETA.md")):
         textos[ruta.parent.name] = ruta.read_text(encoding="utf-8").split("---", 2)[2]
     for nombre, texto in textos.items():
