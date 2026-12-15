@@ -116,7 +116,7 @@ class Fuentes:
 
 
 def programa(version: int = 3) -> str:
-    return (RAIZ / "recetas" / f"retorno_por_canal_v{version}.py").read_text(encoding="utf-8")
+    return (RAIZ / "recetas" / "medicion" / "retorno-por-canal" / f"v{version}.py").read_text(encoding="utf-8")
 
 
 def ejecutar(codigo: str) -> tuple[list[dict], Fuentes]:

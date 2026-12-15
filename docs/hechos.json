@@ -194,14 +194,14 @@
      "formadas": 21,
      "semanal": 5,
      "repiten": 2,
-     "aportan": 0
+     "aportan": 2
     },
     "pct": {
      "acceso": 100.0,
      "formadas": 95.5,
      "semanal": 22.7,
      "repiten": 9.1,
-     "aportan": 0.0
+     "aportan": 9.1
     },
     "serie": [
      3,
@@ -230,14 +230,14 @@
    "formadas": 192,
    "semanal": 96,
    "repiten": 59,
-   "aportan": 23
+   "aportan": 25
   },
   "pct_total": {
    "acceso": 100.0,
    "formadas": 91.0,
    "semanal": 45.5,
    "repiten": 28.0,
-   "aportan": 10.9
+   "aportan": 11.8
   },
   "semanas": 12,
   "serie_total": [
@@ -697,13 +697,3586 @@
   "horas_mes_escalar": 125.1,
   "valor_mes_escalar_eur": 4713
  },
+ "pilotos_aumento": {
+  "pilotos": [
+   {
+    "id": "A1",
+    "equipo": "Estrategia",
+    "tarea": "Cuestionar una recomendación antes de presentarla",
+    "receta": "R7",
+    "pares": 14,
+    "preferidas": 11,
+    "vueltas_de": "con el cliente",
+    "vueltas_antes": 2.4,
+    "vueltas_despues": 1.6,
+    "min_antes": 150,
+    "min_despues": 165,
+    "cambio": 5,
+    "usos_mes": 14,
+    "revisor": true,
+    "preferida_pct": 78.6,
+    "azar_pct": 2.9,
+    "tiempo_pct": 10.0,
+    "vueltas_evitadas_mes": 11.2,
+    "cambio_pct": 35.7,
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   {
+    "id": "A2",
+    "equipo": "Datos y medición",
+    "tarea": "Leer un resultado de medición con quien decide",
+    "receta": "R8",
+    "pares": 12,
+    "preferidas": 10,
+    "vueltas_de": "con el cliente",
+    "vueltas_antes": 1.9,
+    "vueltas_despues": 1.3,
+    "min_antes": 90,
+    "min_despues": 95,
+    "cambio": 4,
+    "usos_mes": 10,
+    "revisor": true,
+    "preferida_pct": 83.3,
+    "azar_pct": 1.9,
+    "tiempo_pct": 5.6,
+    "vueltas_evitadas_mes": 6.0,
+    "cambio_pct": 33.3,
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   {
+    "id": "A3",
+    "equipo": "Creatividad",
+    "tarea": "Abrir territorios antes de elegir una idea",
+    "receta": "R9",
+    "pares": 15,
+    "preferidas": 13,
+    "vueltas_de": "con el cliente",
+    "vueltas_antes": 2.8,
+    "vueltas_despues": 2.0,
+    "min_antes": 180,
+    "min_despues": 170,
+    "cambio": 9,
+    "usos_mes": 14,
+    "revisor": true,
+    "preferida_pct": 86.7,
+    "azar_pct": 0.4,
+    "tiempo_pct": -5.6,
+    "vueltas_evitadas_mes": 11.2,
+    "cambio_pct": 60.0,
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   {
+    "id": "A4",
+    "equipo": "Cuentas",
+    "tarea": "Anticipar las preguntas del cliente antes de la reunión",
+    "receta": "R10",
+    "pares": 16,
+    "preferidas": 13,
+    "vueltas_de": "con el cliente",
+    "vueltas_antes": 2.1,
+    "vueltas_despues": 1.5,
+    "min_antes": 40,
+    "min_despues": 70,
+    "cambio": 7,
+    "usos_mes": 12,
+    "revisor": true,
+    "preferida_pct": 81.2,
+    "azar_pct": 1.1,
+    "tiempo_pct": 75.0,
+    "vueltas_evitadas_mes": 7.2,
+    "cambio_pct": 43.8,
+    "decision": "Arreglar",
+    "motivo": "El trabajo sale mejor, pero cuesta demasiado tiempo más."
+   },
+   {
+    "id": "A5",
+    "equipo": "Medios",
+    "tarea": "Comparar tres repartos de presupuesto",
+    "receta": "R11",
+    "pares": 8,
+    "preferidas": 6,
+    "vueltas_de": "con el cliente",
+    "vueltas_antes": 2.2,
+    "vueltas_despues": 1.7,
+    "min_antes": 240,
+    "min_despues": 260,
+    "cambio": 3,
+    "usos_mes": 6,
+    "revisor": true,
+    "preferida_pct": 75.0,
+    "azar_pct": 14.5,
+    "tiempo_pct": 8.3,
+    "vueltas_evitadas_mes": 3.0,
+    "cambio_pct": 37.5,
+    "decision": "Seguir midiendo",
+    "motivo": "Hay 8 comparaciones y hacen falta 10."
+   },
+   {
+    "id": "A6",
+    "equipo": "Salud",
+    "tarea": "Comprobar afirmaciones antes de la revisión médico-legal",
+    "receta": "R12",
+    "pares": 15,
+    "preferidas": 13,
+    "vueltas_de": "de la revisión médico-legal",
+    "vueltas_antes": 3.1,
+    "vueltas_despues": 1.2,
+    "min_antes": 60,
+    "min_despues": 50,
+    "cambio": 11,
+    "usos_mes": 20,
+    "revisor": true,
+    "preferida_pct": 86.7,
+    "azar_pct": 0.4,
+    "tiempo_pct": -16.7,
+    "vueltas_evitadas_mes": 38.0,
+    "cambio_pct": 73.3,
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   {
+    "id": "A7",
+    "equipo": "Datos y medición",
+    "tarea": "Elegir el método para medir una campaña",
+    "receta": null,
+    "pares": 21,
+    "preferidas": 11,
+    "vueltas_de": "con el cliente",
+    "vueltas_antes": 1.4,
+    "vueltas_despues": 1.4,
+    "min_antes": 180,
+    "min_despues": 200,
+    "cambio": 2,
+    "usos_mes": 4,
+    "revisor": true,
+    "preferida_pct": 52.4,
+    "azar_pct": 50.0,
+    "tiempo_pct": 11.1,
+    "vueltas_evitadas_mes": 0.0,
+    "cambio_pct": 9.5,
+    "decision": "Parar",
+    "motivo": "Tras 21 comparaciones no se distingue del trabajo hecho sin ella."
+   }
+  ],
+  "cuenta": {
+   "Escalar": 4,
+   "Arreglar": 1,
+   "Seguir midiendo": 1,
+   "Parar": 1
+  },
+  "minimo_pares": 10,
+  "azar_maximo_pct": 10,
+  "tiempo_maximo_pct": 25,
+  "tope_pares": 20,
+  "pares_escalar": 56,
+  "preferidas_escalar": 47,
+  "vueltas_evitadas_mes": 66.4,
+  "cambio_escalar": 29
+ },
+ "descubrir": [
+  {
+   "id": "T01-cuestiona",
+   "tarea": "T01",
+   "equipo": "Medios",
+   "trabajo": "Recomendar el reparto de presupuesto del trimestre",
+   "verbo": "cuestiona",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "decidir cuánto va a cada canal",
+   "cadena": [
+    {
+     "id": "R1",
+     "nombre": "Retorno por canal",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/retorno-por-canal",
+     "paso": "prepara el retorno por canal de la campaña",
+     "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+     "entrega": "resultado",
+     "ruta": "recetas/medicion/retorno-por-canal"
+    },
+    {
+     "id": "R11",
+     "nombre": "Escenarios de presupuesto",
+     "tipo": "aumenta",
+     "estado": "en piloto",
+     "mantiene": "Medios",
+     "llamada": "/escenarios-de-presupuesto",
+     "paso": "compara tres repartos del presupuesto y lo que supone cada uno",
+     "hace": "Arma tres repartos distintos sobre el mismo resultado y deja escrito qué supone cada uno y qué tendría que pasar para que fuera el mejor.",
+     "entrega": "propuesta",
+     "ruta": "recetas/medios/escenarios-de-presupuesto"
+    },
+    {
+     "id": "R7",
+     "nombre": "Abogado del diablo",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Estrategia",
+     "llamada": "/abogado-del-diablo",
+     "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+     "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+     "entrega": "objeciones",
+     "ruta": "recetas/estrategia/abogado-del-diablo"
+    }
+   ],
+   "mezcla": true,
+   "otros_equipos": [
+    "Datos y medición",
+    "Estrategia"
+   ],
+   "falta": [],
+   "frase": "Trabajo: recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Después, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para decidir cuánto va a cada canal. Dato: de cliente. Lo que decido yo: decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A5",
+    "decision": "Seguir midiendo",
+    "motivo": "Hay 8 comparaciones y hacen falta 10."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Súmate al piloto",
+   "motivo": "Alguna receta de la cadena está todavía en piloto.",
+   "sin_receta": false,
+   "veces_mes": 6,
+   "horas_mes": 24.0
+  },
+  {
+   "id": "T01-compara",
+   "tarea": "T01",
+   "equipo": "Medios",
+   "trabajo": "Recomendar el reparto de presupuesto del trimestre",
+   "verbo": "compara",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "decidir cuánto va a cada canal",
+   "cadena": [
+    {
+     "id": "R1",
+     "nombre": "Retorno por canal",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/retorno-por-canal",
+     "paso": "prepara el retorno por canal de la campaña",
+     "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+     "entrega": "resultado",
+     "ruta": "recetas/medicion/retorno-por-canal"
+    },
+    {
+     "id": "R11",
+     "nombre": "Escenarios de presupuesto",
+     "tipo": "aumenta",
+     "estado": "en piloto",
+     "mantiene": "Medios",
+     "llamada": "/escenarios-de-presupuesto",
+     "paso": "compara tres repartos del presupuesto y lo que supone cada uno",
+     "hace": "Arma tres repartos distintos sobre el mismo resultado y deja escrito qué supone cada uno y qué tendría que pasar para que fuera el mejor.",
+     "entrega": "propuesta",
+     "ruta": "recetas/medios/escenarios-de-presupuesto"
+    }
+   ],
+   "mezcla": true,
+   "otros_equipos": [
+    "Datos y medición"
+   ],
+   "falta": [],
+   "frase": "Trabajo: recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Es para decidir cuánto va a cada canal. Dato: de cliente. Lo que decido yo: elegir el reparto y defenderlo.",
+   "tuyo": "Elegir el reparto y defenderlo.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A5",
+    "decision": "Seguir midiendo",
+    "motivo": "Hay 8 comparaciones y hacen falta 10."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Súmate al piloto",
+   "motivo": "Alguna receta de la cadena está todavía en piloto.",
+   "sin_receta": false,
+   "veces_mes": 6,
+   "horas_mes": 24.0
+  },
+  {
+   "id": "T02-prepara",
+   "tarea": "T02",
+   "equipo": "Medios",
+   "trabajo": "Informe semanal de resultados de campaña",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "contar al cliente cómo va la campaña",
+   "cadena": [
+    {
+     "id": "R1",
+     "nombre": "Retorno por canal",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/retorno-por-canal",
+     "paso": "prepara el retorno por canal de la campaña",
+     "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+     "entrega": "resultado",
+     "ruta": "recetas/medicion/retorno-por-canal"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [
+    "Datos y medición"
+   ],
+   "falta": [],
+   "frase": "Trabajo: informe semanal de resultados de campaña. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para contar al cliente cómo va la campaña. Dato: de cliente. Lo que decido yo: decidir qué significa la tabla y qué se le cuenta al cliente.",
+   "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente.",
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": {
+    "id": "P1",
+    "decision": "Escalar",
+    "motivo": "Pasa el listón de tiempo y el de calidad."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 40,
+   "horas_mes": 40.0
+  },
+  {
+   "id": "T02-interpreta",
+   "tarea": "T02",
+   "equipo": "Medios",
+   "trabajo": "Informe semanal de resultados de campaña",
+   "verbo": "interpreta",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "documento",
+   "sirve_para": "contar al cliente cómo va la campaña",
+   "cadena": [
+    {
+     "id": "R1",
+     "nombre": "Retorno por canal",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/retorno-por-canal",
+     "paso": "prepara el retorno por canal de la campaña",
+     "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+     "entrega": "resultado",
+     "ruta": "recetas/medicion/retorno-por-canal"
+    },
+    {
+     "id": "R8",
+     "nombre": "Lectura de un resultado",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/lectura-de-un-resultado",
+     "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+     "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+     "entrega": "lectura",
+     "ruta": "recetas/medicion/lectura-de-un-resultado"
+    }
+   ],
+   "mezcla": true,
+   "otros_equipos": [
+    "Datos y medición"
+   ],
+   "falta": [],
+   "frase": "Trabajo: informe semanal de resultados de campaña. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para contar al cliente cómo va la campaña. Dato: de cliente. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "P1",
+    "decision": "Escalar",
+    "motivo": "Pasa el listón de tiempo y el de calidad."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 40,
+   "horas_mes": 40.0
+  },
+  {
+   "id": "T03-comprueba",
+   "tarea": "T03",
+   "equipo": "Medios",
+   "trabajo": "Revisar un plan antes de enviarlo",
+   "verbo": "comprueba",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "enviar un plan sin fallos",
+   "cadena": [
+    {
+     "id": "R3",
+     "nombre": "Control de calidad del plan",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Medios",
+     "llamada": "/control-de-calidad-del-plan",
+     "paso": "comprueba el plan contra la lista de fallos habituales",
+     "hace": "Recorre el plan y marca sumas que no cuadran, fechas fuera de campaña, formatos sin precio y nombres que no siguen la norma.",
+     "entrega": "lista_de_fallos",
+     "ruta": "recetas/medios/control-de-calidad-del-plan"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: revisar un plan antes de enviarlo. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan sin fallos. Dato: de cliente. Lo que decido yo: decidir qué fallos importan y corregirlos.",
+   "tuyo": "Decidir qué fallos importan y corregirlos.",
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": {
+    "id": "P8",
+    "decision": "Escalar",
+    "motivo": "Pasa el listón de tiempo y el de calidad."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 60,
+   "horas_mes": 45.0
+  },
+  {
+   "id": "T04-comprueba",
+   "tarea": "T04",
+   "equipo": "Medios",
+   "trabajo": "Plan de medios con precios negociados",
+   "verbo": "comprueba",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "enviar un plan con los precios acordados",
+   "cadena": [
+    {
+     "id": "R3",
+     "nombre": "Control de calidad del plan",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Medios",
+     "llamada": "/control-de-calidad-del-plan",
+     "paso": "comprueba el plan contra la lista de fallos habituales",
+     "hace": "Recorre el plan y marca sumas que no cuadran, fechas fuera de campaña, formatos sin precio y nombres que no siguen la norma.",
+     "entrega": "lista_de_fallos",
+     "ruta": "recetas/medios/control-de-calidad-del-plan"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: plan de medios con precios negociados. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan con los precios acordados. Dato: de cliente. Lo que decido yo: decidir qué fallos importan y corregirlos.",
+   "tuyo": "Decidir qué fallos importan y corregirlos.",
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": null,
+   "dato_txt": "De cliente",
+   "entorno": "Entorno del cliente",
+   "parado": true,
+   "paso": "Espera al entorno del cliente",
+   "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+   "sin_receta": false,
+   "veces_mes": 12,
+   "horas_mes": 36.0
+  },
+  {
+   "id": "T05-anticipa",
+   "tarea": "T05",
+   "equipo": "Medios",
+   "trabajo": "Preparar la reunión de resultados con el cliente",
+   "verbo": "anticipa",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "defender los resultados ante el cliente",
+   "cadena": [
+    {
+     "id": "R1",
+     "nombre": "Retorno por canal",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/retorno-por-canal",
+     "paso": "prepara el retorno por canal de la campaña",
+     "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+     "entrega": "resultado",
+     "ruta": "recetas/medicion/retorno-por-canal"
+    },
+    {
+     "id": "R10",
+     "nombre": "Preguntas del cliente",
+     "tipo": "aumenta",
+     "estado": "en piloto",
+     "mantiene": "Cuentas",
+     "llamada": "/preguntas-del-cliente",
+     "paso": "anticipa las preguntas difíciles que hará el cliente",
+     "hace": "Lee el material y escribe las preguntas que un cliente exigente haría, ordenadas por lo difícil que es contestarlas hoy.",
+     "entrega": "preguntas",
+     "ruta": "recetas/cuentas/preguntas-del-cliente"
+    }
+   ],
+   "mezcla": true,
+   "otros_equipos": [
+    "Cuentas",
+    "Datos y medición"
+   ],
+   "falta": [],
+   "frase": "Trabajo: preparar la reunión de resultados con el cliente. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para defender los resultados ante el cliente. Dato: de cliente. Lo que decido yo: preparar las respuestas. La receta pregunta, no contesta.",
+   "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A4",
+    "decision": "Arreglar",
+    "motivo": "El trabajo sale mejor, pero cuesta demasiado tiempo más."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Súmate al piloto",
+   "motivo": "Alguna receta de la cadena está todavía en piloto.",
+   "sin_receta": false,
+   "veces_mes": 8,
+   "horas_mes": 12.0
+  },
+  {
+   "id": "T06-prepara",
+   "tarea": "T06",
+   "equipo": "Datos y medición",
+   "trabajo": "Informe de retorno por canal",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "saber qué canal devuelve más por euro",
+   "cadena": [
+    {
+     "id": "R1",
+     "nombre": "Retorno por canal",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/retorno-por-canal",
+     "paso": "prepara el retorno por canal de la campaña",
+     "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+     "entrega": "resultado",
+     "ruta": "recetas/medicion/retorno-por-canal"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: informe de retorno por canal. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para saber qué canal devuelve más por euro. Dato: de cliente. Lo que decido yo: decidir qué significa la tabla y qué se le cuenta al cliente.",
+   "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente.",
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": {
+    "id": "P1",
+    "decision": "Escalar",
+    "motivo": "Pasa el listón de tiempo y el de calidad."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 36,
+   "horas_mes": 57.0
+  },
+  {
+   "id": "T07-interpreta",
+   "tarea": "T07",
+   "equipo": "Datos y medición",
+   "trabajo": "Explicar un resultado de medición a quien decide",
+   "verbo": "interpreta",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "que el resultado cambie una decisión",
+   "cadena": [
+    {
+     "id": "R8",
+     "nombre": "Lectura de un resultado",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/lectura-de-un-resultado",
+     "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+     "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+     "entrega": "lectura",
+     "ruta": "recetas/medicion/lectura-de-un-resultado"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Dato: de cliente. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A2",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 10,
+   "horas_mes": 15.0
+  },
+  {
+   "id": "T07-explica",
+   "tarea": "T07",
+   "equipo": "Datos y medición",
+   "trabajo": "Explicar un resultado de medición a quien decide",
+   "verbo": "explica",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "que el resultado cambie una decisión",
+   "cadena": [
+    {
+     "id": "R8",
+     "nombre": "Lectura de un resultado",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/lectura-de-un-resultado",
+     "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+     "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+     "entrega": "lectura",
+     "ruta": "recetas/medicion/lectura-de-un-resultado"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Dato: de cliente. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A2",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 10,
+   "horas_mes": 15.0
+  },
+  {
+   "id": "T08-compara",
+   "tarea": "T08",
+   "equipo": "Datos y medición",
+   "trabajo": "Elegir el método para medir una campaña",
+   "verbo": "compara",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "decidir cómo se va a medir",
+   "cadena": [],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": null,
+   "tuyo": null,
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A7",
+    "decision": "Parar",
+    "motivo": "Tras 21 comparaciones no se distingue del trabajo hecho sin ella."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Se probó y se paró",
+   "motivo": "El piloto no llegó al listón. Tras 21 comparaciones no se distingue del trabajo hecho sin ella.",
+   "sin_receta": true,
+   "veces_mes": 4,
+   "horas_mes": 12.0
+  },
+  {
+   "id": "T09-prepara",
+   "tarea": "T09",
+   "equipo": "Datos y medición",
+   "trabajo": "Segmentos a partir del CRM del cliente",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "decidir a quién se dirige la campaña",
+   "cadena": [],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": null,
+   "tuyo": null,
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": null,
+   "dato_txt": "De cliente, con datos personales",
+   "entorno": "Entorno del cliente",
+   "parado": true,
+   "paso": "Espera al entorno del cliente",
+   "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+   "sin_receta": true,
+   "veces_mes": 8,
+   "horas_mes": 52.0
+  },
+  {
+   "id": "T10-prepara",
+   "tarea": "T10",
+   "equipo": "Datos y medición",
+   "trabajo": "Primer análisis de una encuesta",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "tener una primera lectura de la encuesta",
+   "cadena": [],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": null,
+   "tuyo": null,
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": null,
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Proponlo como piloto",
+   "motivo": "No hay receta y se hace más de tres veces al mes.",
+   "sin_receta": true,
+   "veces_mes": 6,
+   "horas_mes": 12.0
+  },
+  {
+   "id": "T11-explora",
+   "tarea": "T11",
+   "equipo": "Creatividad",
+   "trabajo": "Abrir caminos a partir de un briefing",
+   "verbo": "explora",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "idea",
+   "sirve_para": "elegir por dónde va la idea",
+   "cadena": [
+    {
+     "id": "R9",
+     "nombre": "Territorios",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Creatividad",
+     "llamada": "/territorios",
+     "paso": "explora cinco territorios distintos a partir del briefing",
+     "hace": "Propone cinco caminos que se diferencian de verdad, con la tensión de la que parte cada uno y el riesgo que tiene. No escribe piezas.",
+     "entrega": "territorios",
+     "ruta": "recetas/creatividad/territorios"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: abrir caminos a partir de un briefing. Con /territorios, explora cinco territorios distintos a partir del briefing. Es para elegir por dónde va la idea. Dato: interno. Lo que decido yo: elegir, mezclar y descartar. La idea sigue siendo del equipo.",
+   "tuyo": "Elegir, mezclar y descartar. La idea sigue siendo del equipo.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A3",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 14,
+   "horas_mes": 42.0
+  },
+  {
+   "id": "T12-prepara",
+   "tarea": "T12",
+   "equipo": "Creatividad",
+   "trabajo": "Adaptar una pieza a cinco formatos",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "tener la pieza en todos los formatos",
+   "cadena": [],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": null,
+   "tuyo": null,
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": {
+    "id": "P4",
+    "decision": "Parar",
+    "motivo": "No llega al listón de tiempo acordado."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Se probó y se paró",
+   "motivo": "El piloto no llegó al listón. No llega al listón de tiempo acordado.",
+   "sin_receta": true,
+   "veces_mes": 30,
+   "horas_mes": 60.0
+  },
+  {
+   "id": "T13-cuestiona",
+   "tarea": "T13",
+   "equipo": "Creatividad",
+   "trabajo": "Defender una idea ante el cliente",
+   "verbo": "cuestiona",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "que la idea salga aprobada",
+   "cadena": [
+    {
+     "id": "R7",
+     "nombre": "Abogado del diablo",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Estrategia",
+     "llamada": "/abogado-del-diablo",
+     "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+     "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+     "entrega": "objeciones",
+     "ruta": "recetas/estrategia/abogado-del-diablo"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [
+    "Estrategia"
+   ],
+   "falta": [],
+   "frase": "Trabajo: defender una idea ante el cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para que la idea salga aprobada. Dato: interno. Lo que decido yo: decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A1",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 9,
+   "horas_mes": 18.0
+  },
+  {
+   "id": "T13-anticipa",
+   "tarea": "T13",
+   "equipo": "Creatividad",
+   "trabajo": "Defender una idea ante el cliente",
+   "verbo": "anticipa",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "que la idea salga aprobada",
+   "cadena": [
+    {
+     "id": "R10",
+     "nombre": "Preguntas del cliente",
+     "tipo": "aumenta",
+     "estado": "en piloto",
+     "mantiene": "Cuentas",
+     "llamada": "/preguntas-del-cliente",
+     "paso": "anticipa las preguntas difíciles que hará el cliente",
+     "hace": "Lee el material y escribe las preguntas que un cliente exigente haría, ordenadas por lo difícil que es contestarlas hoy.",
+     "entrega": "preguntas",
+     "ruta": "recetas/cuentas/preguntas-del-cliente"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [
+    "Cuentas"
+   ],
+   "falta": [],
+   "frase": "Trabajo: defender una idea ante el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para que la idea salga aprobada. Dato: interno. Lo que decido yo: preparar las respuestas. La receta pregunta, no contesta.",
+   "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A1",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Súmate al piloto",
+   "motivo": "Alguna receta de la cadena está todavía en piloto.",
+   "sin_receta": false,
+   "veces_mes": 9,
+   "horas_mes": 18.0
+  },
+  {
+   "id": "T14-comprueba",
+   "tarea": "T14",
+   "equipo": "Creatividad",
+   "trabajo": "Comprobar una pieza contra la guía de marca",
+   "verbo": "comprueba",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "que la pieza respete la marca",
+   "cadena": [],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": null,
+   "tuyo": null,
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": null,
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Proponlo como piloto",
+   "motivo": "No hay receta y se hace más de tres veces al mes.",
+   "sin_receta": true,
+   "veces_mes": 25,
+   "horas_mes": 12.5
+  },
+  {
+   "id": "T15-cuestiona",
+   "tarea": "T15",
+   "equipo": "Estrategia",
+   "trabajo": "Recomendación estratégica para un cliente",
+   "verbo": "cuestiona",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "recomendar qué hacer y por qué",
+   "cadena": [
+    {
+     "id": "R7",
+     "nombre": "Abogado del diablo",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Estrategia",
+     "llamada": "/abogado-del-diablo",
+     "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+     "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+     "entrega": "objeciones",
+     "ruta": "recetas/estrategia/abogado-del-diablo"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: recomendación estratégica para un cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para recomendar qué hacer y por qué. Dato: de cliente. Lo que decido yo: decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A1",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 5,
+   "horas_mes": 25.0
+  },
+  {
+   "id": "T16-prepara",
+   "tarea": "T16",
+   "equipo": "Estrategia",
+   "trabajo": "Resumen de competencia",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "saber qué hace la competencia",
+   "cadena": [
+    {
+     "id": "R4",
+     "nombre": "Resumen de competencia",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Estrategia",
+     "llamada": "/resumen-de-competencia",
+     "paso": "prepara el resumen de lo que ha hecho la competencia",
+     "hace": "Resume las fuentes públicas que le das, por marca, con fecha y enlace de cada dato.",
+     "entrega": "resumen_de_competencia",
+     "ruta": "recetas/estrategia/resumen-de-competencia"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: resumen de competencia. Con /resumen-de-competencia, prepara el resumen de lo que ha hecho la competencia. Es para saber qué hace la competencia. Dato: público. Lo que decido yo: juzgar qué movimiento importa para tu cliente.",
+   "tuyo": "Juzgar qué movimiento importa para tu cliente.",
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": null,
+   "dato_txt": "Público",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 14,
+   "horas_mes": 12.8
+  },
+  {
+   "id": "T17-prepara",
+   "tarea": "T17",
+   "equipo": "Estrategia",
+   "trabajo": "Resumen de investigación para un briefing",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "escribir un briefing con base",
+   "cadena": [
+    {
+     "id": "R6",
+     "nombre": "Resumen de investigación",
+     "tipo": "automatiza",
+     "estado": "en piloto",
+     "mantiene": "Estrategia",
+     "llamada": "/resumen-de-investigacion",
+     "paso": "prepara el resumen de la investigación para el briefing",
+     "hace": "Resume cada estudio en hallazgos con su fuente y separa lo que dicen los datos de lo que opina el autor.",
+     "entrega": "resumen_de_investigacion",
+     "ruta": "recetas/estrategia/resumen-de-investigacion"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: resumen de investigación para un briefing. Con /resumen-de-investigacion, prepara el resumen de la investigación para el briefing. Es para escribir un briefing con base. Dato: interno. Lo que decido yo: elegir qué hallazgo sostiene el briefing.",
+   "tuyo": "Elegir qué hallazgo sostiene el briefing.",
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": {
+    "id": "P5",
+    "decision": "Seguir midiendo",
+    "motivo": "Hay 6 mediciones y hacen falta 10."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Súmate al piloto",
+   "motivo": "Alguna receta de la cadena está todavía en piloto.",
+   "sin_receta": false,
+   "veces_mes": 12,
+   "horas_mes": 30.0
+  },
+  {
+   "id": "T18-interpreta",
+   "tarea": "T18",
+   "equipo": "Estrategia",
+   "trabajo": "Informe de marca con datos de panel",
+   "verbo": "interpreta",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "decidir dónde invertir en marca",
+   "cadena": [
+    {
+     "id": "R8",
+     "nombre": "Lectura de un resultado",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/lectura-de-un-resultado",
+     "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+     "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+     "entrega": "lectura",
+     "ruta": "recetas/medicion/lectura-de-un-resultado"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [
+    "Datos y medición"
+   ],
+   "falta": [],
+   "frase": "Trabajo: informe de marca con datos de panel. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para decidir dónde invertir en marca. Dato: de cliente. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A2",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 6,
+   "horas_mes": 17.0
+  },
+  {
+   "id": "T19-prepara",
+   "tarea": "T19",
+   "equipo": "Cuentas",
+   "trabajo": "Acta y acciones de una reunión",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "que cada uno sepa qué le toca",
+   "cadena": [
+    {
+     "id": "R2",
+     "nombre": "Acta y acciones de reunión",
+     "tipo": "automatiza",
+     "estado": "publicada",
+     "mantiene": "Cuentas",
+     "llamada": "/acta-y-acciones",
+     "paso": "prepara el acta con las acciones y quién las lleva",
+     "hace": "Ordena las notas en decisiones, acciones con responsable y fecha, y temas abiertos.",
+     "entrega": "acta",
+     "ruta": "recetas/cuentas/acta-y-acciones"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: acta y acciones de una reunión. Con /acta-y-acciones, prepara el acta con las acciones y quién las lleva. Es para que cada uno sepa qué le toca. Dato: interno. Lo que decido yo: confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
+   "tuyo": "Confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": {
+    "id": "P3",
+    "decision": "Escalar",
+    "motivo": "Pasa el listón de tiempo y el de calidad."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 140,
+   "horas_mes": 81.7
+  },
+  {
+   "id": "T20-anticipa",
+   "tarea": "T20",
+   "equipo": "Cuentas",
+   "trabajo": "Preparar una reunión difícil con el cliente",
+   "verbo": "anticipa",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "llegar con las respuestas pensadas",
+   "cadena": [
+    {
+     "id": "R10",
+     "nombre": "Preguntas del cliente",
+     "tipo": "aumenta",
+     "estado": "en piloto",
+     "mantiene": "Cuentas",
+     "llamada": "/preguntas-del-cliente",
+     "paso": "anticipa las preguntas difíciles que hará el cliente",
+     "hace": "Lee el material y escribe las preguntas que un cliente exigente haría, ordenadas por lo difícil que es contestarlas hoy.",
+     "entrega": "preguntas",
+     "ruta": "recetas/cuentas/preguntas-del-cliente"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: preparar una reunión difícil con el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para llegar con las respuestas pensadas. Dato: interno. Lo que decido yo: preparar las respuestas. La receta pregunta, no contesta.",
+   "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A4",
+    "decision": "Arreglar",
+    "motivo": "El trabajo sale mejor, pero cuesta demasiado tiempo más."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Súmate al piloto",
+   "motivo": "Alguna receta de la cadena está todavía en piloto.",
+   "sin_receta": false,
+   "veces_mes": 12,
+   "horas_mes": 8.0
+  },
+  {
+   "id": "T21-cuestiona",
+   "tarea": "T21",
+   "equipo": "Cuentas",
+   "trabajo": "Responder a una petición de propuesta",
+   "verbo": "cuestiona",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "ganar el concurso",
+   "cadena": [
+    {
+     "id": "R7",
+     "nombre": "Abogado del diablo",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Estrategia",
+     "llamada": "/abogado-del-diablo",
+     "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+     "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+     "entrega": "objeciones",
+     "ruta": "recetas/estrategia/abogado-del-diablo"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [
+    "Estrategia"
+   ],
+   "falta": [],
+   "frase": "Trabajo: responder a una petición de propuesta. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para ganar el concurso. Dato: de cliente. Lo que decido yo: decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A1",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "De cliente",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 9,
+   "horas_mes": 36.0
+  },
+  {
+   "id": "T22-prepara",
+   "tarea": "T22",
+   "equipo": "Cuentas",
+   "trabajo": "Resumen diario de menciones de marca",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "enterarse a tiempo de lo que se dice",
+   "cadena": [],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": null,
+   "tuyo": null,
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": null,
+   "dato_txt": "Público",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Proponlo como piloto",
+   "motivo": "No hay receta y se hace más de tres veces al mes.",
+   "sin_receta": true,
+   "veces_mes": 22,
+   "horas_mes": 9.2
+  },
+  {
+   "id": "T23-comprueba",
+   "tarea": "T23",
+   "equipo": "Salud",
+   "trabajo": "Revisar un material antes de la revisión médico-legal",
+   "verbo": "comprueba",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "documento",
+   "sirve_para": "que la revisión no devuelva el material",
+   "cadena": [
+    {
+     "id": "R12",
+     "nombre": "Comprobación de afirmaciones",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Salud",
+     "llamada": "/comprobacion-de-afirmaciones",
+     "paso": "comprueba cada afirmación contra las referencias aprobadas",
+     "hace": "Empareja cada afirmación del borrador con la referencia aprobada que la sostiene y marca las que no tienen ninguna o dicen más de lo que dice la referencia.",
+     "entrega": "afirmaciones_marcadas",
+     "ruta": "recetas/salud/comprobacion-de-afirmaciones"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": "Trabajo: revisar un material antes de la revisión médico-legal. Con /comprobacion-de-afirmaciones, comprueba cada afirmación contra las referencias aprobadas. Es para que la revisión no devuelva el material. Dato: interno. Lo que decido yo: decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
+   "tuyo": "Decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A6",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 20,
+   "horas_mes": 20.0
+  },
+  {
+   "id": "T24-prepara",
+   "tarea": "T24",
+   "equipo": "Salud",
+   "trabajo": "Borrador de material para profesional sanitario",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "tener un primer borrador",
+   "cadena": [],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": null,
+   "tuyo": null,
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": {
+    "id": "P6",
+    "decision": "En espera",
+    "motivo": "Falta un control. No se decide hasta que esté."
+   },
+   "dato_txt": "Interno",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Ya hay un piloto",
+   "motivo": "Está en «en espera». Falta un control. No se decide hasta que esté.",
+   "sin_receta": true,
+   "veces_mes": 16,
+   "horas_mes": 53.3
+  },
+  {
+   "id": "T25-prepara",
+   "tarea": "T25",
+   "equipo": "Salud",
+   "trabajo": "Respuesta a encuestas de pacientes",
+   "verbo": "prepara",
+   "tipo": "automatiza",
+   "tipo_txt": "Lo hace por ti",
+   "termina": "documento",
+   "sirve_para": "entender qué dicen los pacientes",
+   "cadena": [],
+   "mezcla": false,
+   "otros_equipos": [],
+   "falta": [],
+   "frase": null,
+   "tuyo": null,
+   "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+   "piloto": null,
+   "dato_txt": "De cliente, con datos personales",
+   "entorno": "Entorno del cliente",
+   "parado": true,
+   "paso": "Espera al entorno del cliente",
+   "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+   "sin_receta": true,
+   "veces_mes": 10,
+   "horas_mes": 30.0
+  },
+  {
+   "id": "T26-explica",
+   "tarea": "T26",
+   "equipo": "Salud",
+   "trabajo": "Explicar un estudio a un equipo no médico",
+   "verbo": "explica",
+   "tipo": "aumenta",
+   "tipo_txt": "Lo haces mejor",
+   "termina": "decisión",
+   "sirve_para": "que el equipo entienda el estudio",
+   "cadena": [
+    {
+     "id": "R8",
+     "nombre": "Lectura de un resultado",
+     "tipo": "aumenta",
+     "estado": "publicada",
+     "mantiene": "Datos y medición",
+     "llamada": "/lectura-de-un-resultado",
+     "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+     "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+     "entrega": "lectura",
+     "ruta": "recetas/medicion/lectura-de-un-resultado"
+    }
+   ],
+   "mezcla": false,
+   "otros_equipos": [
+    "Datos y medición"
+   ],
+   "falta": [],
+   "frase": "Trabajo: explicar un estudio a un equipo no médico. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el equipo entienda el estudio. Dato: público. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+   "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+   "piloto": {
+    "id": "A2",
+    "decision": "Escalar",
+    "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+   },
+   "dato_txt": "Público",
+   "entorno": "Portal del grupo",
+   "parado": false,
+   "paso": "Puedes usarla hoy",
+   "motivo": "Todas las recetas de la cadena están publicadas.",
+   "sin_receta": false,
+   "veces_mes": 6,
+   "horas_mes": 9.0
+  }
+ ],
+ "equipos": [
+  {
+   "equipo": "Medios",
+   "hace": "Planifica y compra medios para varios clientes a la vez.",
+   "le_importa": "Que el plan salga sin fallos y poder defender cada euro.",
+   "le_frena": "Las semanas se le van en informes y revisiones.",
+   "personas": 64,
+   "pct": {
+    "acceso": 100.0,
+    "formadas": 90.6,
+    "semanal": 42.2,
+    "repiten": 23.4,
+    "aportan": 9.4
+   },
+   "se_cae_en": "Uso semanal",
+   "puntos_caida": 48.4,
+   "barrera": "No sé en qué tarea me sirve",
+   "accion": "Una hora con dos tareas del propio equipo y una receta ya publicada.",
+   "por_ti": [
+    {
+     "id": "T03-comprueba",
+     "tarea": "T03",
+     "equipo": "Medios",
+     "trabajo": "Revisar un plan antes de enviarlo",
+     "verbo": "comprueba",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "enviar un plan sin fallos",
+     "cadena": [
+      {
+       "id": "R3",
+       "nombre": "Control de calidad del plan",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Medios",
+       "llamada": "/control-de-calidad-del-plan",
+       "paso": "comprueba el plan contra la lista de fallos habituales",
+       "hace": "Recorre el plan y marca sumas que no cuadran, fechas fuera de campaña, formatos sin precio y nombres que no siguen la norma.",
+       "entrega": "lista_de_fallos",
+       "ruta": "recetas/medios/control-de-calidad-del-plan"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: revisar un plan antes de enviarlo. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan sin fallos. Dato: de cliente. Lo que decido yo: decidir qué fallos importan y corregirlos.",
+     "tuyo": "Decidir qué fallos importan y corregirlos.",
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": {
+      "id": "P8",
+      "decision": "Escalar",
+      "motivo": "Pasa el listón de tiempo y el de calidad."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 60,
+     "horas_mes": 45.0
+    },
+    {
+     "id": "T02-prepara",
+     "tarea": "T02",
+     "equipo": "Medios",
+     "trabajo": "Informe semanal de resultados de campaña",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "contar al cliente cómo va la campaña",
+     "cadena": [
+      {
+       "id": "R1",
+       "nombre": "Retorno por canal",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/retorno-por-canal",
+       "paso": "prepara el retorno por canal de la campaña",
+       "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+       "entrega": "resultado",
+       "ruta": "recetas/medicion/retorno-por-canal"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [
+      "Datos y medición"
+     ],
+     "falta": [],
+     "frase": "Trabajo: informe semanal de resultados de campaña. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para contar al cliente cómo va la campaña. Dato: de cliente. Lo que decido yo: decidir qué significa la tabla y qué se le cuenta al cliente.",
+     "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente.",
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": {
+      "id": "P1",
+      "decision": "Escalar",
+      "motivo": "Pasa el listón de tiempo y el de calidad."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 40,
+     "horas_mes": 40.0
+    },
+    {
+     "id": "T04-comprueba",
+     "tarea": "T04",
+     "equipo": "Medios",
+     "trabajo": "Plan de medios con precios negociados",
+     "verbo": "comprueba",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "enviar un plan con los precios acordados",
+     "cadena": [
+      {
+       "id": "R3",
+       "nombre": "Control de calidad del plan",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Medios",
+       "llamada": "/control-de-calidad-del-plan",
+       "paso": "comprueba el plan contra la lista de fallos habituales",
+       "hace": "Recorre el plan y marca sumas que no cuadran, fechas fuera de campaña, formatos sin precio y nombres que no siguen la norma.",
+       "entrega": "lista_de_fallos",
+       "ruta": "recetas/medios/control-de-calidad-del-plan"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: plan de medios con precios negociados. Con /control-de-calidad-del-plan, comprueba el plan contra la lista de fallos habituales. Es para enviar un plan con los precios acordados. Dato: de cliente. Lo que decido yo: decidir qué fallos importan y corregirlos.",
+     "tuyo": "Decidir qué fallos importan y corregirlos.",
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": null,
+     "dato_txt": "De cliente",
+     "entorno": "Entorno del cliente",
+     "parado": true,
+     "paso": "Espera al entorno del cliente",
+     "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+     "sin_receta": false,
+     "veces_mes": 12,
+     "horas_mes": 36.0
+    }
+   ],
+   "mejor": [
+    {
+     "id": "T02-interpreta",
+     "tarea": "T02",
+     "equipo": "Medios",
+     "trabajo": "Informe semanal de resultados de campaña",
+     "verbo": "interpreta",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "documento",
+     "sirve_para": "contar al cliente cómo va la campaña",
+     "cadena": [
+      {
+       "id": "R1",
+       "nombre": "Retorno por canal",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/retorno-por-canal",
+       "paso": "prepara el retorno por canal de la campaña",
+       "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+       "entrega": "resultado",
+       "ruta": "recetas/medicion/retorno-por-canal"
+      },
+      {
+       "id": "R8",
+       "nombre": "Lectura de un resultado",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/lectura-de-un-resultado",
+       "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+       "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+       "entrega": "lectura",
+       "ruta": "recetas/medicion/lectura-de-un-resultado"
+      }
+     ],
+     "mezcla": true,
+     "otros_equipos": [
+      "Datos y medición"
+     ],
+     "falta": [],
+     "frase": "Trabajo: informe semanal de resultados de campaña. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para contar al cliente cómo va la campaña. Dato: de cliente. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "P1",
+      "decision": "Escalar",
+      "motivo": "Pasa el listón de tiempo y el de calidad."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 40,
+     "horas_mes": 40.0
+    },
+    {
+     "id": "T05-anticipa",
+     "tarea": "T05",
+     "equipo": "Medios",
+     "trabajo": "Preparar la reunión de resultados con el cliente",
+     "verbo": "anticipa",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "defender los resultados ante el cliente",
+     "cadena": [
+      {
+       "id": "R1",
+       "nombre": "Retorno por canal",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/retorno-por-canal",
+       "paso": "prepara el retorno por canal de la campaña",
+       "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+       "entrega": "resultado",
+       "ruta": "recetas/medicion/retorno-por-canal"
+      },
+      {
+       "id": "R10",
+       "nombre": "Preguntas del cliente",
+       "tipo": "aumenta",
+       "estado": "en piloto",
+       "mantiene": "Cuentas",
+       "llamada": "/preguntas-del-cliente",
+       "paso": "anticipa las preguntas difíciles que hará el cliente",
+       "hace": "Lee el material y escribe las preguntas que un cliente exigente haría, ordenadas por lo difícil que es contestarlas hoy.",
+       "entrega": "preguntas",
+       "ruta": "recetas/cuentas/preguntas-del-cliente"
+      }
+     ],
+     "mezcla": true,
+     "otros_equipos": [
+      "Cuentas",
+      "Datos y medición"
+     ],
+     "falta": [],
+     "frase": "Trabajo: preparar la reunión de resultados con el cliente. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para defender los resultados ante el cliente. Dato: de cliente. Lo que decido yo: preparar las respuestas. La receta pregunta, no contesta.",
+     "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A4",
+      "decision": "Arreglar",
+      "motivo": "El trabajo sale mejor, pero cuesta demasiado tiempo más."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Súmate al piloto",
+     "motivo": "Alguna receta de la cadena está todavía en piloto.",
+     "sin_receta": false,
+     "veces_mes": 8,
+     "horas_mes": 12.0
+    },
+    {
+     "id": "T01-cuestiona",
+     "tarea": "T01",
+     "equipo": "Medios",
+     "trabajo": "Recomendar el reparto de presupuesto del trimestre",
+     "verbo": "cuestiona",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "decidir cuánto va a cada canal",
+     "cadena": [
+      {
+       "id": "R1",
+       "nombre": "Retorno por canal",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/retorno-por-canal",
+       "paso": "prepara el retorno por canal de la campaña",
+       "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+       "entrega": "resultado",
+       "ruta": "recetas/medicion/retorno-por-canal"
+      },
+      {
+       "id": "R11",
+       "nombre": "Escenarios de presupuesto",
+       "tipo": "aumenta",
+       "estado": "en piloto",
+       "mantiene": "Medios",
+       "llamada": "/escenarios-de-presupuesto",
+       "paso": "compara tres repartos del presupuesto y lo que supone cada uno",
+       "hace": "Arma tres repartos distintos sobre el mismo resultado y deja escrito qué supone cada uno y qué tendría que pasar para que fuera el mejor.",
+       "entrega": "propuesta",
+       "ruta": "recetas/medios/escenarios-de-presupuesto"
+      },
+      {
+       "id": "R7",
+       "nombre": "Abogado del diablo",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Estrategia",
+       "llamada": "/abogado-del-diablo",
+       "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+       "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+       "entrega": "objeciones",
+       "ruta": "recetas/estrategia/abogado-del-diablo"
+      }
+     ],
+     "mezcla": true,
+     "otros_equipos": [
+      "Datos y medición",
+      "Estrategia"
+     ],
+     "falta": [],
+     "frase": "Trabajo: recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Después, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Por último, con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para decidir cuánto va a cada canal. Dato: de cliente. Lo que decido yo: decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A5",
+      "decision": "Seguir midiendo",
+      "motivo": "Hay 8 comparaciones y hacen falta 10."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Súmate al piloto",
+     "motivo": "Alguna receta de la cadena está todavía en piloto.",
+     "sin_receta": false,
+     "veces_mes": 6,
+     "horas_mes": 24.0
+    },
+    {
+     "id": "T01-compara",
+     "tarea": "T01",
+     "equipo": "Medios",
+     "trabajo": "Recomendar el reparto de presupuesto del trimestre",
+     "verbo": "compara",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "decidir cuánto va a cada canal",
+     "cadena": [
+      {
+       "id": "R1",
+       "nombre": "Retorno por canal",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/retorno-por-canal",
+       "paso": "prepara el retorno por canal de la campaña",
+       "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+       "entrega": "resultado",
+       "ruta": "recetas/medicion/retorno-por-canal"
+      },
+      {
+       "id": "R11",
+       "nombre": "Escenarios de presupuesto",
+       "tipo": "aumenta",
+       "estado": "en piloto",
+       "mantiene": "Medios",
+       "llamada": "/escenarios-de-presupuesto",
+       "paso": "compara tres repartos del presupuesto y lo que supone cada uno",
+       "hace": "Arma tres repartos distintos sobre el mismo resultado y deja escrito qué supone cada uno y qué tendría que pasar para que fuera el mejor.",
+       "entrega": "propuesta",
+       "ruta": "recetas/medios/escenarios-de-presupuesto"
+      }
+     ],
+     "mezcla": true,
+     "otros_equipos": [
+      "Datos y medición"
+     ],
+     "falta": [],
+     "frase": "Trabajo: recomendar el reparto de presupuesto del trimestre. Primero, con /retorno-por-canal, prepara el retorno por canal de la campaña. Por último, con /escenarios-de-presupuesto, compara tres repartos del presupuesto y lo que supone cada uno. Es para decidir cuánto va a cada canal. Dato: de cliente. Lo que decido yo: elegir el reparto y defenderlo.",
+     "tuyo": "Elegir el reparto y defenderlo.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A5",
+      "decision": "Seguir midiendo",
+      "motivo": "Hay 8 comparaciones y hacen falta 10."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Súmate al piloto",
+     "motivo": "Alguna receta de la cadena está todavía en piloto.",
+     "sin_receta": false,
+     "veces_mes": 6,
+     "horas_mes": 24.0
+    }
+   ],
+   "listos": 3,
+   "casos": 7,
+   "primero": "T02-interpreta",
+   "usos_mes": 221,
+   "pct_aumenta": 9.5,
+   "usos_recibidos": 161
+  },
+  {
+   "equipo": "Datos y medición",
+   "hace": "Mide qué funcionó y lo explica a quien decide.",
+   "le_importa": "Que el resultado se entienda y cambie una decisión.",
+   "le_frena": "Entrega cifras correctas que luego nadie usa.",
+   "personas": 28,
+   "pct": {
+    "acceso": 100.0,
+    "formadas": 96.4,
+    "semanal": 75.0,
+    "repiten": 60.7,
+    "aportan": 32.1
+   },
+   "se_cae_en": "Aportan",
+   "puntos_caida": 28.6,
+   "barrera": "No sé si puedo usar datos de cliente",
+   "accion": "Ficha de qué dato puede ir a qué entorno, con un caso que corre donde está el dato.",
+   "por_ti": [
+    {
+     "id": "T06-prepara",
+     "tarea": "T06",
+     "equipo": "Datos y medición",
+     "trabajo": "Informe de retorno por canal",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "saber qué canal devuelve más por euro",
+     "cadena": [
+      {
+       "id": "R1",
+       "nombre": "Retorno por canal",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/retorno-por-canal",
+       "paso": "prepara el retorno por canal de la campaña",
+       "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+       "entrega": "resultado",
+       "ruta": "recetas/medicion/retorno-por-canal"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: informe de retorno por canal. Con /retorno-por-canal, prepara el retorno por canal de la campaña. Es para saber qué canal devuelve más por euro. Dato: de cliente. Lo que decido yo: decidir qué significa la tabla y qué se le cuenta al cliente.",
+     "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente.",
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": {
+      "id": "P1",
+      "decision": "Escalar",
+      "motivo": "Pasa el listón de tiempo y el de calidad."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 36,
+     "horas_mes": 57.0
+    },
+    {
+     "id": "T09-prepara",
+     "tarea": "T09",
+     "equipo": "Datos y medición",
+     "trabajo": "Segmentos a partir del CRM del cliente",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "decidir a quién se dirige la campaña",
+     "cadena": [],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": null,
+     "tuyo": null,
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": null,
+     "dato_txt": "De cliente, con datos personales",
+     "entorno": "Entorno del cliente",
+     "parado": true,
+     "paso": "Espera al entorno del cliente",
+     "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+     "sin_receta": true,
+     "veces_mes": 8,
+     "horas_mes": 52.0
+    },
+    {
+     "id": "T10-prepara",
+     "tarea": "T10",
+     "equipo": "Datos y medición",
+     "trabajo": "Primer análisis de una encuesta",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "tener una primera lectura de la encuesta",
+     "cadena": [],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": null,
+     "tuyo": null,
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": null,
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Proponlo como piloto",
+     "motivo": "No hay receta y se hace más de tres veces al mes.",
+     "sin_receta": true,
+     "veces_mes": 6,
+     "horas_mes": 12.0
+    }
+   ],
+   "mejor": [
+    {
+     "id": "T07-interpreta",
+     "tarea": "T07",
+     "equipo": "Datos y medición",
+     "trabajo": "Explicar un resultado de medición a quien decide",
+     "verbo": "interpreta",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "que el resultado cambie una decisión",
+     "cadena": [
+      {
+       "id": "R8",
+       "nombre": "Lectura de un resultado",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/lectura-de-un-resultado",
+       "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+       "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+       "entrega": "lectura",
+       "ruta": "recetas/medicion/lectura-de-un-resultado"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Dato: de cliente. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A2",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 10,
+     "horas_mes": 15.0
+    },
+    {
+     "id": "T07-explica",
+     "tarea": "T07",
+     "equipo": "Datos y medición",
+     "trabajo": "Explicar un resultado de medición a quien decide",
+     "verbo": "explica",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "que el resultado cambie una decisión",
+     "cadena": [
+      {
+       "id": "R8",
+       "nombre": "Lectura de un resultado",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/lectura-de-un-resultado",
+       "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+       "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+       "entrega": "lectura",
+       "ruta": "recetas/medicion/lectura-de-un-resultado"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: explicar un resultado de medición a quien decide. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el resultado cambie una decisión. Dato: de cliente. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A2",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 10,
+     "horas_mes": 15.0
+    },
+    {
+     "id": "T08-compara",
+     "tarea": "T08",
+     "equipo": "Datos y medición",
+     "trabajo": "Elegir el método para medir una campaña",
+     "verbo": "compara",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "decidir cómo se va a medir",
+     "cadena": [],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": null,
+     "tuyo": null,
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A7",
+      "decision": "Parar",
+      "motivo": "Tras 21 comparaciones no se distingue del trabajo hecho sin ella."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Se probó y se paró",
+     "motivo": "El piloto no llegó al listón. Tras 21 comparaciones no se distingue del trabajo hecho sin ella.",
+     "sin_receta": true,
+     "veces_mes": 4,
+     "horas_mes": 12.0
+    }
+   ],
+   "listos": 3,
+   "casos": 6,
+   "primero": "T07-interpreta",
+   "usos_mes": 73,
+   "pct_aumenta": 13.7,
+   "usos_recibidos": 27
+  },
+  {
+   "equipo": "Creatividad",
+   "hace": "Convierte un briefing en ideas y en piezas.",
+   "le_importa": "Que la idea sea suya y que sea buena.",
+   "le_frena": "Teme que la herramienta iguale todas las ideas.",
+   "personas": 41,
+   "pct": {
+    "acceso": 100.0,
+    "formadas": 80.5,
+    "semanal": 26.8,
+    "repiten": 12.2,
+    "aportan": 2.4
+   },
+   "se_cae_en": "Uso semanal",
+   "puntos_caida": 53.7,
+   "barrera": "No me fío del resultado",
+   "accion": "Enseñar el registro de revisión de una receta y cuántas veces se corrigió.",
+   "por_ti": [
+    {
+     "id": "T12-prepara",
+     "tarea": "T12",
+     "equipo": "Creatividad",
+     "trabajo": "Adaptar una pieza a cinco formatos",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "tener la pieza en todos los formatos",
+     "cadena": [],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": null,
+     "tuyo": null,
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": {
+      "id": "P4",
+      "decision": "Parar",
+      "motivo": "No llega al listón de tiempo acordado."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Se probó y se paró",
+     "motivo": "El piloto no llegó al listón. No llega al listón de tiempo acordado.",
+     "sin_receta": true,
+     "veces_mes": 30,
+     "horas_mes": 60.0
+    },
+    {
+     "id": "T14-comprueba",
+     "tarea": "T14",
+     "equipo": "Creatividad",
+     "trabajo": "Comprobar una pieza contra la guía de marca",
+     "verbo": "comprueba",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "que la pieza respete la marca",
+     "cadena": [],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": null,
+     "tuyo": null,
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": null,
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Proponlo como piloto",
+     "motivo": "No hay receta y se hace más de tres veces al mes.",
+     "sin_receta": true,
+     "veces_mes": 25,
+     "horas_mes": 12.5
+    }
+   ],
+   "mejor": [
+    {
+     "id": "T11-explora",
+     "tarea": "T11",
+     "equipo": "Creatividad",
+     "trabajo": "Abrir caminos a partir de un briefing",
+     "verbo": "explora",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "idea",
+     "sirve_para": "elegir por dónde va la idea",
+     "cadena": [
+      {
+       "id": "R9",
+       "nombre": "Territorios",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Creatividad",
+       "llamada": "/territorios",
+       "paso": "explora cinco territorios distintos a partir del briefing",
+       "hace": "Propone cinco caminos que se diferencian de verdad, con la tensión de la que parte cada uno y el riesgo que tiene. No escribe piezas.",
+       "entrega": "territorios",
+       "ruta": "recetas/creatividad/territorios"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: abrir caminos a partir de un briefing. Con /territorios, explora cinco territorios distintos a partir del briefing. Es para elegir por dónde va la idea. Dato: interno. Lo que decido yo: elegir, mezclar y descartar. La idea sigue siendo del equipo.",
+     "tuyo": "Elegir, mezclar y descartar. La idea sigue siendo del equipo.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A3",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 14,
+     "horas_mes": 42.0
+    },
+    {
+     "id": "T13-cuestiona",
+     "tarea": "T13",
+     "equipo": "Creatividad",
+     "trabajo": "Defender una idea ante el cliente",
+     "verbo": "cuestiona",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "que la idea salga aprobada",
+     "cadena": [
+      {
+       "id": "R7",
+       "nombre": "Abogado del diablo",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Estrategia",
+       "llamada": "/abogado-del-diablo",
+       "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+       "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+       "entrega": "objeciones",
+       "ruta": "recetas/estrategia/abogado-del-diablo"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [
+      "Estrategia"
+     ],
+     "falta": [],
+     "frase": "Trabajo: defender una idea ante el cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para que la idea salga aprobada. Dato: interno. Lo que decido yo: decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A1",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 9,
+     "horas_mes": 18.0
+    },
+    {
+     "id": "T13-anticipa",
+     "tarea": "T13",
+     "equipo": "Creatividad",
+     "trabajo": "Defender una idea ante el cliente",
+     "verbo": "anticipa",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "que la idea salga aprobada",
+     "cadena": [
+      {
+       "id": "R10",
+       "nombre": "Preguntas del cliente",
+       "tipo": "aumenta",
+       "estado": "en piloto",
+       "mantiene": "Cuentas",
+       "llamada": "/preguntas-del-cliente",
+       "paso": "anticipa las preguntas difíciles que hará el cliente",
+       "hace": "Lee el material y escribe las preguntas que un cliente exigente haría, ordenadas por lo difícil que es contestarlas hoy.",
+       "entrega": "preguntas",
+       "ruta": "recetas/cuentas/preguntas-del-cliente"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [
+      "Cuentas"
+     ],
+     "falta": [],
+     "frase": "Trabajo: defender una idea ante el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para que la idea salga aprobada. Dato: interno. Lo que decido yo: preparar las respuestas. La receta pregunta, no contesta.",
+     "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A1",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Súmate al piloto",
+     "motivo": "Alguna receta de la cadena está todavía en piloto.",
+     "sin_receta": false,
+     "veces_mes": 9,
+     "horas_mes": 18.0
+    }
+   ],
+   "listos": 2,
+   "casos": 5,
+   "primero": "T11-explora",
+   "usos_mes": 71,
+   "pct_aumenta": 32.4,
+   "usos_recibidos": 57
+  },
+  {
+   "equipo": "Estrategia",
+   "hace": "Recomienda qué hacer y por qué.",
+   "le_importa": "Llegar al cliente con una recomendación que aguante las preguntas.",
+   "le_frena": "Tiene poco tiempo para poner a prueba lo que recomienda.",
+   "personas": 19,
+   "pct": {
+    "acceso": 100.0,
+    "formadas": 94.7,
+    "semanal": 52.6,
+    "repiten": 31.6,
+    "aportan": 10.5
+   },
+   "se_cae_en": "Uso semanal",
+   "puntos_caida": 42.1,
+   "barrera": "No tengo tiempo para probar",
+   "accion": "Piloto de dos semanas dentro de una tarea que ya hacen, sin trabajo añadido.",
+   "por_ti": [
+    {
+     "id": "T17-prepara",
+     "tarea": "T17",
+     "equipo": "Estrategia",
+     "trabajo": "Resumen de investigación para un briefing",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "escribir un briefing con base",
+     "cadena": [
+      {
+       "id": "R6",
+       "nombre": "Resumen de investigación",
+       "tipo": "automatiza",
+       "estado": "en piloto",
+       "mantiene": "Estrategia",
+       "llamada": "/resumen-de-investigacion",
+       "paso": "prepara el resumen de la investigación para el briefing",
+       "hace": "Resume cada estudio en hallazgos con su fuente y separa lo que dicen los datos de lo que opina el autor.",
+       "entrega": "resumen_de_investigacion",
+       "ruta": "recetas/estrategia/resumen-de-investigacion"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: resumen de investigación para un briefing. Con /resumen-de-investigacion, prepara el resumen de la investigación para el briefing. Es para escribir un briefing con base. Dato: interno. Lo que decido yo: elegir qué hallazgo sostiene el briefing.",
+     "tuyo": "Elegir qué hallazgo sostiene el briefing.",
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": {
+      "id": "P5",
+      "decision": "Seguir midiendo",
+      "motivo": "Hay 6 mediciones y hacen falta 10."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Súmate al piloto",
+     "motivo": "Alguna receta de la cadena está todavía en piloto.",
+     "sin_receta": false,
+     "veces_mes": 12,
+     "horas_mes": 30.0
+    },
+    {
+     "id": "T16-prepara",
+     "tarea": "T16",
+     "equipo": "Estrategia",
+     "trabajo": "Resumen de competencia",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "saber qué hace la competencia",
+     "cadena": [
+      {
+       "id": "R4",
+       "nombre": "Resumen de competencia",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Estrategia",
+       "llamada": "/resumen-de-competencia",
+       "paso": "prepara el resumen de lo que ha hecho la competencia",
+       "hace": "Resume las fuentes públicas que le das, por marca, con fecha y enlace de cada dato.",
+       "entrega": "resumen_de_competencia",
+       "ruta": "recetas/estrategia/resumen-de-competencia"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: resumen de competencia. Con /resumen-de-competencia, prepara el resumen de lo que ha hecho la competencia. Es para saber qué hace la competencia. Dato: público. Lo que decido yo: juzgar qué movimiento importa para tu cliente.",
+     "tuyo": "Juzgar qué movimiento importa para tu cliente.",
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": null,
+     "dato_txt": "Público",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 14,
+     "horas_mes": 12.8
+    }
+   ],
+   "mejor": [
+    {
+     "id": "T18-interpreta",
+     "tarea": "T18",
+     "equipo": "Estrategia",
+     "trabajo": "Informe de marca con datos de panel",
+     "verbo": "interpreta",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "decidir dónde invertir en marca",
+     "cadena": [
+      {
+       "id": "R8",
+       "nombre": "Lectura de un resultado",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/lectura-de-un-resultado",
+       "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+       "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+       "entrega": "lectura",
+       "ruta": "recetas/medicion/lectura-de-un-resultado"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [
+      "Datos y medición"
+     ],
+     "falta": [],
+     "frase": "Trabajo: informe de marca con datos de panel. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para decidir dónde invertir en marca. Dato: de cliente. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A2",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 6,
+     "horas_mes": 17.0
+    },
+    {
+     "id": "T15-cuestiona",
+     "tarea": "T15",
+     "equipo": "Estrategia",
+     "trabajo": "Recomendación estratégica para un cliente",
+     "verbo": "cuestiona",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "recomendar qué hacer y por qué",
+     "cadena": [
+      {
+       "id": "R7",
+       "nombre": "Abogado del diablo",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Estrategia",
+       "llamada": "/abogado-del-diablo",
+       "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+       "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+       "entrega": "objeciones",
+       "ruta": "recetas/estrategia/abogado-del-diablo"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: recomendación estratégica para un cliente. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para recomendar qué hacer y por qué. Dato: de cliente. Lo que decido yo: decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A1",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 5,
+     "horas_mes": 25.0
+    }
+   ],
+   "listos": 3,
+   "casos": 4,
+   "primero": "T18-interpreta",
+   "usos_mes": 69,
+   "pct_aumenta": 36.2,
+   "usos_recibidos": 41
+  },
+  {
+   "equipo": "Cuentas",
+   "hace": "Lleva la relación con el cliente y coordina a los demás equipos.",
+   "le_importa": "No llegar nunca a una reunión sin preparar.",
+   "le_frena": "Vive entre reuniones, actas y peticiones urgentes.",
+   "personas": 37,
+   "pct": {
+    "acceso": 100.0,
+    "formadas": 94.6,
+    "semanal": 59.5,
+    "repiten": 37.8,
+    "aportan": 13.5
+   },
+   "se_cae_en": "Uso semanal",
+   "puntos_caida": 35.1,
+   "barrera": "No sé si puedo usar datos de cliente",
+   "accion": "Ficha de qué dato puede ir a qué entorno, con un caso que corre donde está el dato.",
+   "por_ti": [
+    {
+     "id": "T19-prepara",
+     "tarea": "T19",
+     "equipo": "Cuentas",
+     "trabajo": "Acta y acciones de una reunión",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "que cada uno sepa qué le toca",
+     "cadena": [
+      {
+       "id": "R2",
+       "nombre": "Acta y acciones de reunión",
+       "tipo": "automatiza",
+       "estado": "publicada",
+       "mantiene": "Cuentas",
+       "llamada": "/acta-y-acciones",
+       "paso": "prepara el acta con las acciones y quién las lleva",
+       "hace": "Ordena las notas en decisiones, acciones con responsable y fecha, y temas abiertos.",
+       "entrega": "acta",
+       "ruta": "recetas/cuentas/acta-y-acciones"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: acta y acciones de una reunión. Con /acta-y-acciones, prepara el acta con las acciones y quién las lleva. Es para que cada uno sepa qué le toca. Dato: interno. Lo que decido yo: confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
+     "tuyo": "Confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro.",
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": {
+      "id": "P3",
+      "decision": "Escalar",
+      "motivo": "Pasa el listón de tiempo y el de calidad."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 140,
+     "horas_mes": 81.7
+    },
+    {
+     "id": "T22-prepara",
+     "tarea": "T22",
+     "equipo": "Cuentas",
+     "trabajo": "Resumen diario de menciones de marca",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "enterarse a tiempo de lo que se dice",
+     "cadena": [],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": null,
+     "tuyo": null,
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": null,
+     "dato_txt": "Público",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Proponlo como piloto",
+     "motivo": "No hay receta y se hace más de tres veces al mes.",
+     "sin_receta": true,
+     "veces_mes": 22,
+     "horas_mes": 9.2
+    }
+   ],
+   "mejor": [
+    {
+     "id": "T20-anticipa",
+     "tarea": "T20",
+     "equipo": "Cuentas",
+     "trabajo": "Preparar una reunión difícil con el cliente",
+     "verbo": "anticipa",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "llegar con las respuestas pensadas",
+     "cadena": [
+      {
+       "id": "R10",
+       "nombre": "Preguntas del cliente",
+       "tipo": "aumenta",
+       "estado": "en piloto",
+       "mantiene": "Cuentas",
+       "llamada": "/preguntas-del-cliente",
+       "paso": "anticipa las preguntas difíciles que hará el cliente",
+       "hace": "Lee el material y escribe las preguntas que un cliente exigente haría, ordenadas por lo difícil que es contestarlas hoy.",
+       "entrega": "preguntas",
+       "ruta": "recetas/cuentas/preguntas-del-cliente"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: preparar una reunión difícil con el cliente. Con /preguntas-del-cliente, anticipa las preguntas difíciles que hará el cliente. Es para llegar con las respuestas pensadas. Dato: interno. Lo que decido yo: preparar las respuestas. La receta pregunta, no contesta.",
+     "tuyo": "Preparar las respuestas. La receta pregunta, no contesta.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A4",
+      "decision": "Arreglar",
+      "motivo": "El trabajo sale mejor, pero cuesta demasiado tiempo más."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Súmate al piloto",
+     "motivo": "Alguna receta de la cadena está todavía en piloto.",
+     "sin_receta": false,
+     "veces_mes": 12,
+     "horas_mes": 8.0
+    },
+    {
+     "id": "T21-cuestiona",
+     "tarea": "T21",
+     "equipo": "Cuentas",
+     "trabajo": "Responder a una petición de propuesta",
+     "verbo": "cuestiona",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "ganar el concurso",
+     "cadena": [
+      {
+       "id": "R7",
+       "nombre": "Abogado del diablo",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Estrategia",
+       "llamada": "/abogado-del-diablo",
+       "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+       "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+       "entrega": "objeciones",
+       "ruta": "recetas/estrategia/abogado-del-diablo"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [
+      "Estrategia"
+     ],
+     "falta": [],
+     "frase": "Trabajo: responder a una petición de propuesta. Con /abogado-del-diablo, cuestiona la propuesta y dime qué objetará el cliente. Es para ganar el concurso. Dato: de cliente. Lo que decido yo: decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A1",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "De cliente",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 9,
+     "horas_mes": 36.0
+    }
+   ],
+   "listos": 2,
+   "casos": 4,
+   "primero": "T21-cuestiona",
+   "usos_mes": 230,
+   "pct_aumenta": 5.7,
+   "usos_recibidos": 50
+  },
+  {
+   "equipo": "Salud",
+   "hace": "Prepara materiales para profesionales sanitarios y pacientes.",
+   "le_importa": "Que cada afirmación esté respaldada antes de la revisión.",
+   "le_frena": "Trabaja con datos sensibles y con una revisión que devuelve muchos materiales.",
+   "personas": 22,
+   "pct": {
+    "acceso": 100.0,
+    "formadas": 95.5,
+    "semanal": 22.7,
+    "repiten": 9.1,
+    "aportan": 9.1
+   },
+   "se_cae_en": "Uso semanal",
+   "puntos_caida": 72.8,
+   "barrera": "No sé si puedo usar datos de cliente",
+   "accion": "Ficha de qué dato puede ir a qué entorno, con un caso que corre donde está el dato.",
+   "por_ti": [
+    {
+     "id": "T24-prepara",
+     "tarea": "T24",
+     "equipo": "Salud",
+     "trabajo": "Borrador de material para profesional sanitario",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "tener un primer borrador",
+     "cadena": [],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": null,
+     "tuyo": null,
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": {
+      "id": "P6",
+      "decision": "En espera",
+      "motivo": "Falta un control. No se decide hasta que esté."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Ya hay un piloto",
+     "motivo": "Está en «en espera». Falta un control. No se decide hasta que esté.",
+     "sin_receta": true,
+     "veces_mes": 16,
+     "horas_mes": 53.3
+    },
+    {
+     "id": "T25-prepara",
+     "tarea": "T25",
+     "equipo": "Salud",
+     "trabajo": "Respuesta a encuestas de pacientes",
+     "verbo": "prepara",
+     "tipo": "automatiza",
+     "tipo_txt": "Lo hace por ti",
+     "termina": "documento",
+     "sirve_para": "entender qué dicen los pacientes",
+     "cadena": [],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": null,
+     "tuyo": null,
+     "medida": "Por el tiempo que ahorra y por las veces que hay que corregir el resultado.",
+     "piloto": null,
+     "dato_txt": "De cliente, con datos personales",
+     "entorno": "Entorno del cliente",
+     "parado": true,
+     "paso": "Espera al entorno del cliente",
+     "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+     "sin_receta": true,
+     "veces_mes": 10,
+     "horas_mes": 30.0
+    }
+   ],
+   "mejor": [
+    {
+     "id": "T23-comprueba",
+     "tarea": "T23",
+     "equipo": "Salud",
+     "trabajo": "Revisar un material antes de la revisión médico-legal",
+     "verbo": "comprueba",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "documento",
+     "sirve_para": "que la revisión no devuelva el material",
+     "cadena": [
+      {
+       "id": "R12",
+       "nombre": "Comprobación de afirmaciones",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Salud",
+       "llamada": "/comprobacion-de-afirmaciones",
+       "paso": "comprueba cada afirmación contra las referencias aprobadas",
+       "hace": "Empareja cada afirmación del borrador con la referencia aprobada que la sostiene y marca las que no tienen ninguna o dicen más de lo que dice la referencia.",
+       "entrega": "afirmaciones_marcadas",
+       "ruta": "recetas/salud/comprobacion-de-afirmaciones"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [],
+     "falta": [],
+     "frase": "Trabajo: revisar un material antes de la revisión médico-legal. Con /comprobacion-de-afirmaciones, comprueba cada afirmación contra las referencias aprobadas. Es para que la revisión no devuelva el material. Dato: interno. Lo que decido yo: decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
+     "tuyo": "Decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A6",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "Interno",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 20,
+     "horas_mes": 20.0
+    },
+    {
+     "id": "T26-explica",
+     "tarea": "T26",
+     "equipo": "Salud",
+     "trabajo": "Explicar un estudio a un equipo no médico",
+     "verbo": "explica",
+     "tipo": "aumenta",
+     "tipo_txt": "Lo haces mejor",
+     "termina": "decisión",
+     "sirve_para": "que el equipo entienda el estudio",
+     "cadena": [
+      {
+       "id": "R8",
+       "nombre": "Lectura de un resultado",
+       "tipo": "aumenta",
+       "estado": "publicada",
+       "mantiene": "Datos y medición",
+       "llamada": "/lectura-de-un-resultado",
+       "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+       "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+       "entrega": "lectura",
+       "ruta": "recetas/medicion/lectura-de-un-resultado"
+      }
+     ],
+     "mezcla": false,
+     "otros_equipos": [
+      "Datos y medición"
+     ],
+     "falta": [],
+     "frase": "Trabajo: explicar un estudio a un equipo no médico. Con /lectura-de-un-resultado, interpreta el resultado y dime qué decisión cambia y cuál no. Es para que el equipo entienda el estudio. Dato: público. Lo que decido yo: la decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no.",
+     "medida": "Por una comparación a ciegas del trabajo hecho con y sin la receta, y por las vueltas de revisión que evita. Nunca por horas.",
+     "piloto": {
+      "id": "A2",
+      "decision": "Escalar",
+      "motivo": "Se prefiere a ciegas, vuelve menos veces y no cuesta mucho más tiempo."
+     },
+     "dato_txt": "Público",
+     "entorno": "Portal del grupo",
+     "parado": false,
+     "paso": "Puedes usarla hoy",
+     "motivo": "Todas las recetas de la cadena están publicadas.",
+     "sin_receta": false,
+     "veces_mes": 6,
+     "horas_mes": 9.0
+    }
+   ],
+   "listos": 2,
+   "casos": 4,
+   "primero": "T23-comprueba",
+   "usos_mes": 20,
+   "pct_aumenta": 100.0,
+   "usos_recibidos": 0
+  }
+ ],
+ "demanda": {
+  "sesiones": 230,
+  "semanas": 12,
+  "pct_aumenta": 63.0,
+  "por_equipo": [
+   {
+    "equipo": "Medios",
+    "sesiones": 57,
+    "por_persona": 0.89,
+    "pct_aumenta": 68.4,
+    "pct_listo": 40.4,
+    "mas_pedido": "Recomendar el reparto de presupuesto del trimestre",
+    "mas_pedido_tipo": "aumenta"
+   },
+   {
+    "equipo": "Datos y medición",
+    "sesiones": 46,
+    "por_persona": 1.64,
+    "pct_aumenta": 63.0,
+    "pct_listo": 45.7,
+    "mas_pedido": "Explicar un resultado de medición a quien decide",
+    "mas_pedido_tipo": "aumenta"
+   },
+   {
+    "equipo": "Creatividad",
+    "sesiones": 41,
+    "por_persona": 1.0,
+    "pct_aumenta": 63.4,
+    "pct_listo": 43.9,
+    "mas_pedido": "Defender una idea ante el cliente",
+    "mas_pedido_tipo": "aumenta"
+   },
+   {
+    "equipo": "Estrategia",
+    "sesiones": 34,
+    "por_persona": 1.79,
+    "pct_aumenta": 61.8,
+    "pct_listo": 73.5,
+    "mas_pedido": "Informe de marca con datos de panel",
+    "mas_pedido_tipo": "aumenta"
+   },
+   {
+    "equipo": "Cuentas",
+    "sesiones": 26,
+    "por_persona": 0.7,
+    "pct_aumenta": 69.2,
+    "pct_listo": 42.3,
+    "mas_pedido": "Preparar una reunión difícil con el cliente",
+    "mas_pedido_tipo": "aumenta"
+   },
+   {
+    "equipo": "Salud",
+    "sesiones": 26,
+    "por_persona": 1.18,
+    "pct_aumenta": 46.2,
+    "pct_listo": 46.2,
+    "mas_pedido": "Borrador de material para profesional sanitario",
+    "mas_pedido_tipo": "automatiza"
+   }
+  ],
+  "huecos": [
+   {
+    "trabajo": "Elegir el método para medir una campaña",
+    "equipo": "Datos y medición",
+    "verbo": "compara",
+    "tipo": "aumenta",
+    "sesiones": 10,
+    "paso": "Se probó y se paró",
+    "motivo": "El piloto no llegó al listón. Tras 21 comparaciones no se distingue del trabajo hecho sin ella.",
+    "horas_mes": 12.0
+   },
+   {
+    "trabajo": "Borrador de material para profesional sanitario",
+    "equipo": "Salud",
+    "verbo": "prepara",
+    "tipo": "automatiza",
+    "sesiones": 9,
+    "paso": "Ya hay un piloto",
+    "motivo": "Está en «en espera». Falta un control. No se decide hasta que esté.",
+    "horas_mes": 53.3
+   },
+   {
+    "trabajo": "Segmentos a partir del CRM del cliente",
+    "equipo": "Datos y medición",
+    "verbo": "prepara",
+    "tipo": "automatiza",
+    "sesiones": 8,
+    "paso": "Espera al entorno del cliente",
+    "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+    "horas_mes": 52.0
+   },
+   {
+    "trabajo": "Adaptar una pieza a cinco formatos",
+    "equipo": "Creatividad",
+    "verbo": "prepara",
+    "tipo": "automatiza",
+    "sesiones": 8,
+    "paso": "Se probó y se paró",
+    "motivo": "El piloto no llegó al listón. No llega al listón de tiempo acordado.",
+    "horas_mes": 60.0
+   },
+   {
+    "trabajo": "Primer análisis de una encuesta",
+    "equipo": "Datos y medición",
+    "verbo": "prepara",
+    "tipo": "automatiza",
+    "sesiones": 7,
+    "paso": "Proponlo como piloto",
+    "motivo": "No hay receta y se hace más de tres veces al mes.",
+    "horas_mes": 12.0
+   },
+   {
+    "trabajo": "Comprobar una pieza contra la guía de marca",
+    "equipo": "Creatividad",
+    "verbo": "comprueba",
+    "tipo": "automatiza",
+    "sesiones": 7,
+    "paso": "Proponlo como piloto",
+    "motivo": "No hay receta y se hace más de tres veces al mes.",
+    "horas_mes": 12.5
+   },
+   {
+    "trabajo": "Respuesta a encuestas de pacientes",
+    "equipo": "Salud",
+    "verbo": "prepara",
+    "tipo": "automatiza",
+    "sesiones": 5,
+    "paso": "Espera al entorno del cliente",
+    "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+    "horas_mes": 30.0
+   },
+   {
+    "trabajo": "Plan de medios con precios negociados",
+    "equipo": "Medios",
+    "verbo": "comprueba",
+    "tipo": "automatiza",
+    "sesiones": 4,
+    "paso": "Espera al entorno del cliente",
+    "motivo": "El dato no puede salir del entorno del cliente y hoy no hay dónde correr allí.",
+    "horas_mes": 36.0
+   },
+   {
+    "trabajo": "Resumen diario de menciones de marca",
+    "equipo": "Cuentas",
+    "verbo": "prepara",
+    "tipo": "automatiza",
+    "sesiones": 3,
+    "paso": "Proponlo como piloto",
+    "motivo": "No hay receta y se hace más de tres veces al mes.",
+    "horas_mes": 9.2
+   }
+  ],
+  "sesiones_sin_salida": 61,
+  "pct_sin_salida": 26.5,
+  "salidas": [
+   [
+    "Puedes usarla hoy",
+    110
+   ],
+   [
+    "Súmate al piloto",
+    59
+   ],
+   [
+    "Se probó y se paró",
+    18
+   ],
+   [
+    "Espera al entorno del cliente",
+    17
+   ],
+   [
+    "Proponlo como piloto",
+    17
+   ],
+   [
+    "Ya hay un piloto",
+    9
+   ]
+  ]
+ },
+ "biblioteca": [
+  {
+   "id": "R1",
+   "nombre": "Retorno por canal",
+   "tipo": "automatiza",
+   "estado": "publicada",
+   "mantiene": "Datos y medición",
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": [
+    "retorno",
+    "canal",
+    "resultados",
+    "campaña",
+    "informe",
+    "ventas",
+    "inversión",
+    "semanal"
+   ],
+   "recibe": [
+    [
+     "datos_de_campaña"
+    ]
+   ],
+   "entrega": "resultado",
+   "paso": "prepara el retorno por canal de la campaña",
+   "ruta": "recetas/medicion/retorno-por-canal",
+   "llamada": "/retorno-por-canal",
+   "cuando": "Cada vez que alguien necesita saber qué canal devolvió más ventas por euro invertido.",
+   "hace": "Escribe un programa que lee el gasto y las ventas, resta las devoluciones, deja fuera la semana abierta y devuelve una tabla por canal. El programa queda registrado en esta carpeta.",
+   "tuyo": "Decidir qué significa la tabla y qué se le cuenta al cliente."
+  },
+  {
+   "id": "R2",
+   "nombre": "Acta y acciones de reunión",
+   "tipo": "automatiza",
+   "estado": "publicada",
+   "mantiene": "Cuentas",
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": [
+    "acta",
+    "reunión",
+    "acciones",
+    "notas"
+   ],
+   "recibe": [
+    [
+     "notas_de_reunion"
+    ]
+   ],
+   "entrega": "acta",
+   "paso": "prepara el acta con las acciones y quién las lleva",
+   "ruta": "recetas/cuentas/acta-y-acciones",
+   "llamada": "/acta-y-acciones",
+   "cuando": "Después de cualquier reunión con notas o transcripción.",
+   "hace": "Ordena las notas en decisiones, acciones con responsable y fecha, y temas abiertos.",
+   "tuyo": "Confirmar los compromisos antes de enviarla. Un acta que promete algo que nadie dijo cuesta caro."
+  },
+  {
+   "id": "R3",
+   "nombre": "Control de calidad del plan",
+   "tipo": "automatiza",
+   "estado": "publicada",
+   "mantiene": "Medios",
+   "verbos": [
+    "comprueba"
+   ],
+   "palabras": [
+    "plan",
+    "revisar",
+    "enviar",
+    "calidad",
+    "medios",
+    "fallos"
+   ],
+   "recibe": [
+    [
+     "plan"
+    ]
+   ],
+   "entrega": "lista_de_fallos",
+   "paso": "comprueba el plan contra la lista de fallos habituales",
+   "ruta": "recetas/medios/control-de-calidad-del-plan",
+   "llamada": "/control-de-calidad-del-plan",
+   "cuando": "Antes de enviar un plan de medios al cliente.",
+   "hace": "Recorre el plan y marca sumas que no cuadran, fechas fuera de campaña, formatos sin precio y nombres que no siguen la norma.",
+   "tuyo": "Decidir qué fallos importan y corregirlos."
+  },
+  {
+   "id": "R4",
+   "nombre": "Resumen de competencia",
+   "tipo": "automatiza",
+   "estado": "publicada",
+   "mantiene": "Estrategia",
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": [
+    "competencia",
+    "mercado",
+    "categoría"
+   ],
+   "recibe": [
+    [
+     "fuentes_publicas"
+    ]
+   ],
+   "entrega": "resumen_de_competencia",
+   "paso": "prepara el resumen de lo que ha hecho la competencia",
+   "ruta": "recetas/estrategia/resumen-de-competencia",
+   "llamada": "/resumen-de-competencia",
+   "cuando": "Cuando hace falta una foto rápida de lo que hacen las marcas de la categoría.",
+   "hace": "Resume las fuentes públicas que le das, por marca, con fecha y enlace de cada dato.",
+   "tuyo": "Juzgar qué movimiento importa para tu cliente."
+  },
+  {
+   "id": "R5",
+   "nombre": "Glosario del cliente",
+   "tipo": "automatiza",
+   "estado": "publicada",
+   "mantiene": "Cuentas",
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": [
+    "glosario",
+    "términos",
+    "siglas",
+    "vocabulario"
+   ],
+   "recibe": [
+    [
+     "documentos_del_cliente"
+    ]
+   ],
+   "entrega": "glosario",
+   "paso": "prepara el glosario de términos del cliente",
+   "ruta": "recetas/cuentas/glosario-del-cliente",
+   "llamada": "/glosario-del-cliente",
+   "cuando": "Al empezar con un cliente o cuando entra alguien nuevo en el equipo.",
+   "hace": "Saca de los documentos del cliente sus términos, siglas y nombres de producto, con una definición corta.",
+   "tuyo": "Validarlo con el cliente la primera vez."
+  },
+  {
+   "id": "R6",
+   "nombre": "Resumen de investigación",
+   "tipo": "automatiza",
+   "estado": "en piloto",
+   "mantiene": "Estrategia",
+   "verbos": [
+    "prepara"
+   ],
+   "palabras": [
+    "investigación",
+    "briefing",
+    "estudios"
+   ],
+   "recibe": [
+    [
+     "estudios"
+    ]
+   ],
+   "entrega": "resumen_de_investigacion",
+   "paso": "prepara el resumen de la investigación para el briefing",
+   "ruta": "recetas/estrategia/resumen-de-investigacion",
+   "llamada": "/resumen-de-investigacion",
+   "cuando": "Antes de escribir un briefing con varios estudios detrás.",
+   "hace": "Resume cada estudio en hallazgos con su fuente y separa lo que dicen los datos de lo que opina el autor.",
+   "tuyo": "Elegir qué hallazgo sostiene el briefing."
+  },
+  {
+   "id": "R7",
+   "nombre": "Abogado del diablo",
+   "tipo": "aumenta",
+   "estado": "publicada",
+   "mantiene": "Estrategia",
+   "verbos": [
+    "cuestiona"
+   ],
+   "palabras": [
+    "recomendación",
+    "plan",
+    "idea",
+    "propuesta",
+    "presupuesto",
+    "método",
+    "estratégica",
+    "defender",
+    "reparto"
+   ],
+   "recibe": [
+    [
+     "propuesta"
+    ]
+   ],
+   "entrega": "objeciones",
+   "paso": "cuestiona la propuesta y dime qué objetará el cliente",
+   "ruta": "recetas/estrategia/abogado-del-diablo",
+   "llamada": "/abogado-del-diablo",
+   "cuando": "Antes de presentar una recomendación, un plan o una idea.",
+   "hace": "Busca los supuestos más débiles, las objeciones más probables del cliente y el dato que falta para sostener cada punto. No reescribe la propuesta.",
+   "tuyo": "Decidir qué objeción merece cambiar la propuesta y cuál se contesta."
+  },
+  {
+   "id": "R8",
+   "nombre": "Lectura de un resultado",
+   "tipo": "aumenta",
+   "estado": "publicada",
+   "mantiene": "Datos y medición",
+   "verbos": [
+    "interpreta",
+    "explica"
+   ],
+   "palabras": [
+    "resultado",
+    "medición",
+    "decisión",
+    "estudio",
+    "panel",
+    "informe",
+    "explicar",
+    "marca"
+   ],
+   "recibe": [
+    [
+     "resultado"
+    ]
+   ],
+   "entrega": "lectura",
+   "paso": "interpreta el resultado y dime qué decisión cambia y cuál no",
+   "ruta": "recetas/medicion/lectura-de-un-resultado",
+   "llamada": "/lectura-de-un-resultado",
+   "cuando": "Cuando hay un resultado de medición y alguien tiene que decidir con él.",
+   "hace": "Dice qué decisión apoya el resultado, cuál no apoya, qué alternativa explicaría lo mismo y qué habría que ver para estar más seguros. Lo escribe para quien decide, sin jerga.",
+   "tuyo": "La decisión. La receta no recomienda, ordena lo que se sabe y lo que no."
+  },
+  {
+   "id": "R9",
+   "nombre": "Territorios",
+   "tipo": "aumenta",
+   "estado": "publicada",
+   "mantiene": "Creatividad",
+   "verbos": [
+    "explora"
+   ],
+   "palabras": [
+    "briefing",
+    "ideas",
+    "caminos",
+    "idea",
+    "territorios",
+    "abrir"
+   ],
+   "recibe": [
+    [
+     "briefing"
+    ]
+   ],
+   "entrega": "territorios",
+   "paso": "explora cinco territorios distintos a partir del briefing",
+   "ruta": "recetas/creatividad/territorios",
+   "llamada": "/territorios",
+   "cuando": "Al empezar a pensar, antes de enamorarse de la primera idea.",
+   "hace": "Propone cinco caminos que se diferencian de verdad, con la tensión de la que parte cada uno y el riesgo que tiene. No escribe piezas.",
+   "tuyo": "Elegir, mezclar y descartar. La idea sigue siendo del equipo."
+  },
+  {
+   "id": "R10",
+   "nombre": "Preguntas del cliente",
+   "tipo": "aumenta",
+   "estado": "en piloto",
+   "mantiene": "Cuentas",
+   "verbos": [
+    "anticipa"
+   ],
+   "palabras": [
+    "reunión",
+    "cliente",
+    "preguntas",
+    "resultados",
+    "idea",
+    "defender",
+    "difícil",
+    "preparar"
+   ],
+   "recibe": [
+    [
+     "resultado",
+     "propuesta",
+     "material_de_la_reunion"
+    ]
+   ],
+   "entrega": "preguntas",
+   "paso": "anticipa las preguntas difíciles que hará el cliente",
+   "ruta": "recetas/cuentas/preguntas-del-cliente",
+   "llamada": "/preguntas-del-cliente",
+   "cuando": "Antes de una reunión en la que hay algo que defender.",
+   "hace": "Lee el material y escribe las preguntas que un cliente exigente haría, ordenadas por lo difícil que es contestarlas hoy.",
+   "tuyo": "Preparar las respuestas. La receta pregunta, no contesta."
+  },
+  {
+   "id": "R11",
+   "nombre": "Escenarios de presupuesto",
+   "tipo": "aumenta",
+   "estado": "en piloto",
+   "mantiene": "Medios",
+   "verbos": [
+    "compara"
+   ],
+   "palabras": [
+    "presupuesto",
+    "reparto",
+    "escenarios",
+    "trimestre",
+    "opciones"
+   ],
+   "recibe": [
+    [
+     "resultado"
+    ]
+   ],
+   "entrega": "propuesta",
+   "paso": "compara tres repartos del presupuesto y lo que supone cada uno",
+   "ruta": "recetas/medios/escenarios-de-presupuesto",
+   "llamada": "/escenarios-de-presupuesto",
+   "cuando": "Antes de recomendar cómo repartir un presupuesto.",
+   "hace": "Arma tres repartos distintos sobre el mismo resultado y deja escrito qué supone cada uno y qué tendría que pasar para que fuera el mejor.",
+   "tuyo": "Elegir el reparto y defenderlo."
+  },
+  {
+   "id": "R12",
+   "nombre": "Comprobación de afirmaciones",
+   "tipo": "aumenta",
+   "estado": "publicada",
+   "mantiene": "Salud",
+   "verbos": [
+    "comprueba"
+   ],
+   "palabras": [
+    "afirmaciones",
+    "referencias",
+    "material",
+    "sanitario",
+    "médico",
+    "legal",
+    "revisión",
+    "borrador"
+   ],
+   "recibe": [
+    [
+     "borrador"
+    ],
+    [
+     "referencias_aprobadas"
+    ]
+   ],
+   "entrega": "afirmaciones_marcadas",
+   "paso": "comprueba cada afirmación contra las referencias aprobadas",
+   "ruta": "recetas/salud/comprobacion-de-afirmaciones",
+   "llamada": "/comprobacion-de-afirmaciones",
+   "cuando": "Antes de mandar un material a la revisión médico-legal.",
+   "hace": "Empareja cada afirmación del borrador con la referencia aprobada que la sostiene y marca las que no tienen ninguna o dicen más de lo que dice la referencia.",
+   "tuyo": "Decidir qué se hace con cada afirmación marcada. La revisión médico-legal sigue siendo obligatoria."
+  }
+ ],
  "recetas": {
   "recetas": [
    {
+    "id": "R8",
+    "nombre": "Lectura de un resultado",
+    "tipo": "aumenta",
+    "dueno": "Datos y medición",
+    "version": 1,
+    "usos_por_equipo": {
+     "Datos y medición": 10,
+     "Medios": 12,
+     "Estrategia": 5,
+     "Cuentas": 6
+    },
+    "usos_fuera_mes": 23,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Datos y medición"
+     }
+    ],
+    "usos_mes": 33,
+    "reutilizan": [
+     "Cuentas",
+     "Estrategia",
+     "Medios"
+    ],
+    "minutos": 0,
+    "horas_mes": 0.0,
+    "horas_fuera_mes": 0.0,
+    "revisadas": 33,
+    "correcciones_pct": 9.1
+   },
+   {
+    "id": "R7",
+    "nombre": "Abogado del diablo",
+    "tipo": "aumenta",
+    "dueno": "Estrategia",
+    "version": 1,
+    "usos_por_equipo": {
+     "Estrategia": 14,
+     "Medios": 9,
+     "Cuentas": 7,
+     "Creatividad": 4
+    },
+    "usos_fuera_mes": 20,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Estrategia"
+     }
+    ],
+    "usos_mes": 34,
+    "reutilizan": [
+     "Creatividad",
+     "Cuentas",
+     "Medios"
+    ],
+    "minutos": 0,
+    "horas_mes": 0.0,
+    "horas_fuera_mes": 0.0,
+    "revisadas": 34,
+    "correcciones_pct": 5.9
+   },
+   {
+    "id": "R9",
+    "nombre": "Territorios",
+    "tipo": "aumenta",
+    "dueno": "Creatividad",
+    "version": 1,
+    "usos_por_equipo": {
+     "Creatividad": 14,
+     "Estrategia": 6
+    },
+    "usos_fuera_mes": 6,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Creatividad"
+     }
+    ],
+    "usos_mes": 20,
+    "reutilizan": [
+     "Estrategia"
+    ],
+    "minutos": 0,
+    "horas_mes": 0.0,
+    "horas_fuera_mes": 0.0,
+    "revisadas": 20,
+    "correcciones_pct": 5.0
+   },
+   {
+    "id": "R12",
+    "nombre": "Comprobación de afirmaciones",
+    "tipo": "aumenta",
+    "dueno": "Salud",
+    "version": 1,
+    "usos_por_equipo": {
+     "Salud": 20,
+     "Creatividad": 5
+    },
+    "usos_fuera_mes": 5,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Salud"
+     }
+    ],
+    "usos_mes": 25,
+    "reutilizan": [
+     "Creatividad"
+    ],
+    "minutos": 0,
+    "horas_mes": 0.0,
+    "horas_fuera_mes": 0.0,
+    "revisadas": 25,
+    "correcciones_pct": 8.0
+   },
+   {
     "id": "R2",
     "nombre": "Acta y acciones de reunión",
+    "tipo": "automatiza",
     "dueno": "Cuentas",
     "version": 1,
+    "usos_por_equipo": {
+     "Cuentas": 140,
+     "Medios": 85,
+     "Estrategia": 30,
+     "Creatividad": 22,
+     "Datos y medición": 18
+    },
+    "usos_fuera_mes": 155,
     "versiones": [
      {
       "v": 1,
@@ -726,10 +4299,50 @@
     "correcciones_pct": 5.0
    },
    {
+    "id": "R5",
+    "nombre": "Glosario del cliente",
+    "tipo": "automatiza",
+    "dueno": "Cuentas",
+    "version": 1,
+    "usos_por_equipo": {
+     "Cuentas": 40,
+     "Medios": 31,
+     "Creatividad": 17,
+     "Datos y medición": 9
+    },
+    "usos_fuera_mes": 57,
+    "versiones": [
+     {
+      "v": 1,
+      "fecha": "2026-09-15",
+      "cambio": "Primera versión.",
+      "aporta": "Cuentas"
+     }
+    ],
+    "usos_mes": 97,
+    "reutilizan": [
+     "Creatividad",
+     "Datos y medición",
+     "Medios"
+    ],
+    "minutos": 12,
+    "horas_mes": 19.4,
+    "horas_fuera_mes": 11.4,
+    "revisadas": 40,
+    "correcciones_pct": 2.5
+   },
+   {
     "id": "R1",
     "nombre": "Retorno por canal",
+    "tipo": "automatiza",
     "dueno": "Datos y medición",
     "version": 3,
+    "usos_por_equipo": {
+     "Datos y medición": 36,
+     "Medios": 24,
+     "Cuentas": 11
+    },
+    "usos_fuera_mes": 35,
     "versiones": [
      {
       "v": 1,
@@ -764,8 +4377,15 @@
    {
     "id": "R4",
     "nombre": "Resumen de competencia",
+    "tipo": "automatiza",
     "dueno": "Estrategia",
     "version": 1,
+    "usos_por_equipo": {
+     "Estrategia": 14,
+     "Creatividad": 9,
+     "Cuentas": 12
+    },
+    "usos_fuera_mes": 21,
     "versiones": [
      {
       "v": 1,
@@ -786,35 +4406,16 @@
     "correcciones_pct": 13.3
    },
    {
-    "id": "R5",
-    "nombre": "Glosario del cliente",
-    "dueno": "Cuentas",
-    "version": 1,
-    "versiones": [
-     {
-      "v": 1,
-      "fecha": "2026-09-15",
-      "cambio": "Primera versión.",
-      "aporta": "Cuentas"
-     }
-    ],
-    "usos_mes": 97,
-    "reutilizan": [
-     "Creatividad",
-     "Datos y medición",
-     "Medios"
-    ],
-    "minutos": 12,
-    "horas_mes": 19.4,
-    "horas_fuera_mes": 11.4,
-    "revisadas": 40,
-    "correcciones_pct": 2.5
-   },
-   {
     "id": "R3",
     "nombre": "Control de calidad del plan",
+    "tipo": "automatiza",
     "dueno": "Medios",
     "version": 1,
+    "usos_por_equipo": {
+     "Medios": 60,
+     "Cuentas": 14
+    },
+    "usos_fuera_mes": 14,
     "versiones": [
      {
       "v": 1,
@@ -839,42 +4440,71 @@
     "equipo": "Medios",
     "recetas": 1,
     "correcciones": 1,
-    "horas_recibidas": 68.6
+    "horas_recibidas": 68.6,
+    "usos_recibidos": 161,
+    "usos": 221,
+    "usos_aumenta": 21,
+    "pct_aumenta": 9.5
    },
    {
     "equipo": "Datos y medición",
-    "recetas": 1,
+    "recetas": 2,
     "correcciones": 0,
-    "horas_recibidas": 9.6
+    "horas_recibidas": 9.6,
+    "usos_recibidos": 27,
+    "usos": 73,
+    "usos_aumenta": 10,
+    "pct_aumenta": 13.7
    },
    {
     "equipo": "Creatividad",
-    "recetas": 0,
+    "recetas": 1,
     "correcciones": 0,
-    "horas_recibidas": 21.1
+    "horas_recibidas": 21.1,
+    "usos_recibidos": 57,
+    "usos": 71,
+    "usos_aumenta": 23,
+    "pct_aumenta": 32.4
    },
    {
     "equipo": "Estrategia",
-    "recetas": 1,
+    "recetas": 2,
     "correcciones": 0,
-    "horas_recibidas": 13.0
+    "horas_recibidas": 13.0,
+    "usos_recibidos": 41,
+    "usos": 69,
+    "usos_aumenta": 25,
+    "pct_aumenta": 36.2
    },
    {
     "equipo": "Cuentas",
     "recetas": 2,
     "correcciones": 1,
-    "horas_recibidas": 28.8
+    "horas_recibidas": 28.8,
+    "usos_recibidos": 50,
+    "usos": 230,
+    "usos_aumenta": 13,
+    "pct_aumenta": 5.7
    },
    {
     "equipo": "Salud",
-    "recetas": 0,
+    "recetas": 1,
     "correcciones": 0,
-    "horas_recibidas": 0.0
+    "horas_recibidas": 0.0,
+    "usos_recibidos": 0,
+    "usos": 20,
+    "usos_aumenta": 20,
+    "pct_aumenta": 100.0
    }
   ],
+  "usos_mes": 684,
+  "usos_fuera_mes": 336,
+  "permeabilidad_pct": 49.1,
+  "usos_aumenta_mes": 112,
+  "pct_usos_aumenta": 16.4,
   "horas_mes": 287.0,
   "horas_fuera_mes": 141.1,
-  "reutilizadas": 5
+  "reutilizadas": 9
  },
  "donde": {
   "casos": [
@@ -1368,7 +4998,7 @@
   "pct_formadas": 91.0,
   "pct_semanal": 45.5,
   "pct_repiten": 28.0,
-  "pct_aportan": 10.9,
+  "pct_aportan": 11.8,
   "equipo_menor_uso": "Salud",
   "pct_menor_uso": 22.7,
   "barrera_principal": "No sé si puedo usar datos de cliente",
@@ -1392,11 +5022,30 @@
   "n_escalar": 3,
   "horas_mes_escalar": 125.1,
   "valor_mes_escalar_eur": 4713,
-  "recetas": 5,
-  "recetas_reutilizadas": 5,
+  "recetas": 9,
+  "recetas_reutilizadas": 9,
   "horas_fuera_mes": 141.1,
   "casos_bloqueados": 4,
   "horas_bloqueadas_mes": 161,
+  "aumento_escalar": [
+   "Cuestionar una recomendación antes de presentarla",
+   "Leer un resultado de medición con quien decide",
+   "Abrir territorios antes de elegir una idea",
+   "Comprobar afirmaciones antes de la revisión médico-legal"
+  ],
+  "aumento_n_escalar": 4,
+  "aumento_pilotos": 7,
+  "aumento_pares": 56,
+  "aumento_preferidas": 47,
+  "aumento_vueltas_mes": 66.4,
+  "aumento_cambio": 29,
+  "busquedas": 230,
+  "semanas": 12,
+  "pct_busquedas_aumenta": 63.0,
+  "pct_busquedas_sin_salida": 26.5,
+  "mas_buscado_sin_salida": "Elegir el método para medir una campaña",
+  "permeabilidad_pct": 49.1,
+  "pct_usos_aumenta": 16.4,
   "turnos_una_a_una": 24,
   "turnos_un_programa": 3,
   "coste_una_a_una_eur": 0.85,

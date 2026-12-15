@@ -1,0 +1,10 @@
+[
+ {"verbo": "prepara", "quiero": "Que salga hecho y yo lo revise", "palabras": ["prepara", "genera", "redacta", "automatiza", "hazme", "borrador", "informe", "resumen"]},
+ {"verbo": "comprueba", "quiero": "Comprobarlo antes de enviarlo", "palabras": ["comprueba", "revisa", "verifica", "errores", "fallos", "contrasta"]},
+ {"verbo": "cuestiona", "quiero": "Que me lo cuestionen antes que el cliente", "palabras": ["cuestiona", "objeciones", "débiles", "critica", "rebate", "pegas"]},
+ {"verbo": "compara", "quiero": "Ver opciones antes de elegir", "palabras": ["compara", "opciones", "escenarios", "alternativas", "elegir"]},
+ {"verbo": "explora", "quiero": "Abrir caminos que no se me habían ocurrido", "palabras": ["explora", "ideas", "caminos", "territorios", "inspiración"]},
+ {"verbo": "anticipa", "quiero": "Llegar preparado a la reunión", "palabras": ["anticipa", "preguntas", "preguntará", "prepárame", "difícil"]},
+ {"verbo": "interpreta", "quiero": "Saber qué decisión cambia con esto", "palabras": ["interpreta", "significa", "decisión", "decidir", "conclusión"]},
+ {"verbo": "explica", "quiero": "Explicárselo a quien no es técnico", "palabras": ["explica", "explicar", "entienda", "sencillo", "jerga"]}
+]

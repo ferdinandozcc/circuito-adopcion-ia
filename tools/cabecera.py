@@ -27,7 +27,7 @@ async def capturar() -> list[Path]:
         await pagina.goto((RAIZ / "docs" / "index.html").as_uri())
         for i in range(len(PASOS)):
             await pagina.click(f".guia button:nth-of-type({i + 1})")
-            await pagina.wait_for_timeout(900)
+            await pagina.wait_for_timeout(1100)
             ruta = Path(f"/tmp/circuito-cabecera-{i}.png")
             await pagina.screenshot(path=str(ruta))
             salida.append(ruta)
@@ -38,7 +38,7 @@ async def capturar() -> list[Path]:
 def main() -> None:
     fuente = ImageFont.truetype(FUENTE, 24)
     cuadros = []
-    for i, (ruta, (_, titulo, _)) in enumerate(zip(asyncio.run(capturar()), PASOS, strict=True)):
+    for i, (ruta, (_, titulo, _, _)) in enumerate(zip(asyncio.run(capturar()), PASOS, strict=True)):
         imagen = Image.open(ruta).convert("RGB")
         ancho, alto = imagen.size
         lienzo = Image.new("RGB", (ancho, alto + 60), TINTA)
@@ -46,7 +46,7 @@ def main() -> None:
         ImageDraw.Draw(lienzo).text((28, alto + 16), f"{i + 1} · {titulo}", font=fuente, fill=(255, 255, 255))
         cuadros.append(lienzo.resize((960, int((alto + 60) * 960 / ancho)), Image.LANCZOS).convert("P", palette=Image.ADAPTIVE, colors=128))
     cuadros[0].save(RAIZ / "docs" / "cabecera.gif", save_all=True, append_images=cuadros[1:],
-                    duration=[3500] + [3000] * (len(cuadros) - 1), loop=0, optimize=True)
+                    duration=[3200] + [2600] * (len(cuadros) - 1), loop=0, optimize=True)
     cuadros[0].convert("RGB").save(RAIZ / "docs" / "cabecera.png")
 
 

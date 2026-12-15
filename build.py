@@ -5,7 +5,7 @@
 import json
 from pathlib import Path
 
-from circuito import calculo, comite, medicion, panel
+from circuito import calculo, comite, descubrir, medicion, panel
 
 RAIZ = Path(__file__).resolve().parent
 
@@ -13,6 +13,8 @@ RAIZ = Path(__file__).resolve().parent
 def main() -> None:
     g = calculo.cargar()
     hechos = {"embudo": calculo.embudo(g), "barreras": calculo.barreras(g), "pilotos": calculo.pilotos(g),
+              "pilotos_aumento": calculo.pilotos_aumento(g), "descubrir": descubrir.resultados(g), "equipos": descubrir.equipos(g),
+              "demanda": descubrir.demanda(g), "biblioteca": descubrir.leer_recetas(),
               "recetas": calculo.recetas(g), "donde": calculo.donde(g), "propuestas": calculo.propuestas(g),
               "medicion": medicion.comparar(), "comite": comite.hechos(g)}
     fallos = comite.comprobar(" ".join(t for _, t in comite.redactar(hechos["comite"])), hechos["comite"])

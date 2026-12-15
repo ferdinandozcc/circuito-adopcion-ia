@@ -2,20 +2,26 @@
 import json
 from html import escape as h
 
-from circuito import calculo, comite, medicion
+from circuito import calculo, comite, descubrir, equipo, medicion
 from circuito.calculo import ETAPAS, es
+from circuito.equipo import etq
 
 COLOR = {"Escalar": "si", "Arreglar": "arreglar", "Parar": "no", "Seguir midiendo": "medir", "En espera": "espera",
          "Piloto": "si", "Reutilizar": "arreglar", "No ahora": "medir"}
-PASOS = [("adopcion", "Mira dónde se cae la adopción", "#adopcion table"),
-         ("barreras", "Mira por qué no se usa", "#barreras .dos"),
-         ("pilotos", "Mira un piloto con su listón", "#pilotos table"),
-         ("medir", "Compara una a una con un programa", "#medir .cmp"),
-         ("donde", "Mira qué casos esperan al dato", "#donde table"),
-         ("recetas", "Mira qué se reutiliza y quién aporta", "#recetas table"),
-         ("comite", "Lee la página para el comité", "#comite .hoja")]
-TABS = [("adopcion", "Adopción"), ("barreras", "Barreras"), ("pilotos", "Pilotos"), ("medir", "Medir antes de escalar"),
-        ("donde", "Dónde corre"), ("recetas", "Recetas"), ("comite", "Comité")]
+PASOS = [("tuequipo", "Conoce a un equipo como cliente", "#tuequipo .eq.on .viaje", None),
+         ("descubre", "Descubre un caso con tus palabras", "#descubre .libre", None),
+         ("descubre", "Mira cómo se combinan tres recetas", "#res-T01-cuestiona .cadena", "T01-cuestiona"),
+         ("biblioteca", "Mira la guía de verbos y la carpeta", "#biblioteca .verbos", None),
+         ("adopcion", "Mira dónde se cae la adopción", "#adopcion table", None),
+         ("pilotos", "Compara los dos listones", "#pilotos .listones", None),
+         ("demanda", "Mira lo que piden los equipos", "#demanda .huecos", None),
+         ("medir", "Compara una a una con un programa", "#medir .cmp", None),
+         ("recetas", "Mira lo que cruza de un equipo a otro", "#recetas .matriz", None),
+         ("comite", "Lee la página para el comité", "#comite .hoja", None)]
+TABS = [("tuequipo", "Tu equipo", "equipo"), ("descubre", "Descubre tu caso", "equipo"), ("biblioteca", "Recetas y guía", "equipo"),
+        ("adopcion", "Adopción", "programa"), ("barreras", "Barreras", "programa"), ("pilotos", "Pilotos", "programa"),
+        ("demanda", "Lo que piden los equipos", "programa"), ("medir", "Medir antes de escalar", "programa"),
+        ("donde", "Dónde corre", "programa"), ("recetas", "Lo que se comparte", "programa"), ("comite", "Comité", "programa")]
 
 
 def chip(texto: str) -> str:
@@ -59,7 +65,7 @@ def _adopcion(g: dict) -> str:
         celdas += [chispa(f["serie"]), f"{f['responsables_activos']} de {f['responsables']}",
                    f"<b>{h(f['mayor_caida'])}</b><small>{es(f['puntos_caida'])} puntos menos</small>"]
         filas.append(celdas)
-    return f"""<section id="adopcion" class="tab">
+    return f"""<section id="adopcion" class="tab" data-modo="programa">
 <h2>Dónde está la adopción</h2>
 <p class="lead">La caída mayor del grupo está entre {h(nombre[a].lower())} y {h(nombre[b].lower())}. Formar y dar acceso ya está hecho. Lo que falta es que la herramienta entre en el trabajo de cada semana.</p>
 <div class="fichas">{fichas}</div>
@@ -73,7 +79,7 @@ def _barreras(g: dict) -> str:
     grupo = "".join(f"<div class='fila'><span>{h(x['barrera'])}</span>{barra(x['pct'] * 4, 'ancha')}<b>{es(x['pct'])}%</b></div>" for x in b["grupo"])
     filas = [[f"<b>{h(x['equipo'])}</b><small>{x['respuestas']} respuestas</small>",
               f"{h(x['principal'])}<small>{es(x['barreras'][0]['pct'])}% de sus respuestas</small>", h(x["accion"])] for x in b["equipos"]]
-    return f"""<section id="barreras" class="tab">
+    return f"""<section id="barreras" class="tab" data-modo="programa">
 <h2>Por qué no se usa</h2>
 <p class="lead">La resistencia al cambio tiene motivos concretos y cada motivo pide una acción distinta. Una encuesta corta los separa, y la acción de cada equipo sale de una regla fija.</p>
 <div class="dos"><div class="caja"><h3>Lo que frena al grupo</h3><div class="lista">{grupo}</div><p class="nota">{b['respuestas']} respuestas. Cada persona elige la barrera que más le frena.</p></div>
@@ -88,16 +94,32 @@ def _pilotos(g: dict) -> str:
               f"{chip(f['decision'])}<small>{h(f['motivo'])}</small>", f"{es(f['horas_mes'])} h", f"{es(f['coste_mes_eur'], 2)} €"]
              for f in p["pilotos"]]
     engano = max((f for f in p["pilotos"] if f["decision"] == "Arreglar"), key=lambda f: f["reduccion_pct"])
-    cuenta = " · ".join(f"{n} {d.lower()}" for d, n in p["cuenta"].items())
+    cuenta = ", ".join(f"{n} {d.lower()}" for d, n in p["cuenta"].items())
+    cuenta = cuenta[0].upper() + cuenta[1:]
     prop = [[f"<b>{h(x['tarea'])}</b><small>{h(x['equipo'])}</small>", f"{x['veces_mes']} {'vez' if x['veces_mes'] == 1 else 'veces'} al mes", f"{es(x['horas_mes'])} h al mes",
              h(x["dato_txt"]), f"{chip(x['ruta'])}<small>{h(x['motivo'])}</small>"] for x in calculo.propuestas(g)]
-    return f"""<section id="pilotos" class="tab">
+    a = calculo.pilotos_aumento(g)
+    filas_a = [[f"<b>{h(f['tarea'])}</b><small>{h(f['equipo'])}</small>", str(f["pares"]),
+                f"{es(f['preferida_pct'])}%<small>{f['preferidas']} de {f['pares']}</small>", f"{es(f['azar_pct'])}%",
+                f"{es(f['vueltas_antes'])} a {es(f['vueltas_despues'])}<small>{h(f['vueltas_de'])}</small>",
+                f"{'+' if f['tiempo_pct'] > 0 else ''}{es(f['tiempo_pct'])}%", f"{f['cambio']} de {f['pares']}",
+                f"{chip(f['decision'])}<small>{h(f['motivo'])}</small>"] for f in a["pilotos"]]
+    cuenta_a = ", ".join(f"{n} {d.lower()}" for d, n in a["cuenta"].items())
+    return f"""<section id="pilotos" class="tab" data-modo="programa">
 <h2>Pilotos con el listón puesto antes</h2>
-<p class="lead">Cada equipo trae una tarea propia y la mide dos semanas. El listón se acuerda antes de empezar y la decisión la calcula el código.</p>
+<p class="lead">Cada equipo trae una tarea propia y la mide. El listón se acuerda antes de empezar y la decisión la calcula el código. Hay dos listones, porque automatizar un trabajo y hacerlo mejor no se miden igual.</p>
+<div class="listones">
+<div class="liston aum"><div class="liston-t">{etq('aumenta')}<h3>El trabajo lo hace la persona y sale mejor</h3></div>
+<div class="regla"><b>El listón.</b> Una persona de otro equipo compara a ciegas el trabajo hecho con la receta y sin ella, con criterios escritos antes. Hacen falta {a['minimo_pares']} comparaciones, que la preferencia tenga menos de un {a['azar_maximo_pct']}% de probabilidad de ser azar, que no vuelva más veces de revisión y que no cueste más de un {a['tiempo_maximo_pct']}% de tiempo añadido. Las horas ahorradas no cuentan.</div>
+<div class="fichas">{ficha(f"{a['preferidas_escalar']} de {a['pares_escalar']}", "veces se prefirió a ciegas, en los que se escalan")}{ficha(es(a['vueltas_evitadas_mes']), "vueltas de revisión menos al mes")}{ficha(f"{a['cambio_escalar']} de {a['pares_escalar']}", "veces el trabajo cambió antes de entregarlo")}</div>
+{tabla(["Tarea", "Comparaciones", "Se prefirió con receta", "Probabilidad de azar", "Vueltas de revisión", "Tiempo", "El trabajo cambió", "Decisión"], filas_a)}
+<p class="nota">{h(cuenta_a[0].upper() + cuenta_a[1:])}. La probabilidad de azar es la de ver ese resultado si quien compara eligiera a cara o cruz. Con {a['tope_pares']} comparaciones sin distinguirse, el piloto se para. Quien compara sigue siendo una persona con su criterio. Lo que cambia es que no sabe cuál es cuál.</p></div>
+<div class="liston auto"><div class="liston-t">{etq('automatiza')}<h3>El trabajo sale hecho y la persona lo revisa</h3></div>
 <div class="regla"><b>El listón.</b> Al menos un {p['liston_reduccion_pct']}% menos de tiempo, como mucho un {p['liston_correcciones_pct']}% de resultados corregidos, {p['minimo']} mediciones como mínimo y una persona que revise.</div>
 <div class="fichas">{ficha(str(len(p['pilotos'])), "pilotos medidos")}{ficha(es(p['horas_mes_escalar']) + " h", "al mes en los que se escalan")}{ficha(es(p['valor_mes_escalar_eur']) + " €", "netos al mes, a " + es(p['coste_hora_eur']) + " € la hora")}</div>
 {tabla(["Tarea", "Antes", "Después", "Menos tiempo", "Corregidos", "Decisión", "Horas al mes", "Coste al mes"], filas)}
-<p class="nota">{h(cuenta)}. «{h(engano['tarea'])}» ahorra un {es(engano['reduccion_pct'])}% de tiempo y aun así no se escala, porque se corrige el {es(engano['correcciones_pct'])}% de las veces. El coste por hora es un supuesto y se cambia en un solo sitio.</p>
+<p class="nota">{h(cuenta)}. «{h(engano['tarea'])}» ahorra un {es(engano['reduccion_pct'])}% de tiempo y aun así no se escala, porque se corrige el {es(engano['correcciones_pct'])}% de las veces. El coste por hora es un supuesto y se cambia en un solo sitio.</p></div>
+</div>
 <h3>Tareas propuestas este mes</h3>
 <p>Cualquier persona puede proponer una tarea. La regla es sencilla. Si se hace más de tres veces al mes y no hay una receta parecida, entra como piloto.</p>
 {tabla(["Tarea", "Frecuencia", "Tiempo", "Dato que usa", "Ruta"], prop, "compacta")}
@@ -118,7 +140,7 @@ def _medir() -> str:
     cambios = {v["v"]: v for v in calculo.cargar()["recetas"][0]["versiones"]}
     ver = [[f"Versión {v['v']}", h(cambios[v["v"]]["cambio"]), h(cambios[v["v"]]["aporta"]),
             f"<b>{h(v['primero'])}</b><small>{es(v['tabla'][0]['ventas_por_euro'], 2)} por euro</small>"] for v in c["versiones"]]
-    return f"""<section id="medir" class="tab">
+    return f"""<section id="medir" class="tab" data-modo="programa">
 <h2>Mide antes de escalar</h2>
 <p class="lead">El mismo análisis de medición, hecho de dos maneras. En la primera el modelo llama a cada herramienta y lee cada resultado. En la segunda escribe un programa, el programa hace el trabajo en un entorno aislado y el modelo solo lee la tabla final.</p>
 <div class="regla"><b>La pregunta.</b> {h(c['pregunta'])}</div>
@@ -136,7 +158,7 @@ def _donde(g: dict) -> str:
               (chip("En espera") if f["bloqueado"] else chip("Escalar").replace("Escalar", "Puede correr")) + f"<small>{h(f['motivo'])}</small>",
               f"{es(f['horas_mes'])} h"] for f in sorted(d["casos"], key=lambda f: (not f["bloqueado"], -f["horas_mes"]))]
     equipos = ", ".join(f"{h(e)} con {es(n)} horas" for e, n in d["por_equipo"])
-    return f"""<section id="donde" class="tab">
+    return f"""<section id="donde" class="tab" data-modo="programa">
 <h2>El agente va a los datos</h2>
 <p class="lead">Cada caso se etiqueta por el dato que toca, y el dato decide dónde puede correr. Si el dato no puede salir del entorno del cliente, el agente tiene que correr allí.</p>
 <div class="fichas">{ficha(es(d['horas_abiertas_mes']) + " h", "al mes en casos que ya pueden correr")}{ficha(es(d['horas_bloqueadas_mes']) + " h", "al mes en casos que esperan")}{ficha(str(d['bloqueados']), "casos parados por dónde está el dato")}</div>
@@ -147,19 +169,59 @@ def _donde(g: dict) -> str:
 
 def _recetas(g: dict) -> str:
     r = calculo.recetas(g)
-    filas = [[f"<b>{h(f['nombre'])}</b><small>Versión {f['version']}</small>", h(f["dueno"]),
-              ", ".join(h(x) for x in f["reutilizan"]) or "Nadie todavía", es(f["usos_mes"]), f"{es(f['horas_mes'])} h",
-              f"{es(f['horas_fuera_mes'])} h", f"{es(f['correcciones_pct'])}%"] for f in r["recetas"]]
-    apo = [[f"<b>{h(a['equipo'])}</b>", str(a["recetas"]), str(a["correcciones"]), f"{es(a['horas_recibidas'])} h"]
+    filas = [[f"{etq(f['tipo'], True)}", f"<b>{h(f['nombre'])}</b><small>Versión {f['version']}</small>", h(f["dueno"]),
+              ", ".join(h(x) for x in f["reutilizan"]) or "Nadie todavía", es(f["usos_mes"]), es(f["usos_fuera_mes"]),
+              f"{es(f['horas_fuera_mes'])} h" if f["tipo"] == "automatiza" else "No se mide en horas", f"{es(f['correcciones_pct'])}%"]
+             for f in r["recetas"]]
+    apo = [[f"<b>{h(a['equipo'])}</b>", str(a["recetas"]), str(a["correcciones"]), es(a["usos_recibidos"]), f"{es(a['horas_recibidas'])} h",
+            f"{barra(a['pct_aumenta'], 'aum')}<span class='n'>{es(a['pct_aumenta'])}%</span>"]
            for a in sorted(r["aportacion"], key=lambda a: (-a["recetas"], -a["correcciones"]))]
-    return f"""<section id="recetas" class="tab">
-<h2>Lo que se reutiliza y quién aporta</h2>
-<p class="lead">Un piloto que pasa el listón se publica como receta con un equipo que la mantiene. El valor de verdad aparece cuando la usa un equipo que no la creó.</p>
-<div class="fichas">{ficha(str(len(r['recetas'])), "recetas publicadas")}{ficha(es(r['horas_mes']) + " h", "ahorradas al mes")}{ficha(es(r['horas_fuera_mes']) + " h", "de ellas, fuera del equipo que la creó")}</div>
-{tabla(["Receta", "La mantiene", "La reutilizan", "Usos al mes", "Horas al mes", "Horas en otros equipos", "Corregidas en revisión"], filas)}
+    equipos = [e["nombre"] for e in g["equipos"]]
+    tope = max(u for f in r["recetas"] for e, u in f["usos_por_equipo"].items() if e != f["dueno"])
+    celdas = []
+    for dueno in equipos:
+        fila = [f"<th>{h(dueno)}</th>"]
+        for usa in equipos:
+            n = sum(f["usos_por_equipo"].get(usa, 0) for f in r["recetas"] if f["dueno"] == dueno)
+            if dueno == usa:
+                fila.append(f'<td class="propio">{es(n) if n else ""}</td>')
+            else:
+                fila.append(f'<td style="background:rgba(29,95,168,{0.08 + 0.6 * n / tope:.2f})">{es(n)}</td>' if n else "<td></td>")
+        celdas.append("<tr>" + "".join(fila) + "</tr>")
+    matriz = ("<div class='rueda'><table class='matriz'><thead><tr><th>La mantiene, y la usa</th>" + "".join(f"<th>{h(e)}</th>" for e in equipos)
+              + "</tr></thead><tbody>" + "".join(celdas) + "</tbody></table></div>")
+    return f"""<section id="recetas" class="tab" data-modo="programa">
+<h2>Lo que se comparte entre equipos</h2>
+<p class="lead">Un piloto que pasa el listón se publica como receta con un equipo que la mantiene. El valor de verdad aparece cuando la usa un equipo que no la creó. Eso es lo que hace que el sistema sea permeable.</p>
+<div class="fichas">{ficha(str(len(r['recetas'])), "recetas publicadas")}{ficha(es(r['permeabilidad_pct']) + "%", "de los usos ocurren fuera del equipo que la mantiene")}{ficha(es(r['horas_fuera_mes']) + " h", "ahorradas al mes en otros equipos")}{ficha(es(r['pct_usos_aumenta']) + "%", "de los usos son para hacer mejor un trabajo")}</div>
+<h3>Quién usa lo de quién</h3>
+<p>Cada fila es el equipo que mantiene las recetas y cada columna el equipo que las usa, en usos al mes. La diagonal es el uso propio.</p>
+{matriz}
+<h3>Las recetas publicadas</h3>
+{tabla(["Tipo", "Receta", "La mantiene", "La reutilizan", "Usos al mes", "Usos en otros equipos", "Horas en otros equipos", "Corregidas en revisión"], filas)}
 <h3>Lo que aporta y lo que recibe cada equipo</h3>
 <p>El reconocimiento va al equipo. Un equipo aporta cuando mantiene una receta o cuando corrige la de otro, y recibe cuando usa las de los demás.</p>
-{tabla(["Equipo", "Recetas que mantiene", "Correcciones a recetas de otros", "Horas al mes que recibe de otros"], apo, "compacta")}
+{tabla(["Equipo", "Recetas que mantiene", "Correcciones a recetas de otros", "Usos al mes que recibe", "Horas al mes que recibe", "De sus usos, para hacerlo mejor"], apo, "compacta")}
+</section>"""
+
+
+def _demanda(g: dict) -> str:
+    d = descubrir.demanda(g)
+    eq = [[f"<b>{h(f['equipo'])}</b>", es(f["sesiones"]), es(f["por_persona"], 2), f"{barra(f['pct_aumenta'], 'aum')}<span class='n'>{es(f['pct_aumenta'])}%</span>",
+           f"{es(f['pct_listo'])}%", f"{h(f['mas_pedido'])}<small>{etq(f['mas_pedido_tipo'], True)}</small>"] for f in d["por_equipo"]]
+    hue = [[f"<b>{h(f['trabajo'])}</b><small>{h(f['equipo'])}</small>", etq(f["tipo"], True), es(f["sesiones"]),
+            f"{equipo.chip_paso(f['paso'])}<small>{h(f['motivo'])}</small>"] for f in d["huecos"]]
+    sal = "".join(f"<div class='fila'><span>{h(p)}</span>{barra(100 * n / d['sesiones'] * 2, 'ancha')}<b>{es(n)}</b></div>" for p, n in d["salidas"])
+    return f"""<section id="demanda" class="tab" data-modo="programa">
+<h2>Lo que piden los equipos</h2>
+<p class="lead">Cada vez que alguien busca su caso deja dicho qué trabajo le importa y qué le ayudaría. Sumado por equipo, eso es la demanda del programa. Nadie ha tenido que rellenar una encuesta.</p>
+<div class="fichas">{ficha(es(d['sesiones']), f"búsquedas en {d['semanas']} semanas")}{ficha(es(d['pct_aumenta']) + "%", "buscaban hacer mejor un trabajo")}{ficha(es(d['pct_sin_salida']) + "%", "no encontraron algo que usar")}</div>
+<div class="dos"><div class="caja"><h3>Con qué se encontraron</h3><div class="lista">{sal}</div></div>
+<div class="caja"><h3>Por equipo</h3>{tabla(["Equipo", "Búsquedas", "Por persona", "Para hacerlo mejor", "Con algo que usar hoy", "Lo más buscado"], eq, "compacta")}</div></div>
+<h3>Lo que se busca y todavía no se puede usar</h3>
+<p>Es la cola de trabajo del programa, ordenada por las veces que se ha buscado.</p>
+<div class="huecos">{tabla(["Trabajo", "Tipo", "Búsquedas", "Qué pasa con él"], hue, "compacta")}</div>
+<p class="nota">Las búsquedas se cuentan por equipo y por trabajo. No se guarda quién buscó.</p>
 </section>"""
 
 
@@ -170,17 +232,18 @@ def _comite(g: dict) -> str:
     cuerpo = "".join(f"<div class='punto'><b>{h(t)}</b><p>{h(x)}</p></div>" for t, x in puntos)
     sello = ("<span class='chip si'>Pasa</span> Cada cifra de esta página está en los datos calculados."
              if not fallos else f"<span class='chip no'>Falla</span> Cifras sin respaldo: {h(', '.join(fallos))}")
-    return f"""<section id="comite" class="tab">
+    return f"""<section id="comite" class="tab" data-modo="programa">
 <h2>Una página para el comité local</h2>
 <p class="lead">El comité no necesita un panel. Necesita saber dónde está la adopción, qué decide hoy y qué le falta para decidir lo demás.</p>
-<div class="hoja"><div class="fecha">Grupo Meridiana · {h(calculo.fecha_larga(hechos['fecha']))}</div>{cuerpo}</div>
+<div class="hoja"><div class="fecha">Grupo Meridiana, {h(calculo.fecha_larga(hechos['fecha']))}</div>{cuerpo}</div>
 <p class="nota"><b>Comprobación de cifras.</b> {sello} La misma comprobación bloquearía un borrador escrito por un modelo que citara una cifra inventada.</p>
 </section>"""
 
 
 def pagina(g: dict, css: str, js: str) -> str:
-    nav = "".join(f'<a href="#{i}" data-t="{i}">{h(t)}</a>' for i, t in TABS)
-    pasos = json.dumps([{"t": t, "tab": i, "el": el} for i, t, el in PASOS], ensure_ascii=False)
+    navs = "".join(f'<nav class="tabs" data-modo="{m}" aria-label="Secciones">'
+                   + "".join(f'<a href="#{i}" data-t="{i}">{h(t)}</a>' for i, t, mm in TABS if mm == m) + "</nav>" for m in ("equipo", "programa"))
+    pasos = json.dumps([{"t": t, "tab": i, "el": el, "res": res} for i, t, el, res in PASOS], ensure_ascii=False)
     principios = "".join(f'<a class="principio" href="#{i}" data-ir="{i}"><b>{h(t)}</b><span>{h(x)}</span></a>' for i, t, x in [
         ("medir", "Mide antes de escalar", "El coste y el tiempo de cada análisis, antes de llevarlo a más equipos."),
         ("donde", "El agente va a los datos", "Los casos que hoy se quedan fuera porque el dato no puede moverse."),
@@ -188,12 +251,18 @@ def pagina(g: dict, css: str, js: str) -> str:
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circuito de adopción de IA</title><style>{css}</style></head><body>
-<header><div class="in"><div><h1>Circuito de adopción de IA</h1><p>Del acceso al uso que aporta. Un grupo de agencias, seis equipos y lo que pasa después de la formación.</p></div>
+<header><div class="in"><div><h1>Circuito de adopción de IA</h1><p>Del acceso al uso que aporta. Seis equipos descubren en qué les sirve la IA, y quien dirige el programa ve qué escalar.</p></div>
 <div class="aviso">{h(g['aviso'])}</div></div></header>
 <main>
-<div class="principios">{principios}</div>
-<nav class="tabs" aria-label="Secciones">{nav}</nav>
-{_adopcion(g)}{_barreras(g)}{_pilotos(g)}{_medir()}{_donde(g)}{_recetas(g)}{_comite(g)}
+<div class="modos" role="tablist" aria-label="Para quién">
+<button type="button" class="modo" data-modo="equipo" data-ir="tuequipo"><b>Para tu equipo</b><span>Descubre en qué trabajo tuyo te sirve, con qué recetas y con qué frase pedirlo.</span></button>
+<button type="button" class="modo" data-modo="programa" data-ir="adopcion"><b>Para quien dirige el programa</b><span>Dónde está la adopción, qué se escala, qué piden los equipos y qué se comparte.</span></button>
+</div>
+<div class="tipos"><span>{etq('automatiza')} El trabajo sale hecho y tú lo revisas.</span><span>{etq('aumenta')} El trabajo lo haces tú y sale mejor.</span></div>
+<div class="principios" data-modo="programa">{principios}</div>
+{navs}
+{equipo.tu_equipo(g)}{equipo.descubre(g)}{equipo.biblioteca(g)}
+{_adopcion(g)}{_barreras(g)}{_pilotos(g)}{_demanda(g)}{_medir()}{_donde(g)}{_recetas(g)}{_comite(g)}
 </main>
 <footer>Empresa y datos ficticios. El código, las reglas y las fuentes de cada idea están en el <a href="https://github.com/ferdinandozcc/circuito-adopcion-ia">repositorio</a>. Hecho por Ferdinando Zanardi.</footer>
 <script>window.GUIA={{titulo:"Empieza aquí",mira:"Mira aquí",pasos:{pasos}}};{js}</script>

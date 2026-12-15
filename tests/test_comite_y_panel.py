@@ -36,6 +36,15 @@ def test_el_panel_avisa_de_que_todo_es_ficticio_y_no_carga_nada_de_fuera():
 def test_la_guia_apunta_a_elementos_que_existen():
     from circuito import panel
     html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
-    for tab, _, _ in panel.PASOS:
-        assert f'<section id="{tab}" class="tab">' in html
-    assert len(panel.PASOS) == 7
+    for tab, _, _, res in panel.PASOS:
+        assert f'<section id="{tab}" class="tab" data-modo=' in html
+        assert res is None or f'id="res-{res}"' in html
+    assert len(panel.PASOS) == 10
+
+
+def test_cada_pestana_pertenece_a_una_de_las_dos_entradas():
+    html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
+    from circuito import panel
+    for ident, _, modo in panel.TABS:
+        assert f'<section id="{ident}" class="tab" data-modo="{modo}">' in html
+    assert {m for _, _, m in panel.TABS} == {"equipo", "programa"}

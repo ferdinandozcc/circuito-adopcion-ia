@@ -5,7 +5,7 @@ que no está en los hechos.
 """
 import re
 
-from circuito import calculo, medicion
+from circuito import calculo, descubrir, medicion
 from circuito.calculo import es
 
 NUMERO = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*")
@@ -14,6 +14,7 @@ NUMERO = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*")
 def hechos(g: dict) -> dict:
     e, p, r, d = calculo.embudo(g), calculo.pilotos(g), calculo.recetas(g), calculo.donde(g)
     b, c = calculo.barreras(g), medicion.comparar()
+    a, dm = calculo.pilotos_aumento(g), descubrir.demanda(g)
     peor = min(e["equipos"], key=lambda f: f["pct"]["semanal"])
     return {
         "fecha": g["fecha"], "personas": e["personas"], "pct_formadas": e["pct_total"]["formadas"],
@@ -27,6 +28,13 @@ def hechos(g: dict) -> dict:
         "n_escalar": p["cuenta"].get("Escalar", 0), "horas_mes_escalar": p["horas_mes_escalar"], "valor_mes_escalar_eur": p["valor_mes_escalar_eur"],
         "recetas": len(r["recetas"]), "recetas_reutilizadas": r["reutilizadas"], "horas_fuera_mes": r["horas_fuera_mes"],
         "casos_bloqueados": d["bloqueados"], "horas_bloqueadas_mes": d["horas_bloqueadas_mes"],
+        "aumento_escalar": [f["tarea"] for f in a["pilotos"] if f["decision"] == "Escalar"],
+        "aumento_n_escalar": a["cuenta"].get("Escalar", 0), "aumento_pilotos": len(a["pilotos"]),
+        "aumento_pares": a["pares_escalar"], "aumento_preferidas": a["preferidas_escalar"],
+        "aumento_vueltas_mes": a["vueltas_evitadas_mes"], "aumento_cambio": a["cambio_escalar"],
+        "busquedas": dm["sesiones"], "semanas": dm["semanas"], "pct_busquedas_aumenta": dm["pct_aumenta"],
+        "pct_busquedas_sin_salida": dm["pct_sin_salida"], "mas_buscado_sin_salida": dm["huecos"][0]["trabajo"],
+        "permeabilidad_pct": r["permeabilidad_pct"], "pct_usos_aumenta": r["pct_usos_aumenta"],
         "turnos_una_a_una": c["una_a_una"]["turnos"], "turnos_un_programa": c["un_programa"]["turnos"],
         "coste_una_a_una_eur": c["una_a_una"]["coste_eur"], "coste_un_programa_eur": c["un_programa"]["coste_eur"],
     }
@@ -43,12 +51,16 @@ def redactar(h: dict) -> list[tuple[str, str]]:
                           f"y el {es(h['pct_aportan'])}% ha aportado una receta o una corrección."),
         ("Dónde actuar primero", f"{h['equipo_menor_uso']} es el equipo con menos uso semanal, un {es(h['pct_menor_uso'])}%. "
                                  f"La barrera más citada en el grupo es «{h['barrera_principal']}», con un {es(h['pct_barrera_principal'])}% de las respuestas."),
-        ("Escalar", f"{_lista(h['escalar'])}. Entre los {es(h['n_escalar'])} ahorran {es(h['horas_mes_escalar'])} horas al mes, "
+        ("Lo que piden los equipos", f"En {es(h['semanas'])} semanas hubo {es(h['busquedas'])} búsquedas de caso. El {es(h['pct_busquedas_aumenta'])}% buscaba hacer mejor un trabajo "
+                                     f"y el {es(h['pct_busquedas_sin_salida'])}% no encontró algo que usar. Lo más buscado sin salida es «{h['mas_buscado_sin_salida']}»."),
+        ("Escalar, porque el trabajo sale mejor", f"{_lista(h['aumento_escalar'])}. En {es(h['aumento_preferidas'])} de {es(h['aumento_pares'])} comparaciones a ciegas "
+                                                  f"se prefirió el trabajo hecho con la receta, y vuelven {es(h['aumento_vueltas_mes'])} veces menos de revisión al mes."),
+        ("Escalar, porque ahorra tiempo", f"{_lista(h['escalar'])}. Entre los {es(h['n_escalar'])} ahorran {es(h['horas_mes_escalar'])} horas al mes, "
                                 f"unos {es(h['valor_mes_escalar_eur'])} euros netos al mes con el coste hora supuesto."),
         ("Arreglar antes de escalar", f"{_lista(h['arreglar'])}. Ahorran tiempo, pero se corrigen más de lo acordado."),
         ("Parar", f"{_lista(h['parar'])}. No llegó al listón fijado antes de empezar."),
         ("Asignar un revisor", f"{_lista(h['en_espera'])}. No se decide hasta que tenga quien lo revise."),
-        ("Lo que ya se comparte", f"{es(h['recetas_reutilizadas'])} de {es(h['recetas'])} recetas las usa algún equipo que no las creó. "
+        ("Lo que ya se comparte", f"{es(h['recetas_reutilizadas'])} de {es(h['recetas'])} recetas las usa algún equipo que no las creó, y el {es(h['permeabilidad_pct'])}% de los usos ocurre fuera del equipo que las mantiene. "
                                   f"Eso son {es(h['horas_fuera_mes'])} horas al mes ahorradas fuera del equipo de origen."),
         ("Lo que hoy no se puede hacer", f"{es(h['casos_bloqueados'])} casos están parados porque el dato no puede salir del entorno del cliente. "
                                          f"Hay {es(h['horas_bloqueadas_mes'])} horas al mes en juego."),
