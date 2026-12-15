@@ -54,7 +54,7 @@ def redactar(h: dict) -> list[tuple[str, str]]:
         ("Lo que piden los equipos", f"En {es(h['semanas'])} semanas hubo {es(h['busquedas'])} búsquedas de caso. El {es(h['pct_busquedas_aumenta'])}% buscaba hacer mejor un trabajo "
                                      f"y el {es(h['pct_busquedas_sin_salida'])}% no encontró algo que usar. Lo más buscado sin salida es «{h['mas_buscado_sin_salida']}»."),
         ("Escalar, porque el trabajo sale mejor", f"{_lista(h['aumento_escalar'])}. En {es(h['aumento_preferidas'])} de {es(h['aumento_pares'])} comparaciones a ciegas "
-                                                  f"se prefirió el trabajo hecho con la receta, y vuelven {es(h['aumento_vueltas_mes'])} veces menos de revisión al mes."),
+                                                  f"se prefirió el trabajo hecho con la receta, y hay {es(h['aumento_vueltas_mes'])} vueltas de revisión menos al mes."),
         ("Escalar, porque ahorra tiempo", f"{_lista(h['escalar'])}. Entre los {es(h['n_escalar'])} ahorran {es(h['horas_mes_escalar'])} horas al mes, "
                                 f"unos {es(h['valor_mes_escalar_eur'])} euros netos al mes con el coste hora supuesto."),
         ("Arreglar antes de escalar", f"{_lista(h['arreglar'])}. Ahorran tiempo, pero se corrigen más de lo acordado."),
