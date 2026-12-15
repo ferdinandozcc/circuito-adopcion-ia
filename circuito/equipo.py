@@ -2,7 +2,7 @@
 import json
 from html import escape as h
 
-from circuito import calculo, descubrir, procesos, taller
+from circuito import asistente, calculo, descubrir, procesos, taller
 from circuito.calculo import ETAPAS, es
 
 PASO = {"Puedes usarla hoy": "si", "Súmate al piloto": "arreglar", "Proponlo como piloto": "espera", "Ya hay un piloto": "medir",
@@ -204,6 +204,24 @@ def biblioteca(g: dict) -> str:
 <div class="rueda"><table class="compacta verbos"><thead><tr><th>Verbo</th><th>Lo que quieres</th><th>Otras palabras que lo activan</th><th>Tipo</th><th>Recetas que responden</th></tr></thead><tbody>{"".join(filas)}</tbody></table></div>
 <h3>La carpeta</h3>
 {"".join(bloques)}
+</section>"""
+
+
+def el_asistente(g: dict) -> str:
+    """La conversación. Todo lo que contesta lo decide `asistente.js` con reglas, sobre los datos que van en la página."""
+    d = asistente.datos(g)
+    ejemplos = ["Quiero que me cuestionen el reparto de presupuesto antes de enseñarlo", "El informe semanal de resultados de campaña",
+                "Entrego el análisis y luego nadie cambia nada", "Soy de Cuentas y monto cada semana un parte interno de incidencias de facturación"]
+    return f"""<section id="asistente" class="tab" data-modo="equipo">
+<h2>El asistente</h2>
+<p class="lead">Cuéntale un trabajo o una queja. Te dice qué receta hay, cómo pedirla, qué comprobar antes y qué sigue siendo tuyo. Es la primera conversación que hoy pide hueco en la agenda del equipo experto, y aquí dura unos minutos.</p>
+<div id="charla" class="charla"><div id="anuncio" class="oculto" aria-live="polite" aria-atomic="true"></div><div class="mensajes"></div>
+<div class="ejemplos"><span>Prueba con</span>{"".join(f'<button type="button" data-ejemplo="{h(e)}">{h(e)}</button>' for e in ejemplos)}</div>
+<form><label for="c-texto" class="oculto">Tu mensaje</label><input type="text" id="c-texto" maxlength="300" autocomplete="off" placeholder="Escribe aquí tu trabajo o lo que te molesta de él"><button type="submit">Enviar</button></form></div>
+<div class="dos"><div class="caja"><h3>Lo que el asistente no hace</h3><p>Hace el primer triaje y recoge lo que piden los equipos. Esto sigue siendo trabajo de personas.</p><ul>{"".join(f"<li>{h(x)}</li>" for x in asistente.NO_SUSTITUYE)}</ul></div>
+<div class="caja"><h3>Las reglas que sigue</h3><ul>{"".join(f"<li>{h(x)}</li>" for x in asistente.REGLAS)}</ul></div></div>
+<p class="nota">Aquí no hay ningún modelo. El asistente sigue un guion y reconoce palabras, y por eso enseña lo que ha reconocido y dice cuándo no entiende. Lo que escribes se queda en tu navegador. En un programa real, estas mismas reglas y el catálogo de recetas son las instrucciones de un asistente en el portal de IA del grupo. Están escritas en la <a href="programa.html#triaje">página del programa</a>.</p>
+<script>window.ASISTENTE={json.dumps(d, ensure_ascii=False)};</script>
 </section>"""
 
 

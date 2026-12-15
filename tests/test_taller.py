@@ -135,7 +135,7 @@ def test_la_hoja_de_ruta_no_carga_mas_de_dos_casos_en_los_dos_primeros_tramos():
 
 
 def test_la_pagina_lleva_los_datos_del_taller_y_no_llama_a_nadie():
-    html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
+    html = (RAIZ / "docs" / "equipo.html").read_text(encoding="utf-8")
     js = (RAIZ / "circuito" / "taller.js").read_text(encoding="utf-8")
     assert "window.TALLER=" in html and 'id="t-ruta"' in html
     for prohibido in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket"):
@@ -143,7 +143,7 @@ def test_la_pagina_lleva_los_datos_del_taller_y_no_llama_a_nadie():
 
 
 @con_node
-@pytest.mark.parametrize("fichero", ["taller.js", "guia.js"])
+@pytest.mark.parametrize("fichero", ["taller.js", "guia.js", "asistente.js"])
 def test_el_codigo_de_la_pagina_no_tiene_errores_de_sintaxis(fichero):
     salida = subprocess.run([NODE, "--check", str(RAIZ / "circuito" / fichero)], capture_output=True, text=True)
     assert salida.returncode == 0, salida.stderr

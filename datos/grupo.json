@@ -1014,6 +1014,25 @@
    "coste_eur": 0.4
   }
  ],
+ "origen_pilotos": {
+  "P1": "programa",
+  "P2": "programa",
+  "P3": "busqueda",
+  "P4": "programa",
+  "P5": "busqueda",
+  "P6": "programa",
+  "P7": "programa",
+  "P8": "busqueda",
+  "A1": "busqueda",
+  "A2": "busqueda",
+  "A3": "programa",
+  "A4": "busqueda",
+  "A5": "busqueda",
+  "A6": "busqueda",
+  "A7": "programa",
+  "A8": "programa",
+  "A9": "busqueda"
+ },
  "ventanas": {
   "Medios": [
    0,
@@ -3034,6 +3053,15 @@
   "proceso_cobertura": 0.5,
   "proceso_espera": 0.4,
   "correlacion_clara": 0.6,
+  "triaje": {
+   "personas_expertas": 4,
+   "sesiones_mes_por_persona": 16,
+   "minutos_sesion": 45,
+   "parte_que_es_primer_contacto": 0.65,
+   "absorcion_prudente": 0.5,
+   "dias_de_espera": 5,
+   "minutos_con_asistente": 4
+  },
   "correlacion_minima": 0.3,
   "mantenimiento_horas_mes": 2.0,
   "activacion_entregas": 3,

@@ -151,7 +151,7 @@ def test_la_pagina_y_el_codigo_desempatan_igual():
     El código hace lo mismo con los trabajos ordenados por número. Si el índice de la página va en ese orden, coinciden."""
     import json
     import re
-    html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
+    html = (RAIZ / "docs" / "equipo.html").read_text(encoding="utf-8")
     indice = json.loads(re.search(r"window\.DESC=(\{.*?\});</script>", html, flags=re.S).group(1))
     numeros = [int(t["id"][1:]) for t in indice["tareas"]]
     assert numeros == sorted(numeros) and len(numeros) == len(G["tareas"])
@@ -165,7 +165,7 @@ def test_el_relleno_prefiere_una_receta_afin_al_trabajo():
 
 
 def test_la_pagina_lleva_las_mismas_raices_que_usa_el_codigo():
-    html = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
+    html = (RAIZ / "docs" / "equipo.html").read_text(encoding="utf-8")
     for t in G["tareas"][:5]:
         for raiz in descubrir.raices(t["trabajo"]):
             assert f'"{raiz}"' in html

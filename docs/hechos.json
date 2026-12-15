@@ -9299,5 +9299,54 @@
    "cobertura_pct": 50,
    "espera_pct": 40
   }
+ },
+ "asistente": {
+  "triaje": {
+   "personas_expertas": 4,
+   "sesiones_mes_por_persona": 16,
+   "minutos_sesion": 45,
+   "parte_que_es_primer_contacto": 0.65,
+   "absorcion_prudente": 0.5,
+   "dias_de_espera": 5,
+   "minutos_con_asistente": 4,
+   "prudente": {
+    "pct": 50,
+    "primer_contacto_mes": 21,
+    "horas": 15.8
+   },
+   "sesiones_mes": 64,
+   "primer_contacto_mes": 42,
+   "sesiones_que_quedan": 22,
+   "horas_que_cambian_de_uso_mes": 31.5,
+   "horas_por_persona_mes": 7.9,
+   "pct_primer_contacto": 65,
+   "no_sustituye": [
+    "Sentarse con quien lleva un equipo que desconfía, y ganarse esa confianza.",
+    "Comprobar si los datos de un cliente aguantan de verdad un modelo de medición.",
+    "Rediseñar un proceso que cruza tres equipos cuando sus responsables no están de acuerdo.",
+    "Hacer las comparaciones a ciegas y enseñar criterio a quien entra nuevo."
+   ]
+  },
+  "circular": {
+   "pilotos": 17,
+   "pilotos_de_busqueda": 9,
+   "pct_pilotos_de_busqueda": 52.9,
+   "correcciones": 2,
+   "correcciones_de_otro_equipo": 2,
+   "busquedas_con_receta": 209,
+   "busquedas_con_receta_de_otro_equipo": 105,
+   "pct_descubre_de_otro_equipo": 50.2,
+   "pct_sin_salida": 36.5,
+   "por_medir": [
+    "Los días que pasan entre la primera petición sin respuesta y la decisión de pilotarla o no.",
+    "Las fichas marcadas como que no sirvieron que alguien ha revisado en dos semanas."
+   ],
+   "ritmo": "Una persona del equipo experto revisa las fichas cada viernes durante media hora, agrupa lo que se repite más de tres veces al mes y decide qué entra en piloto y qué receta se corrige.",
+   "vanidad": [
+    "El número de conversaciones",
+    "Los mensajes por conversación",
+    "El pulgar arriba al terminar"
+   ]
+  }
  }
 }
