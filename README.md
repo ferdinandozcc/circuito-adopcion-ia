@@ -10,6 +10,8 @@ El reto de verdad es convertir esa adopción en nuevas formas de trabajar, en pr
 
 Una empresa puede formar a casi toda su plantilla, dar acceso a todos y tener a menos de la mitad usando la IA cada semana. Este repositorio trata de lo que pasa después de la formación.
 
+Lo primero que encuentras en la demo es el prototipo de un asistente de adopción de IA. Hace la primera conversación con cada equipo, la que hoy pide hueco en la agenda de las personas expertas. Le dice a quien escribe en qué trabajo suyo le sirve la IA y cómo pedirlo, y deja escrito para el programa lo que ese equipo necesita.
+
 Tiene dos entradas, porque la adopción tiene dos lados. Cada una es una página, y la portada lleva a las dos.
 
 | | Para tu equipo | Para quien dirige el programa |
