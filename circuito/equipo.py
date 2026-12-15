@@ -229,6 +229,7 @@ def el_taller(g: dict) -> str:
 <label>Termina en<select id="n-termina"><option value="documento">Un documento que se repite</option><option value="decisión">Una decisión o una recomendación</option><option value="idea">Una idea</option></select></label>
 <label>Dato que toca<select id="n-dato">{clases}</select></label><label class="ck"><input type="checkbox" id="n-contrato" checked>El contrato permite usar el portal</label>
 <label>Lo que os duele de él<select id="n-dolor">{dolores}</select></label><button type="button" id="t-anade">Añadir</button></div>
+<p class="nota aviso-t" id="t-aviso" role="status" hidden></p>
 <h3>3. Por dónde empezar</h3>
 <p>Primero lo que cuesta menos empezar. Dentro de eso, lo que más horas os ocupa.</p>
 <div class="rueda"><table class="compacta"><thead><tr><th></th><th>Trabajo</th><th>Tipo</th><th>Receta</th><th>Dónde corre</th><th>Lo que hay en juego</th><th>Siguiente paso</th></tr></thead><tbody id="t-orden"></tbody></table></div>

@@ -34,6 +34,15 @@ def en_la_pagina(funcion: str, *argumentos: object) -> object:
     return json.loads(salida.stdout)
 
 
+def en_la_pagina_muchas(funcion: str, casos: list[list]) -> list:
+    """Lo mismo para muchos casos de una vez, que arrancar Node por cada uno es lento."""
+    programa = ("const T=require(process.argv[1]);const c=JSON.parse(process.argv[2]);"
+                f"process.stdout.write(JSON.stringify(c.map(a=>T.{funcion}.apply(null,a))));")
+    salida = subprocess.run([NODE, "-e", programa, str(RAIZ / "circuito" / "taller.js"), json.dumps(casos)],
+                            capture_output=True, text=True, check=True)
+    return json.loads(salida.stdout)
+
+
 con_node = pytest.mark.skipif(NODE is None, reason="hace falta Node para ejecutar las reglas de la página")
 
 
@@ -145,3 +154,71 @@ def test_un_caso_que_pasa_el_liston_puede_no_compensar_todavia():
     """Cuatro usos al mes no pagan el mantenimiento de una receta. El taller lo dice en vez de esconderlo."""
     c = en_la_pagina("cuenta", 4, 60, 30, 0.3, D["s"])
     assert c == taller.cuenta(4, 60, 30, 0.3, S) and c["neto_eur"] < 0
+
+
+@con_node
+def test_la_pagina_redondea_como_python_tambien_en_los_empates():
+    """3 veces 65 minutos son 3,25 horas. Python lo deja en 3,2 y un redondeo ingenuo en la página daría 3,3."""
+    casos = [(3.25, 1), (0.125, 2), (2.5, 0), (3.5, 0), (-1.5, 0), (-2.5, 0), (1.005, 2), (2.675, 2), (0.35, 1), (32.45, 1), (0.05, 1),
+             (62.5, 0), (6.25, 1), (1234.5, 0), (0.0, 1), (17.449999, 1), (99.95, 1), (1e-9, 3)]
+    casos += [(veces * minutos / 60, 1) for veces in range(1, 60) for minutos in (5, 15, 25, 35, 45, 65, 95, 125)]
+    assert en_la_pagina_muchas("redondea", [list(c) for c in casos]) == [round(x, d) for x, d in casos]
+
+
+@con_node
+@pytest.mark.parametrize(("parte", "total"), [(1, 16), (1, 8), (3, 8), (5, 14), (7, 16), (0, 5), (5, 0), (11, 21), (1, 3)])
+def test_los_porcentajes_son_los_mismos_en_la_pagina(parte, total):
+    assert en_la_pagina("pct", parte, total) == calculo.pct(parte, total)
+
+
+@con_node
+def test_la_pagina_ordena_los_nombres_como_python():
+    nombres = ["Zeta", "alfa", "Ámbar", "😀 informe", " raro", "Informe", "informe", "Ñu", "1 plan", " plan"]
+    trabajos = [{**NUEVOS[4], "nombre": n} for n in nombres]
+    assert [x["nombre"] for x in en_la_pagina("ordenar", trabajos, D)] == [x["nombre"] for x in taller.ordenar(trabajos, RECETAS, S)]
+
+
+@con_node
+@pytest.mark.parametrize(("valor", "minimo", "defecto", "esperado"), [
+    ("1,5", 1, 1, 1.5), ("1e309", 0, 0, 0), ("", 1, 7, 7), ("abc", 0, 3, 3), ("-4", 1, 1, 1), ("999999999", 0, 0, 100000), (None, 0, 2, 2), ("0", 0, 5, 0),
+])
+def test_un_numero_escrito_a_mano_nunca_rompe_la_cuenta(valor, minimo, defecto, esperado):
+    assert en_la_pagina("numero", valor, minimo, defecto) == esperado
+
+
+@con_node
+def test_lo_guardado_en_el_navegador_se_limpia_antes_de_usarlo():
+    bueno = {"nombre": "Informe", "veces": 4, "minutos": 60, "termina": "documento", "dato": "interno", "contrato": True, "dolor": "tarda"}
+    sucio = {"v": 2, "actual": "Medios", "equipos": {
+        "Medios": {"trabajos": [None, 7, {"nombre": 3}, bueno, dict(bueno), {**bueno, "nombre": "__proto__", "veces": "x", "termina": "<b>", "dato": "nada", "dolor": "?"}],
+                   "barrera": "<img src=x onerror=alert(1)>", "caso": "no existe",
+                   "medidas": {"Informe": {"filas": [None, {"antes": "60", "despues": "1e400", "corregido": 1}, {"preferida": 1, "doble": "quizá"}],
+                                           "coste": "\"><img src=x onerror=alert(1)>", "usos": 0, "va": -3},
+                               "__proto__": {"filas": []}, "Fantasma": {"filas": []}, "constructor": 5}},
+        "__proto__": {"trabajos": []}, "Equipo inventado": {"trabajos": [bueno]}}}
+    limpio = en_la_pagina("limpiar", sucio, D)
+    medios = limpio["equipos"]["Medios"]
+    assert list(limpio["equipos"]) == ["Medios"] and limpio["actual"] == "Medios"
+    assert [t["nombre"] for t in medios["trabajos"]] == ["Informe", "__proto__"]          # sin nulos, sin repetidos
+    raro = medios["trabajos"][1]
+    assert (raro["veces"], raro["termina"], raro["dato"], raro["dolor"]) == (1, "documento", "interno", "tarda")
+    assert medios["barrera"] == D["equipos"]["Medios"]["barrera"] and medios["caso"] is None
+    m = medios["medidas"]["Informe"]
+    assert "Fantasma" not in medios["medidas"] and "constructor" not in medios["medidas"]
+    assert m["coste"] == 0.3 and m["usos"] == 0 and m["va"] == 0 and len(m["filas"]) == 2
+    assert m["filas"][0] == {"antes": 60, "despues": 1, "corregido": True} and m["filas"][1]["doble"] == ""
+    assert "<" not in json.dumps(limpio)
+    for roto in (None, 5, "x", [], {}, {"equipos": None}, {"equipos": {"Medios": None}}, {"actual": "Medios", "equipos": {"__proto__": {}}}):
+        assert en_la_pagina("limpiar", roto, D) is None
+
+
+@con_node
+def test_cero_usos_al_mes_es_cero_y_no_un_dato_que_falta():
+    assert en_la_pagina("cuenta", 0, 60, 30, 0.3, D["s"]) == taller.cuenta(0, 60, 30, 0.3, S)
+    assert en_la_pagina("medidaNueva")["usos"] is None
+
+
+@con_node
+def test_la_probabilidad_de_azar_sigue_siendo_exacta_con_muchas_comparaciones():
+    for pares, preferidas in [(60, 30), (200, 120), (500, 260), (1000, 500)]:
+        assert en_la_pagina("azar", pares, preferidas) == pytest.approx(calculo.azar(pares, preferidas), rel=1e-12)

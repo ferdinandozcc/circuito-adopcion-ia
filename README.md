@@ -75,7 +75,9 @@ El plan se descarga, y el resumen se copia para llevarlo a quien dirige el progr
 
 **Una cuenta que puede salir negativa.** Un caso que pasa el listón y se hace cuatro veces al mes no paga el mantenimiento de su receta. El taller lo dice y explica que compensa cuando la usa otro equipo.
 
-**Las reglas están escritas dos veces.** La página no tiene servidor, así que las reglas del taller están en `circuito/taller.js` y en `circuito/taller.py`. Las pruebas ejecutan las dos con los mismos casos y fallan si no coinciden.
+**Las reglas están escritas dos veces.** La página no tiene servidor, así que las reglas del taller están en `circuito/taller.js` y en `circuito/taller.py`. Las pruebas ejecutan las dos con los mismos casos y fallan si no coinciden. Eso incluye el redondeo, que en un empate no es igual en JavaScript que en Python. Tres veces 65 minutos son 3,25 horas, y las dos partes tienen que decir 3,2.
+
+**Lo que se guarda se limpia antes de usarlo.** El plan de cada equipo se guarda en el navegador, cada equipo por separado. Al abrirlo se reconstruye campo a campo, y lo que no vale se tira. Un nombre raro o un guardado roto no rompen la página.
 
 **Lo que hay que saber.** Emparejar un trabajo con una receta es una coincidencia de palabras. Si la receta no encaja, se cambia lo que duele o el nombre del trabajo. En un portal real ese paso lo haría un modelo.
 
@@ -241,7 +243,7 @@ Las cifras son las que cada empresa ha publicado sobre sí misma. No las he veri
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta docs/index.html y docs/hechos.json
-python -m pytest -q            # 189 pruebas
+python -m pytest -q            # 211 pruebas
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```

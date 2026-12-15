@@ -219,3 +219,4 @@ button.quita,button.enlace{font:inherit;font-size:13px;background:none;border:0;
 #t-texto{width:100%;max-width:820px;margin-top:8px;font:13px/1.5 Consolas,"Courier New",monospace}
 #taller button:focus-visible,#taller input:focus-visible,#taller select:focus-visible{outline:3px solid #8fb5e8;outline-offset:2px}
 .cuenta.menos{background:var(--rojo2)}
+.aviso-t{color:var(--rojo);font-weight:600}
