@@ -203,7 +203,7 @@ def _recetas(g: dict) -> str:
             if dueno == usa:
                 fila.append(f'<td class="propio">{es(n) if n else ""}</td>')
             else:
-                fila.append(f'<td style="background:rgba(29,95,168,{0.08 + 0.6 * n / tope:.2f})">{es(n)}</td>' if n else "<td></td>")
+                fila.append(f'<td style="background:rgba(44,106,111,{0.08 + 0.6 * n / tope:.2f})">{es(n)}</td>' if n else "<td></td>")
         celdas.append("<tr>" + "".join(fila) + "</tr>")
     matriz = ("<div class='rueda'><table class='matriz'><thead><tr><th>Quien la mantiene, en filas</th>" + "".join(f"<th>{h(e)}</th>" for e in equipos)
               + "</tr></thead><tbody>" + "".join(celdas) + "</tbody></table></div>")

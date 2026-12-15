@@ -2,12 +2,20 @@
 
   python build.py
 """
+import base64
 import json
 from pathlib import Path
 
 from circuito import arranque, asistente, calculo, comite, descubrir, medicion, panel, procesos
 
 RAIZ = Path(__file__).resolve().parent
+
+
+def fuente() -> str:
+    """Schibsted Grotesk dentro de la página, para que se vea igual sin conexión. Licencia SIL OFL en circuito/fuentes."""
+    datos = base64.b64encode((RAIZ / "circuito" / "fuentes" / "schibsted-grotesk.woff2").read_bytes()).decode()
+    return ('@font-face{font-family:"Schibsted Grotesk";src:url(data:font/woff2;base64,' + datos
+            + ') format("woff2");font-weight:400 900;font-style:normal;font-display:swap}\n')
 
 
 def main() -> None:
@@ -25,7 +33,7 @@ def main() -> None:
         raise SystemExit(f"La página del comité cita cifras que no están en los hechos: {', '.join(fallos)}")
     docs = RAIZ / "docs"
     docs.mkdir(exist_ok=True)
-    css = (RAIZ / "circuito" / "estilo.css").read_text(encoding="utf-8")
+    css = fuente() + (RAIZ / "circuito" / "estilo.css").read_text(encoding="utf-8")
     js = "\n".join((RAIZ / "circuito" / f).read_text(encoding="utf-8") for f in ("guia.js", "taller.js", "asistente.js"))
     (docs / "index.html").write_text(panel.inicio(g, css), encoding="utf-8")
     for cual, (fichero, _) in panel.PAGINAS.items():

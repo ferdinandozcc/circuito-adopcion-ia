@@ -273,6 +273,8 @@ python tools/cabecera.py       # rehace la animación de arriba, necesita playwr
 
 Las pruebas del taller y del asistente necesitan Node para ejecutar las reglas de la página. Sin Node se saltan.
 
+Las páginas usan la tipografía Schibsted Grotesk, que `build.py` incrusta en cada una para que se vean igual sin conexión. Su licencia SIL Open Font License está en `circuito/fuentes/`. La paleta y la guía de pasos son las mismas que en el resto de mis demos, y lo que se automatiza y lo que se hace mejor conservan cada uno su color.
+
 El paquete `circuito` usa solo la biblioteca estándar de Python.
 
 ## Qué hay en cada sitio
