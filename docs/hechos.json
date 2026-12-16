@@ -9342,6 +9342,7 @@
     "Las fichas marcadas como que no sirvieron que alguien ha revisado en dos semanas."
    ],
    "ritmo": "Una persona del equipo experto revisa las fichas cada viernes durante media hora, agrupa lo que se repite más de tres veces al mes y decide qué entra en piloto y qué receta se corrige.",
+   "probar": "Una vez al mes, cada equipo enseña en veinte minutos un intento con IA que no funcionó y qué lo sustituyó, y quien dirige el programa cuenta el suyo primero. Cada equipo tiene además un rato fijo a la semana para probar que no compite con el trabajo de cliente. Es una propuesta con su propio listón. Si al tercer mes no ha salido de ahí ningún piloto ni ninguna corrección de receta, se quita.",
    "vanidad": [
     "El número de conversaciones",
     "Los mensajes por conversación",
