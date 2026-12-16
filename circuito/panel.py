@@ -261,6 +261,7 @@ def _triaje(g: dict) -> str:
 <div class="fichas">{ficha(f"{es(c['pilotos_de_busqueda'])} de {es(c['pilotos'])}", "pilotos que nacieron de una búsqueda de un equipo")}{ficha(es(c['pct_sin_salida']) + "%", "de las búsquedas no encontraron nada que usar")}</div>
 <p>Las {es(c['correcciones'])} correcciones de receta que hay hasta hoy vinieron de un equipo distinto del que la mantiene. Son pocas todavía para sacar una conclusión. Lo que no encuentra nada es la cola de trabajo del programa, y está en <a href="#demanda" data-ir="demanda">Lo que piden los equipos</a>.</p>
 <p><b>Quién lee la cola.</b> {h(c['ritmo'])} Sin ese rato fijo, la cola se queda sin leer.</p>
+<p><b>Probar sin miedo.</b> {h(c['probar'])}</p>
 <p><b>Lo que falta por medir desde el primer día.</b> {h(c['por_medir'][0])} {h(c['por_medir'][1])} La demo no tiene todavía esos dos datos.</p>
 <p class="nota">No se mira {h(c['vanidad'][0].lower())}, ni {h(c['vanidad'][1].lower())}, ni {h(c['vanidad'][2].lower())}. Ninguna de las tres dice si un equipo trabaja de otra manera.</p></div></div>
 <h3>Para llevarlo a un portal de IA de verdad</h3>

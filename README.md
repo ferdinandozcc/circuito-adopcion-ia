@@ -192,6 +192,8 @@ Cada rama dice también qué medida se mira cada semana y cuándo se cambia de p
 
 El circuito es permeable en los dos sentidos. Lo que un equipo busca sube al programa sin formularios, y lo que un equipo publica o corrige llega a los demás.
 
+La adopción parte de lo que pide cada equipo, no de lo que se decide arriba. Un cambio que se empuja desde la dirección sin que los equipos lo hagan suyo suele quedarse a medias, así que el programa escala lo que los equipos ya usan y piden. Para eso hacen falta dos rituales, que la página del programa propone. Una persona del equipo experto lee la cola de fichas cada viernes. Y una vez al mes cada equipo enseña un intento con IA que no funcionó y qué lo sustituyó, con un rato fijo a la semana para probar. Esto último es una propuesta con su propio listón. Si al tercer mes no ha dado ningún piloto ni ninguna corrección de receta, se quita.
+
 ## Descubrir un caso
 
 Las recetas viven en `recetas/`, una carpeta por receta con un `RECETA.md` que cualquiera puede leer. En otras empresas se llaman skills. La cabecera dice a qué verbos responde, qué recibe y qué entrega.

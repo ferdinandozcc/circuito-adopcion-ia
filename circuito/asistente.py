@@ -32,6 +32,9 @@ EJEMPLOS = ["Quiero que me cuestionen el reparto de presupuesto antes de enseña
 ACRONIMOS = ["crm", "mmm", "mlr", "kpi", "rfp"]   # siglas de tres letras que la regla de las cuatro letras dejaría fuera
 RITMO = ("Una persona del equipo experto revisa las fichas cada viernes durante media hora, agrupa lo que se repite más de tres veces al mes "
          "y decide qué entra en piloto y qué receta se corrige.")
+PROBAR = ("Una vez al mes, cada equipo enseña en veinte minutos un intento con IA que no funcionó y qué lo sustituyó, y quien dirige el programa cuenta el suyo primero. "
+          "Cada equipo tiene además un rato fijo a la semana para probar que no compite con el trabajo de cliente. Es una propuesta con su propio listón. "
+          "Si al tercer mes no ha salido de ahí ningún piloto ni ninguna corrección de receta, se quita.")
 POR_MEDIR = ["Los días que pasan entre la primera petición sin respuesta y la decisión de pilotarla o no.",
              "Las fichas marcadas como que no sirvieron que alguien ha revisado en dos semanas."]
 
@@ -131,7 +134,7 @@ def circular(g: dict) -> dict:
             "correcciones": len(versiones), "correcciones_de_otro_equipo": de_fuera,
             "busquedas_con_receta": total, "busquedas_con_receta_de_otro_equipo": cruzadas, "pct_descubre_de_otro_equipo": calculo.pct(cruzadas, total),
             "pct_sin_salida": demanda["pct_sin_salida"],
-            "por_medir": POR_MEDIR, "ritmo": RITMO,
+            "por_medir": POR_MEDIR, "ritmo": RITMO, "probar": PROBAR,
             "vanidad": ["El número de conversaciones", "Los mensajes por conversación", "El pulgar arriba al terminar"]}
 
 
