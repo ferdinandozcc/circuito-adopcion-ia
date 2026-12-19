@@ -451,7 +451,13 @@ def _cabeza(g: dict, titulo: str, css: str, larga: bool) -> str:
              'Aquí seis equipos descubren en qué les sirve, y quien dirige el programa ve qué escalar y qué proceso rediseñar.</p>') if larga else ""
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{h(titulo)}</title><style>{css}</style></head><body>
+<title>{h(titulo)}</title>
+<meta name="description" content="Conseguir que la gente use la IA es importante. No es suficiente. Seis equipos descubren en qué les sirve, y quien dirige el programa ve qué escalar.">
+<meta property="og:type" content="website"><meta property="og:title" content="Circuito de adopción de IA">
+<meta property="og:description" content="Conseguir que la gente use la IA es importante. No es suficiente. Seis equipos descubren en qué les sirve, y quien dirige el programa ve qué escalar.">
+<meta property="og:image" content="https://ferdinandozcc.github.io/circuito-adopcion-ia/portada.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>{css}</style></head><body>
 <header><div class="in"><div><h1>Circuito de adopción de IA</h1><p class="idea">Conseguir que la gente use la IA es importante. No es suficiente.</p>{resto}</div>
 <div class="aviso">{h(g['aviso'])}</div></div></header>
 <main>"""
