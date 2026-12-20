@@ -317,6 +317,7 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.
 - **Una cadena corre con el dato más delicado que toca.** Otra prueba.
 - **En una cadena, cada receta tiene lo que necesita antes de empezar.** Otra prueba.
 - **Un dato personal de cliente no corre en el portal del grupo,** aunque haya receta.
+- **Un agente que programa aquí sigue las mismas reglas.** Están en [CLAUDE.md](CLAUDE.md), cada una con la prueba que la hace cumplir, y un guarda le impide editar a mano los datos del grupo y las páginas publicadas. Es un cinturón de seguridad. Lo que para un mal cambio es CI y la revisión.
 - **El programa de la receta corre sin `import` y sin `open`.** Eso impide los descuidos, no los ataques. Un programa escrito por un agente tendría que correr en un contenedor o en un entorno aislado.
 
 ## Summary in English
