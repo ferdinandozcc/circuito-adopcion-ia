@@ -20,3 +20,5 @@ jobs:
       - run: python -m pytest -q
       - name: El panel se monta y la comprobación de cifras pasa
         run: python build.py
+      - name: Las imágenes del README salen de los hechos
+        run: pip install -r tools/requirements-art.txt && python tools/readme_art.py --check

@@ -20,6 +20,7 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 "recetas/**/*.py" = ["F821"]  # `fuentes` lo pone el entorno que ejecuta la receta
 "circuito/panel.py" = ["E501"]  # párrafos de la página
 "circuito/equipo.py" = ["E501"]  # párrafos de la página
+"tools/readme_art.py" = ["E501"]  # textos de las imágenes del README
 "circuito/descubrir.py" = ["E501"]  # frases que ve la persona
 "circuito/arranque.py" = ["E501"]  # frases que ve la persona
 "circuito/procesos.py" = ["E501"]
