@@ -145,6 +145,7 @@ def test_si_no_entiende_lo_dice_y_no_se_inventa_una_receta():
     assert (ficha["salida"], ficha["recetas"], ficha["equipo"], ficha["trabajo"]) == ("no_entendido", [], "Cuentas", "asdf qwer")   # lo primero que escribió, no lo último
 
 
+# responde: parar
 @con_node
 def test_con_datos_personales_para_en_ese_momento():
     aviso, estado = conversar({"slot": "otro", "valor": 1}, {"texto": "ordenar las fichas de pacientes"})
@@ -293,6 +294,7 @@ def test_los_ejemplos_de_la_pagina_no_acaban_en_un_no_te_entiendo():
         assert conversar({"texto": frase})[0][0]["tipo"] in ("final", "pregunta"), frase
 
 
+# responde: tocar
 def test_la_pagina_no_llama_a_nadie_y_dice_que_no_hay_modelo():
     for prohibido in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML=r.texto", "eval("):
         assert prohibido not in JS

@@ -31,6 +31,7 @@ def test_las_horas_de_cada_equipo_suman_las_del_proceso():
             assert sum(v["horas_por_equipo"].values()) == pytest.approx(v["trabajo_horas"], abs=0.11)
 
 
+# responde: vigilar
 def test_ningun_rediseno_quita_una_decision_que_hoy_toma_una_persona():
     for f in R["procesos"]:
         hoy = set(f["versiones"]["hoy"]["decisiones"])
