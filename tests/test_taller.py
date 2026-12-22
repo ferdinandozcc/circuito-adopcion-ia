@@ -121,6 +121,7 @@ def test_un_trabajo_sin_receta_se_clasifica_por_en_que_termina():
     assert idea["receta"] is None and idea["tipo"] == "aumenta" and idea["paso"] == "No ahora"
 
 
+# responde: parar
 def test_un_dato_personal_de_cliente_deja_el_trabajo_en_espera_aunque_haya_receta():
     x = taller.mirar(NUEVOS[2], RECETAS, S)
     assert x["paso"] == "Espera al entorno del cliente" and x["donde"] == "Entorno del cliente"

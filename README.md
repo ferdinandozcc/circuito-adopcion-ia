@@ -22,6 +22,8 @@ El circuito es permeable en los dos sentidos. Lo que un equipo busca sube al pro
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/adapt-dark.svg"><img src="leeme/adapt-light.svg" alt="Tus equipos. Aquí son seis equipos ficticios. Cambia el generador por tus equipos y por el trabajo que hacen de verdad. Tu listón. Lo fijas antes de empezar, uno para lo que automatiza y otro para lo que aumenta. No se mueve para que un piloto pase. Tus recetas. Cada receta tiene un equipo que la mantiene y un registro de versiones. El reconocimiento va al equipo, nunca a una persona. Tu comité. Una página que solo cita cifras calculadas, todas por equipo. Si cita una cifra que no está en los hechos, falla." width="100%"></picture>
 
+<picture><source media="(prefers-color-scheme:dark)" srcset="leeme/strip-dark.svg"><img src="leeme/strip-light.svg" alt="Tres preguntas respondidas con tests. Qué puede tocar, quién lo vigila y cómo se para. Cada respuesta es el nombre de un test del repositorio." width="100%"></picture>
+
 ## Pruébalo
 
 ```bash

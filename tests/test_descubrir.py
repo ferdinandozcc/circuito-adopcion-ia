@@ -189,5 +189,6 @@ def test_la_demanda_cuadra_con_las_busquedas():
     assert d["sesiones_sin_salida"] == sum(f["sesiones"] for f in d["huecos"])
 
 
+# responde: tocar
 def test_las_busquedas_no_guardan_a_nadie():
     assert all(set(s) == {"tarea", "verbo", "sesiones"} for s in G["sesiones"])

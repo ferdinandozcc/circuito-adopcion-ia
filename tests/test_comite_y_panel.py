@@ -16,6 +16,7 @@ def leer(nombre: str) -> str:
 TEXTO = " ".join(t for _, t in comite.redactar(H))
 
 
+# responde: vigilar
 def test_la_pagina_del_comite_solo_cita_cifras_calculadas():
     assert comite.comprobar(TEXTO, H) == []
 

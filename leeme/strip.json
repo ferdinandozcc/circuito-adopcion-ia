@@ -1,0 +1,62 @@
+{
+  "questions": [
+    {
+      "key": "touch",
+      "question": "¿Qué puede tocar?",
+      "tests": [
+        {
+          "file": "tests/test_asistente.py",
+          "test": "test_la_pagina_no_llama_a_nadie_y_dice_que_no_hay_modelo"
+        },
+        {
+          "file": "tests/test_calculo.py",
+          "test": "test_un_dato_personal_de_cliente_nunca_corre_en_el_portal_del_grupo"
+        },
+        {
+          "file": "tests/test_descubrir.py",
+          "test": "test_las_busquedas_no_guardan_a_nadie"
+        },
+        {
+          "file": "tests/test_reglas_de_la_casa.py",
+          "test": "test_el_agente_no_edita_a_mano_los_datos_ni_lo_publicado"
+        }
+      ]
+    },
+    {
+      "key": "watch",
+      "question": "¿Quién lo vigila?",
+      "tests": [
+        {
+          "file": "tests/test_calculo.py",
+          "test": "test_no_hay_ninguna_cifra_por_persona"
+        },
+        {
+          "file": "tests/test_comite_y_panel.py",
+          "test": "test_la_pagina_del_comite_solo_cita_cifras_calculadas"
+        },
+        {
+          "file": "tests/test_procesos.py",
+          "test": "test_ningun_rediseno_quita_una_decision_que_hoy_toma_una_persona"
+        },
+        {
+          "file": "tests/test_reglas_de_la_casa.py",
+          "test": "test_el_guarda_esta_conectado_antes_de_cada_orden_y_cada_edicion"
+        }
+      ]
+    },
+    {
+      "key": "stop",
+      "question": "¿Cómo se para?",
+      "tests": [
+        {
+          "file": "tests/test_asistente.py",
+          "test": "test_con_datos_personales_para_en_ese_momento"
+        },
+        {
+          "file": "tests/test_taller.py",
+          "test": "test_un_dato_personal_de_cliente_deja_el_trabajo_en_espera_aunque_haya_receta"
+        }
+      ]
+    }
+  ]
+}

@@ -22,6 +22,8 @@ The circuit runs both ways. What a team looks for reaches the programme without 
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/en-adapt-dark.svg"><img src="leeme/en-adapt-light.svg" alt="Your teams. Six fictional teams here. Swap the generator for your own teams and the work they really do. Your bar. Set before the start, one for what automates and one for what augments. It doesn&#x27;t move to let a pilot pass. Your recipes. Each recipe has a team that maintains it and a version history. Credit goes to the team, never to a person. Your committee. One page that only quotes computed figures, all by team. A figure that isn&#x27;t in the facts fails the build." width="100%"></picture>
 
+<picture><source media="(prefers-color-scheme:dark)" srcset="leeme/strip-dark.svg"><img src="leeme/strip-light.svg" alt="Three questions, answered by tests. What can it touch, who is watching it, and how do we stop it. Each answer is the name of a test in this repo, so the names are in Spanish." width="100%"></picture>
+
 ## Try it
 
 ```bash

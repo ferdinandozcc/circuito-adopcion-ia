@@ -28,6 +28,7 @@ def _claves(x: object) -> set[str]:
     return set()
 
 
+# responde: vigilar
 def test_no_hay_ninguna_cifra_por_persona():
     """Ningún campo de los datos identifica a alguien. `personas` es un recuento y los nombres de equipo son las únicas etiquetas."""
     texto = (RAIZ / "datos" / "grupo.json").read_text(encoding="utf-8")
@@ -76,6 +77,7 @@ def test_una_correccion_cuenta_para_el_equipo_que_la_aporto():
     assert aporta["Datos y medición"]["correcciones"] == 0  # la primera versión no es una corrección
 
 
+# responde: tocar
 def test_un_dato_personal_de_cliente_nunca_corre_en_el_portal_del_grupo():
     for f in calculo.donde(G)["casos"]:
         if f["dato"] == "cliente_personal":

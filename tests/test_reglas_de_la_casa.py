@@ -55,6 +55,7 @@ def _guarda(llamada: dict) -> int:
     return 2 if guarda.check(llamada) else 0
 
 
+# responde: tocar
 def test_el_agente_no_edita_a_mano_los_datos_ni_lo_publicado():
     rechazadas = [
         {"tool_name": "Edit", "tool_input": {"file_path": str(RAIZ / "datos" / "grupo.json")}},
@@ -74,7 +75,29 @@ def test_el_agente_no_edita_a_mano_los_datos_ni_lo_publicado():
     assert [_guarda(c) for c in permitidas] == [0] * len(permitidas)
 
 
+# responde: vigilar
 def test_el_guarda_esta_conectado_antes_de_cada_orden_y_cada_edicion():
     s = json.loads((RAIZ / ".claude/settings.json").read_text(encoding="utf-8"))
     assert any("Bash" in h["matcher"] and "Write" in h["matcher"]
                and any("tools/guard.py" in c["command"] for c in h["hooks"]) for h in s["hooks"]["PreToolUse"])
+
+
+def test_la_franja_de_tres_preguntas_es_lo_que_dicen_los_tests_marcados():
+    """Nadie escribe la franja a mano. Un test dice a qué pregunta responde con una línea encima, y el archivo publicado
+    tiene que coincidir. Una pregunta sin test se queda en la franja, vacía, y la imagen lo dice."""
+    import json
+    import re
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parent.parent
+    clave = {"tocar": "touch", "vigilar": "watch", "parar": "stop"}
+    marcados = {k: [] for k in clave.values()}
+    for ruta in sorted((raiz / "tests").glob("test_*.py")):
+        for palabra, nombre in re.findall(r"^# responde: (\w+)\n(?:@.*\n)*def (test_\w+)\(", ruta.read_text(encoding="utf-8"), re.M):
+            marcados[clave[palabra]].append({"file": f"tests/{ruta.name}", "test": nombre})
+    franja = json.loads((raiz / "leeme" / "strip.json").read_text(encoding="utf-8"))
+    assert [p["key"] for p in franja["questions"]] == ["touch", "watch", "stop"]
+    assert {p["key"]: p["tests"] for p in franja["questions"]} == marcados
+    imagen = (raiz / "leeme" / "strip-light.svg").read_text(encoding="utf-8")
+    for p in franja["questions"]:
+        if not p["tests"]:
+            assert "aún sin cubrir" in imagen
