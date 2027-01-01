@@ -18,9 +18,11 @@ Una empresa puede formar a casi toda su plantilla, dar acceso a todos y tener a 
 
 El circuito es permeable en los dos sentidos. Lo que un equipo busca sube al programa sin formularios, y lo que un equipo publica o corrige llega a los demás.
 
-## Úsalo en tu empresa
+## Cómo se lleva a tu empresa
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/adapt-dark.svg"><img src="leeme/adapt-light.svg" alt="Tus equipos. Aquí son seis equipos ficticios. Cambia el generador por tus equipos y por el trabajo que hacen de verdad. Tu listón. Lo fijas antes de empezar, uno para lo que automatiza y otro para lo que aumenta. No se mueve para que un piloto pase. Tus recetas. Cada receta tiene un equipo que la mantiene y un registro de versiones. El reconocimiento va al equipo, nunca a una persona. Tu comité. Una página que solo cita cifras calculadas, todas por equipo. Si cita una cifra que no está en los hechos, falla." width="100%"></picture>
+
+Este repositorio no tiene licencia, así que se usa con permiso. Si quieres llevarlo a tu empresa, abre una incidencia en el repositorio y lo hablamos.
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/strip-dark.svg"><img src="leeme/strip-light.svg" alt="Tres preguntas respondidas con tests. Qué puede tocar, quién lo vigila y cómo se para. Cada respuesta es el nombre de un test del repositorio." width="100%"></picture>
 
@@ -33,6 +35,14 @@ python -m pytest -q
 ```
 
 Todo corre sobre el Grupo Meridiana, un grupo de agencias ficticio con seis equipos y 211 personas. Los datos están generados para esta demostración. El método, las reglas y las pruebas son reales.
+
+## Qué demuestra y qué no
+
+Demuestra un método y que sus reglas se cumplen. El listón se fija antes de empezar, el código decide cada piloto, ninguna cifra es de una persona y la página del comité solo cita cifras calculadas. Cada regla tiene una prueba con su nombre.
+
+No demuestra resultados. El grupo y sus cifras son inventados, así que nada de aquí dice cuánto ahorra o cuánto mejora la IA en una empresa.
+
+Tampoco demuestra que un modelo respete estas reglas. Las pruebas vigilan un guion que reconoce palabras. Un modelo en su lugar tendría que pasar una medida propia, con un listón escrito antes de la primera corrida, y esa medida no está en este repositorio.
 
 ## El detalle
 
@@ -70,7 +80,7 @@ El recorrido completo añade un equipo visto como cliente, la búsqueda con tus 
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta las tres páginas de docs/, asistente.md y hechos.json
-python -m pytest -q            # 265 pruebas
+python -m pytest -q
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```
@@ -144,6 +154,18 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.\n\nLas imágen
 </details>
 
 El método entero está en [DETALLE.md](DETALLE.md). Explica por qué automatizar y aumentar se miden aparte, cómo trabajan el asistente y el taller, los primeros 90 días y cómo se pasa de asistir tareas a rediseñar procesos.
+
+## Dónde encaja
+
+Es una pieza de una misma manera de trabajar. Los repositorios están separados y ninguno necesita a otro para ejecutarse.
+
+| Repositorio | Qué guarda | Qué no | Cómo se enlaza con otro |
+|---|---|---|---|
+| circuito-adopcion-ia, este | El método de adopción por equipos, sobre un grupo inventado | No corre ningún modelo | Con ninguno |
+| [permeable](https://github.com/ferdinandozcc/permeable) | Un mapa de una empresa con quién es dueño de cada número, quién decide y qué ha confirmado cada equipo | No mide resultados | pmo-data-foundation guarda una copia de una exportación suya, fijada a un commit |
+| [pmo-data-foundation](https://github.com/ferdinandozcc/pmo-data-foundation) | Una corrida semanal sobre una cartera ficticia, con hechos calculados, un borrador de un modelo, una comprobación por código y la aprobación de una persona | Su comprobación lee cifras y fechas, no palabras | Copia el mapa de permeable y comprueba en cada cambio que la copia es la de ese commit |
+| [overruled](https://github.com/ferdinandozcc/overruled) | Casos fijos para medir comprobadores, con lo que cada uno acierta y falla | No da tasas, da recuentos sobre pocos casos | Ejecuta la comprobación de pmo-data-foundation, fijada a un commit, y copia el lector de cifras de Agents |
+| [Agents](https://github.com/ferdinandozcc/Agents) | Agentes pequeños sobre un mismo bucle, con evaluaciones, aprobaciones y corridas guardadas | Sus corridas con modelo las arranca una persona | overruled copia su lector de cifras, fijado a un commit |
 
 ## Summary in English
 
