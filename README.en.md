@@ -18,11 +18,11 @@ A company can train almost all of its staff, give everyone access and still have
 
 The circuit runs both ways. What a team looks for reaches the programme without a form, and what a team publishes or corrects reaches the others.
 
-## How it carries over to your company
+## How to adapt it to your company
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/en-adapt-dark.svg"><img src="leeme/en-adapt-light.svg" alt="Your teams. Six fictional teams here. Swap the generator for your own teams and the work they really do. Your bar. Set before the start, one for what automates and one for what augments. It doesn&#x27;t move to let a pilot pass. Your recipes. Each recipe has a team that maintains it and a version history. Credit goes to the team, never to a person. Your committee. One page that only quotes computed figures, all by team. A figure that isn&#x27;t in the facts fails the build." width="100%"></picture>
 
-This repository has no licence, so it is used by permission. If you want to take it into your company, open an issue in the repository and we will talk.
+This repository has no licence, and no permission to reuse, copy, modify or distribute it is granted here. To ask for written permission, write to ferdinandozcc@gmail.com or open an issue. An issue is only a request.
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/strip-dark.svg"><img src="leeme/strip-light.svg" alt="Three questions, answered by tests. What can it touch, who is watching it, and how do we stop it. Each answer is the name of a test in this repo, so the names are in Spanish." width="100%"></picture>
 
@@ -38,11 +38,9 @@ Everything runs on Grupo Meridiana, a fictional group of agencies with six teams
 
 ## What it shows and what it does not
 
-It shows a method, and that its rules hold. The bar is set before the start, code decides each pilot, no figure is about one person and the committee page quotes only computed figures. Each rule has a test that carries its name.
-
-It shows no results. The group and its figures are invented, so nothing here says how much AI saves or improves in a company.
-
-It does not show that a model would keep these rules either. The tests watch a script that recognises words. A model in its place would have to pass a measure of its own, with a bar written before the first run, and that measure is not in this repository.
+- **What the demo holds.** On invented data, the bar is set before the start, code decides each pilot, figures are by team and the committee page quotes only computed figures. Each rule in [CLAUDE.md](CLAUDE.md) names the test that watches it.
+- **What it does not show.** No business results. Nothing here says how much AI saves or improves in a company.
+- **Where there is no model.** The tests watch a script that recognises words, not a model.
 
 ## The detail
 
@@ -52,16 +50,8 @@ Getting people to use AI is important, and it is not enough. The real challenge 
 
 </details>
 
-## Where it sits
+## Other repositories
 
-It is one piece of a single way of working. The repositories are separate and none needs another to run.
-
-| Repository | What it holds | What it does not | How it links to another |
-|---|---|---|---|
-| circuito-adopcion-ia, this one | The method for adoption by team, on an invented group | It runs no model | To none |
-| [permeable](https://github.com/ferdinandozcc/permeable) | A map of a company with who owns each number, who decides and what each team has confirmed | It names no person, and only a team gives a confirmation | pmo-data-foundation keeps a copy of one export of it, pinned to a commit |
-| [pmo-data-foundation](https://github.com/ferdinandozcc/pmo-data-foundation) | A weekly run on a fictional portfolio, with computed facts, a draft by a model, a check in code and a person's approval | Its check reads figures and dates, not words | It copies the map from permeable and proves on every change that the copy is that commit's |
-| [overruled](https://github.com/ferdinandozcc/overruled) | Fixed cases that measure checkers, with what each gets right and wrong | It gives counts on few cases, never rates | It runs the check of pmo-data-foundation, pinned to a commit, and copies the number reader of Agents |
-| [Agents](https://github.com/ferdinandozcc/Agents) | Small agents on one shared loop, with evals, approvals and recorded runs | Its runs with a model are started by a person | overruled copies its number reader, pinned to a commit |
+These are separate repositories that share a method and a vocabulary. Each runs from its own checkout. They are described together in the [portfolio](https://ferdinandozcc.github.io/portfolio/). The closest to this one are [permeable](https://github.com/ferdinandozcc/permeable), [pmo-data-foundation](https://github.com/ferdinandozcc/pmo-data-foundation), [overruled](https://github.com/ferdinandozcc/overruled) and [Agents](https://github.com/ferdinandozcc/Agents).
 
 The full method, the rules the code enforces and the limits are in Spanish, in [README.md](README.md) and [DETALLE.md](DETALLE.md).
