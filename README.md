@@ -18,9 +18,11 @@ Una empresa puede formar a casi toda su plantilla, dar acceso a todos y tener a 
 
 El circuito es permeable en los dos sentidos. Lo que un equipo busca sube al programa sin formularios, y lo que un equipo publica o corrige llega a los demás.
 
-## Úsalo en tu empresa
+## Cómo adaptarlo a tu empresa
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/adapt-dark.svg"><img src="leeme/adapt-light.svg" alt="Tus equipos. Aquí son seis equipos ficticios. Cambia el generador por tus equipos y por el trabajo que hacen de verdad. Tu listón. Lo fijas antes de empezar, uno para lo que automatiza y otro para lo que aumenta. No se mueve para que un piloto pase. Tus recetas. Cada receta tiene un equipo que la mantiene y un registro de versiones. El reconocimiento va al equipo, nunca a una persona. Tu comité. Una página que solo cita cifras calculadas, todas por equipo. Si cita una cifra que no está en los hechos, falla." width="100%"></picture>
+
+Este repositorio no tiene licencia y aquí no se concede ningún permiso para reutilizarlo, copiarlo, modificarlo o distribuirlo. Para pedirlo por escrito, escribe a ferdinandozcc@gmail.com o abre una incidencia. Una incidencia es solo una petición.
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/strip-dark.svg"><img src="leeme/strip-light.svg" alt="Tres preguntas respondidas con tests. Qué puede tocar, quién lo vigila y cómo se para. Cada respuesta es el nombre de un test del repositorio." width="100%"></picture>
 
@@ -33,6 +35,12 @@ python -m pytest -q
 ```
 
 Todo corre sobre el Grupo Meridiana, un grupo de agencias ficticio con seis equipos y 211 personas. Los datos están generados para esta demostración. El método, las reglas y las pruebas son reales.
+
+## Qué demuestra y qué no
+
+- **Qué sostiene la demo.** Sobre datos inventados, el listón se fija antes de empezar, el código decide cada piloto, las cifras son por equipo y la página del comité solo cita cifras calculadas. Cada regla de [CLAUDE.md](CLAUDE.md) nombra la prueba que la vigila.
+- **Qué no demuestra.** Ningún resultado de negocio. Nada de aquí dice cuánto ahorra o cuánto mejora la IA en una empresa.
+- **Dónde no hay modelo.** Las pruebas vigilan un guion que reconoce palabras, no un modelo.
 
 ## El detalle
 
@@ -70,7 +78,7 @@ El recorrido completo añade un equipo visto como cliente, la búsqueda con tus 
 ```bash
 python -m circuito.demo        # vuelve a generar los datos ficticios, siempre iguales
 python build.py                # monta las tres páginas de docs/, asistente.md y hechos.json
-python -m pytest -q            # 265 pruebas
+python -m pytest -q
 ruff check .
 python tools/cabecera.py       # rehace la animación de arriba, necesita playwright y Pillow
 ```
@@ -144,6 +152,10 @@ El paquete `circuito` usa solo la biblioteca estándar de Python.\n\nLas imágen
 </details>
 
 El método entero está en [DETALLE.md](DETALLE.md). Explica por qué automatizar y aumentar se miden aparte, cómo trabajan el asistente y el taller, los primeros 90 días y cómo se pasa de asistir tareas a rediseñar procesos.
+
+## Otros repositorios
+
+Son repositorios separados que comparten método y vocabulario. Cada uno se ejecuta desde su propia copia. Están descritos juntos en el [portfolio](https://ferdinandozcc.github.io/portfolio/). Los más cercanos a este son [permeable](https://github.com/ferdinandozcc/permeable), [pmo-data-foundation](https://github.com/ferdinandozcc/pmo-data-foundation), [overruled](https://github.com/ferdinandozcc/overruled) y [Agents](https://github.com/ferdinandozcc/Agents).
 
 ## Summary in English
 
