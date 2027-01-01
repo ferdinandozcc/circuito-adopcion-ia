@@ -22,7 +22,7 @@ The circuit runs both ways. What a team looks for reaches the programme without 
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/en-adapt-dark.svg"><img src="leeme/en-adapt-light.svg" alt="Your teams. Six fictional teams here. Swap the generator for your own teams and the work they really do. Your bar. Set before the start, one for what automates and one for what augments. It doesn&#x27;t move to let a pilot pass. Your recipes. Each recipe has a team that maintains it and a version history. Credit goes to the team, never to a person. Your committee. One page that only quotes computed figures, all by team. A figure that isn&#x27;t in the facts fails the build." width="100%"></picture>
 
-This repository has no licence, and no permission to reuse, copy, modify or distribute it is granted here. To ask for written permission, write to ferdinandozcc@gmail.com or open an issue. An issue is only a request.
+The code and the text are under the MIT licence, so you may copy and change them for your teams. If you want help taking it into your company, write to ferdinandozcc@gmail.com.
 
 <picture><source media="(prefers-color-scheme:dark)" srcset="leeme/strip-dark.svg"><img src="leeme/strip-light.svg" alt="Three questions, answered by tests. What can it touch, who is watching it, and how do we stop it. Each answer is the name of a test in this repo, so the names are in Spanish." width="100%"></picture>
 
@@ -53,5 +53,9 @@ Getting people to use AI is important, and it is not enough. The real challenge 
 ## Other repositories
 
 These are separate repositories that share a method and a vocabulary. Each runs from its own checkout. They are described together in the [portfolio](https://ferdinandozcc.github.io/portfolio/). The closest to this one are [permeable](https://github.com/ferdinandozcc/permeable), [pmo-data-foundation](https://github.com/ferdinandozcc/pmo-data-foundation), [overruled](https://github.com/ferdinandozcc/overruled) and [Agents](https://github.com/ferdinandozcc/Agents).
+
+## Licence
+
+MIT, in [LICENSE](LICENSE). It covers the code and the text in this repository. It gives no right to my name. The typeface has its own licence, in `circuito/fuentes/`.
 
 The full method, the rules the code enforces and the limits are in Spanish, in [README.md](README.md) and [DETALLE.md](DETALLE.md).
