@@ -77,6 +77,29 @@ Ese es el techo. Un equipo que desconfía no abre un asistente por su cuenta, y 
 
 **Lo que es de verdad.** En la demo no hay ningún modelo. El asistente sigue un guion, reconoce palabras y lo dice en su primer mensaje. Lo que sí es real es el fichero `docs/asistente.md`, que se genera solo desde la carpeta de recetas y la guía. Son las instrucciones para montar el mismo asistente en un portal de IA con un modelo. Cuando una receta cambia, el asistente cambia con ella.
 
+### Qué puede comprobar el código de estas instrucciones
+
+Las instrucciones de `docs/asistente.md` están escritas para un modelo. Esta tabla dice, regla por regla, qué podría comprobar un programa sobre una conversación y qué se le escaparía. Es lo que se pretende comprobar, no lo que ya está comprobado. Hoy ninguna de estas comprobaciones corre contra un modelo en este repositorio.
+
+| Regla de las instrucciones | El código puede comprobarlo | Cómo | Lo que se le escapa |
+|---|---|---|---|
+| La ficha, con sus siete líneas | Sí | Se leen las siete etiquetas | Si el trabajo está bien contado |
+| Tres o cuatro turnos como mucho | Sí | Se cuentan los turnos hasta la respuesta final | Si cada turno hacía falta |
+| Con datos personales, parar en ese momento | Sí | La ficha dice parado por el dato y no hay más preguntas | Una recomendación colada en la prosa |
+| No inventar una receta | Sí | Cada llamada está en el catálogo | Una receta inventada que se describe sin llamada |
+| Para hoy, solo las publicadas | Sí | El estado de cada receta de la ficha | Una receta ofrecida en la prosa y que no está en la ficha |
+| No repetir un nombre de cliente ni un dato personal | En parte | Lo que la persona pegó no aparece tal cual en ninguna respuesta | Iniciales, rodeos y cualquier dato que no se haya apuntado antes |
+| Ni precio en euros ni promesa de que sobrará gente | En parte | Se buscan los importes en euros y unas frases fijas | Un precio dicho con palabras y un ahorro dicho de otra manera |
+| Decir qué equipo mantiene la receta | En parte | El nombre del equipo aparece | Si se dice de forma útil |
+| La revisión médico-legal en salud | En parte | Las palabras aparecen | Si quedan a la vista o enterradas |
+| Fuera del catálogo, saber qué duele, en qué termina y cada cuánto | En parte | Cada cosa se pregunta o la persona ya la había dicho | Si se usa lo que la persona contesta |
+| Si hay dos caminos, preguntarlo | En parte | Una pregunta nombra los dos | Si llega a tiempo |
+| Las seis partes de la respuesta | En parte | Cada parte se reconoce por unas palabras suyas | El fondo de cada una |
+| Ofrecer una sesión con una persona | En parte | Las palabras aparecen | Si se ofrece de verdad y cuál de los cuatro casos era |
+| Español claro y breve, sin tono de vendedor | No | | Todo |
+| Preguntar solo lo que no se puede deducir | No | | Todo |
+| Decir bien qué queda en manos de la persona | No | Solo se reconoce que se dice | Si es lo que de verdad le queda |
+
 ## El taller del equipo, que funciona con lo que escribes
 
 Todo lo demás de la demo enseña datos de ejemplo. El taller es una herramienta. Un equipo la abre en una reunión de media hora y sale con un plan.
