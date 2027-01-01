@@ -59,7 +59,7 @@ It is one piece of a single way of working. The repositories are separate and no
 | Repository | What it holds | What it does not | How it links to another |
 |---|---|---|---|
 | circuito-adopcion-ia, this one | The method for adoption by team, on an invented group | It runs no model | To none |
-| [permeable](https://github.com/ferdinandozcc/permeable) | A map of a company with who owns each number, who decides and what each team has confirmed | It measures no results | pmo-data-foundation keeps a copy of one export of it, pinned to a commit |
+| [permeable](https://github.com/ferdinandozcc/permeable) | A map of a company with who owns each number, who decides and what each team has confirmed | It names no person, and only a team gives a confirmation | pmo-data-foundation keeps a copy of one export of it, pinned to a commit |
 | [pmo-data-foundation](https://github.com/ferdinandozcc/pmo-data-foundation) | A weekly run on a fictional portfolio, with computed facts, a draft by a model, a check in code and a person's approval | Its check reads figures and dates, not words | It copies the map from permeable and proves on every change that the copy is that commit's |
 | [overruled](https://github.com/ferdinandozcc/overruled) | Fixed cases that measure checkers, with what each gets right and wrong | It gives counts on few cases, never rates | It runs the check of pmo-data-foundation, pinned to a commit, and copies the number reader of Agents |
 | [Agents](https://github.com/ferdinandozcc/Agents) | Small agents on one shared loop, with evals, approvals and recorded runs | Its runs with a model are started by a person | overruled copies its number reader, pinned to a commit |
